@@ -275,22 +275,42 @@
 
       // Mobile-fit CSS & auto-skip cover using srcdoc
       const helperCode = `
-        <style>
-          body { overflow-x: hidden; }
+      <style>
+          body {
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            background: #0d1526 !important;
+          }
           @media (max-width: 768px) {
-            body { padding: 8px !important; }
+            body {
+              padding: 6px !important;
+              margin: 0 !important;
+              height: auto !important;
+              display: block !important;
+            }
             .page {
               width: 100% !important;
-              min-height: auto !important;
+              max-width: 100% !important;
               height: auto !important;
-              margin: 0 auto 14px auto !important;
-              padding: 18px 16px !important;
+              min-height: 75vh !important;
+              max-height: none !important;
+              overflow: visible !important;
+              margin: 0 auto 12px auto !important;
+              padding: 16px 14px !important;
+              box-sizing: border-box !important;
             }
-            .page-content p, .dialogue {
+            .page-content, .content, .chapter-body {
+              height: auto !important;
+              max-height: none !important;
+              overflow: visible !important;
+            }
+            .page-content p, .dialogue, p {
               font-size: 14px !important;
-              line-height: 1.65 !important;
+              line-height: 1.6 !important;
             }
-            .chapter-title { font-size: 20px !important; }
+            .chapter-title {
+              font-size: 20px !important;
+            }
           }
         </style>
         <script>
