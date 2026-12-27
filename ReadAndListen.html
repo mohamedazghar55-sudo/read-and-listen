@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadAndListen — Digital Book Library</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #07101f;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { cursor: pointer; user-select: none; }
+    .brand h1 { font-size: 20px; color: #10b981; }
+    .brand p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+
+    /* Admin button hidden by default for visitors */
+    .admin-btn {
+      display: none;
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .admin-btn:hover { border-color: #10b981; color: #10b981; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .book-card {
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: #10b981;
+    }
+    .cover-wrap {
+      width: 100%;
+      background: #0d1526;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d4af37;
+      font-family: Georgia, serif;
+      text-align: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .cover-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .card-actions {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+    }
+    .btn {
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+    .btn-read { background: #10b981; color: #07101f; }
+    .btn-read:hover { background: #34d399; }
+    .btn-listen { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .btn-listen:hover:not(:disabled) { border-color: #10b981; color: #10b981; }
+    .btn-listen:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Full-Screen Book Reader Overlay */
+    .reader-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #07101f;
+      z-index: 200;
+      flex-direction: column;
+    }
+    .reader-overlay.open { display: flex; }
+    .reader-topbar {
+      height: 50px;
+      background: #0b1220;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+    .back-btn {
+      background: #10b981;
+      color: #07101f;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .back-btn:hover { background: #34d399; }
+    .reader-title {
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #reader-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #f5efe6;
+    }
+
+    /* Audio Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #0b1220;
+      border: 1px solid #10b981;
+      border-radius: 14px;
+      padding: 22px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .modal-box h3 { color: #f8fafc; font-size: 17px; margin-bottom: 6px; }
+    .modal-box p { color: #94a3b8; font-size: 12px; margin-bottom: 16px; }
+    audio { width: 100%; margin-bottom: 16px; }
+    .close-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand" id="brand-logo" title="ReadAndListen">
+        <h1>ReadAndListen</h1>
+        <p>Read Full Digital Novels &amp; Listen to Audio Explanations</p>
+      </div>
+      <a href="admin.html" class="admin-btn" id="admin-link">+ Admin Studio</a>
+    </header>
+
+    <div class="grid" id="library-grid"></div>
+  </div>
+
+  <!-- Full-Screen Book Reader -->
+  <div class="reader-overlay" id="reader-overlay">
+    <div class="reader-topbar">
+      <button class="back-btn" onclick="closeReader()">&larr; Back to Library</button>
+      <div class="reader-title" id="reader-title">Reading Book</div>
+      <div style="width:20px;"></div>
+    </div>
+    <iframe id="reader-frame" title="Book Reader"></iframe>
+  </div>
+
+  <!-- Audio Player Modal -->
+  <div class="modal" id="audio-modal">
+    <div class="modal-box">
+      <h3 id="modal-title">Book Audio</h3>
+      <p id="modal-author">NotebookLM Audio Overview</p>
+      <audio id="audio-player" controls></audio>
+      <br>
+      <button class="close-btn" onclick="closeAudio()">Close Player</button>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================
+    // PUBLISHED BOOKS LIST (GitHub + Vercel Static Mode)
+    // =====================================================
+    const PUBLISHED_BOOKS = [
+      {
+        id: 'rich-from-nothing',
+        title: 'How to Become Very Rich From Nothing',
+        author: 'Mohamed Hussain DVG',
+        cover: 'coverpage.jpeg',
+        html: 'index.html',
+        audio: 'lesten.m4a'
+      }
+    ];
+
+    // Secret Admin Unlock: Triple-click "ReadAndListen" logo
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById('brand-logo').addEventListener('click', () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => { clickCount = 0; }, 700);
+      if (clickCount >= 3) {
+        clickCount = 0;
+        const pass = prompt('Enter Admin Code:');
+        if (pass === 'admin123') {
+          window.location.href = 'admin.html';
+        }
+      }
+    });
+
+    function loadLibrary() {
+      const grid = document.getElementById('library-grid');
+      grid.innerHTML = PUBLISHED_BOOKS.map(b => `
+        <div class="book-card">
+          <div class="cover-wrap" onclick="readBook('${b.id}')" title="Click to open book">
+            <img src="${b.cover}" alt="${b.title}">
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-read" onclick="readBook('${b.id}')">Read Book</button>
+            <button class="btn btn-listen" ${b.audio ? '' : 'disabled'} onclick="listenBook('${b.id}')">
+              ${b.audio ? 'Listen Book' : 'No Audio'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function readBook(id) {
+      const book = PUBLISHED_BOOKS.find(b => b.id === id);
+      if (!book || !book.html) return;
+
+      document.getElementById('reader-title').textContent = book.title;
+      const frame = document.getElementById('reader-frame');
+
+      // Mobile-fit CSS & auto-skip cover using srcdoc
+      const helperCode = `
+        <style>
+          body { overflow-x: hidden; }
+          @media (max-width: 768px) {
+            body { padding: 8px !important; }
+            .page {
+              width: 100% !important;
+              min-height: auto !important;
+              height: auto !important;
+              margin: 0 auto 14px auto !important;
+              padding: 18px 16px !important;
+            }
+            .page-content p, .dialogue {
+              font-size: 14px !important;
+              line-height: 1.65 !important;
+            }
+            .chapter-title { font-size: 20px !important; }
+          }
+        </style>
+        <script>
+          window.addEventListener('DOMContentLoaded', () => {
+            const buttons = Array.from(document.querySelectorAll('button, a'));
+            const openBtn = buttons.find(el => /open\\s*book/i.test(el.textContent));
+            if (openBtn) {
+              openBtn.click();
+            }
+            window.scrollTo(0, 0);
+          });
+        <\/script>
+      `;
+
+      // Try fetching index.html (works on Vercel/GitHub/Live Server)
+      fetch(book.html)
+        .then(res => res.text())
+        .then(html => {
+          const patched = html.includes('</body>')
+            ? html.replace('</body>', helperCode + '</body>')
+            : html + helperCode;
+          frame.srcdoc = patched;
+        })
+        .catch(() => {
+          // Fallback if opened directly from local file:// without server
+          frame.src = book.html + '#chapter1';
+          frame.onload = () => {
+            try {
+              const doc = frame.contentDocument || frame.contentWindow.document;
+              const buttons = Array.from(doc.querySelectorAll('button, a'));
+              const openBtn = buttons.find(el => /open\s*book/i.test(el.textContent));
+              if (openBtn) openBtn.click();
+              frame.contentWindow.scrollTo(0, 0);
+            } catch (e) {}
+          };
+        });
+
+      document.getElementById('reader-overlay').classList.add('open');
+    }
+
+    function closeReader() {
+      document.getElementById('reader-overlay').classList.remove('open');
+      document.getElementById('reader-frame').srcdoc = '';
+      document.getElementById('reader-frame').src = '';
+    }
+
+    function listenBook(id) {
+      const book = PUBLISHED_BOOKS.find(b => b.id === id);
+      if (!book || !book.audio) return;
+      document.getElementById('modal-title').textContent = book.title;
+      document.getElementById('modal-author').textContent = book.author;
+      const player = document.getElementById('audio-player');
+      player.src = book.audio;
+      document.getElementById('audio-modal').classList.add('open');
+      player.play();
+    }
+
+    function closeAudio() {
+      const player = document.getElementById('audio-player');
+      player.pause();
+      document.getElementById('audio-modal').classList.remove('open');
+    }
+
+    loadLibrary();
+  </script>
+</body>
+</html>
