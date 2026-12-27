@@ -288,7 +288,11 @@
               margin: 0 !important;
               height: auto !important;
             }
+            /* Sirf ACTIVE page dikhega, baaki sab (Cover samet) hide rahenge */
             .page {
+              display: none !important;
+            }
+            .page.active {
               display: block !important;
               width: 100% !important;
               max-width: 100% !important;
@@ -304,7 +308,11 @@
               overflow: hidden !important;
               position: relative !important;
             }
-            .page-header, .page-footer, .page-content, .content, .chapter-body {
+            .page.active .page-header,
+            .page.active .page-footer,
+            .page.active .page-content,
+            .page.active .content,
+            .page.active .chapter-body {
               display: block !important;
               position: static !important;
               width: 100% !important;
@@ -314,12 +322,12 @@
               overflow: visible !important;
               background: transparent !important;
             }
-            .page-header {
+            .page.active .page-header {
               margin-bottom: 12px !important;
               padding-bottom: 8px !important;
               border-bottom: 1px solid #d6c7a1 !important;
             }
-            .page-footer {
+            .page.active .page-footer {
               margin-top: 16px !important;
               padding-top: 8px !important;
               border-top: 1px solid #d6c7a1 !important;
@@ -327,13 +335,15 @@
               justify-content: space-between !important;
               font-size: 11px !important;
             }
-            .page-content p, .dialogue, p {
+            .page.active .page-content p,
+            .page.active .dialogue,
+            .page.active p {
               font-size: 15px !important;
               line-height: 1.7 !important;
               color: #1f2937 !important;
               margin-bottom: 12px !important;
             }
-            .chapter-title {
+            .page.active .chapter-title {
               font-size: 21px !important;
               color: #0f172a !important;
               margin-bottom: 10px !important;
@@ -378,7 +388,7 @@
             try {
               const doc = frame.contentDocument || frame.contentWindow.document;
               const buttons = Array.from(doc.querySelectorAll('button, a'));
-              const openBtn = buttons.find(el => /open\\s*book/i.test(el.textContent));
+              const openBtn = buttons.find(el => /open\s*book/i.test(el.textContent));
               if (openBtn) openBtn.click();
               frame.contentWindow.scrollTo(0, 0);
             } catch (e) {}
