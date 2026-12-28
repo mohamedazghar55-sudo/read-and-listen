@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTET & TET Complete Pedagogy Guide — 10-Page A4 Edition</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1526;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1f2937;
+      padding: 18px 10px 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tools {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .print-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+    }
+    .print-btn:hover { border-color: #10b981; color: #10b981; }
+
+    /* Standard A4 Book Page */
+    .page {
+      display: none;
+      width: 210mm;
+      min-height: 297mm;
+      background: #faf3e0;
+      color: #1f2937;
+      padding: 18mm 18mm 16mm 18mm;
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      border: 1px solid #e2d5b5;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .page.active { display: flex; }
+
+    .page-header {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #78716c;
+      border-bottom: 1px solid #d6c7a1;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-content {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .page-footer {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #78716c;
+      border-top: 1px solid #d6c7a1;
+      padding-top: 8px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Typography */
+    .chapter-label {
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #059669;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chapter-title {
+      text-align: center;
+      font-size: 23px;
+      color: #0f172a;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 15px;
+      color: #0f172a;
+      margin: 14px 0 6px;
+      border-left: 4px solid #10b981;
+      padding-left: 8px;
+    }
+    p { margin-bottom: 9px; text-align: justify; }
+    ul, ol { margin: 6px 0 10px 20px; }
+    li { margin-bottom: 4.5px; }
+
+    /* Highlight Boxes */
+    .box {
+      background: #f3e8ce;
+      border: 1px solid #d6c7a1;
+      border-left: 4px solid #d4af37;
+      padding: 10px 12px;
+      border-radius: 5px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .tag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .tag-box {
+      padding: 11px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .tag-pos {
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #064e3b;
+    }
+    .tag-neg {
+      background: #fef2f2;
+      border: 1px solid #ef4444;
+      color: #7f1d1d;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px;
+      font-size: 12.5px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #c9b994;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0f172a; color: #f8fafc; }
+    tr:nth-child(even) td { background: #f3e8ce; }
+
+    /* Figures */
+    figure {
+      margin: 12px 0;
+      text-align: center;
+      background: #fffdf7;
+      border: 1px solid #d6c7a1;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    figcaption {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #57534e;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    svg { max-width: 100%; height: auto; }
+
+    /* Two-column Q&A */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 18px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .qa-item {
+      border-bottom: 1px dashed #d6c7a1;
+      padding-bottom: 5px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+
+    /* Mobile Responsive Override */
+    @media (max-width: 768px) {
+      .page {
+        width: 100%;
+        min-height: auto;
+        padding: 18px 14px;
+      }
+      .tag-grid, .qa-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 20px; }
+    }
+
+    /* Exact A4 PDF Print Rules */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .nav-bar { display: none !important; }
+      .page {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button class="print-btn" onclick="window.print()">Print / Save A4 PDF</button>
+  </div>
+
+  <!-- PAGE 1: CHAPTER 1 -->
+  <div class="page active" id="page-1">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part I — Child Development</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 1</div>
+      <h2 class="chapter-title">Child Development Basics &amp; Principles</h2>
+      <p><b>Child Development (Baal Vikas)</b> exams ka sabse foundational section hai. Is chapter mein growth aur development ke beech ka antar, vikas ke siddhant (principles), aur heredity vs environment ke core concepts ko concise revision format mein diya gaya hai.</p>
+
+      <h3>1. Growth vs Development Comparison</h3>
+      <table>
+        <tr><th>Parameter</th><th>Growth (Vriddhi)</th><th>Development (Vikas)</th></tr>
+        <tr><td><b>Nature</b></td><td>Physical aur quantitative change (height, weight, size).</td><td>Quantitative + Qualitative change (mental, social, emotional).</td></tr>
+        <tr><td><b>Time Span</b></td><td>Maturity ke baad ruk jaati hai.</td><td>Womb to Tomb (garbh se mrityu tak lagataar).</td></tr>
+        <tr><td><b>Scope</b></td><td>Narrow (development ka sirf ek hissa).</td><td>Wide (overall personality aur function).</td></tr>
+        <tr><td><b>Measurement</b></td><td>Direct units mein maap sakte hain (cm, kg).</td><td>Direct measure nahi hoti; sirf assess ki jaati hai.</td></tr>
+      </table>
+
+      <h3>2. Domains of Development (PISE)</h3>
+      <ul>
+        <li><b>Physical Domain:</b> Gross motor skills (running, jumping) pehle aati hain, aur Fine motor skills (writing, drawing) baad mein.</li>
+        <li><b>Intellectual / Cognitive Domain:</b> Sochne, samajhne, memory, aur problem-solving ki shamta.</li>
+        <li><b>Social Domain:</b> Parivar, doston, aur samaj ke saath mil-jul kar kaam karna.</li>
+        <li><b>Emotional Domain:</b> Khushi, gussa, darr, aur empathy ko samajhna aur control karna.</li>
+      </ul>
+
+      <h3>3. Core Principles of Development</h3>
+      <ul>
+        <li><b>Cephalocaudal Principle:</b> Vikas sir se pair ki taraf (Head-to-Toe) hota hai.</li>
+        <li><b>Proximodistal Principle:</b> Vikas sharir ke kendra (reedh/dil) se baahar (hath-ungliyon) ki taraf hota hai.</li>
+        <li><b>Principle of Individual Differences:</b> Har bachche ke seekhne aur badhne ki speed alag hoti hai.</li>
+        <li><b>Spiral vs Linear Advancement:</b> Development seedhi line mein nahi, balki <i>spiral</i> tarike se aage badhta hai.</li>
+        <li><b>Principle of Integration:</b> Bachcha pehle poora hath hilata hai, phir ungliyan, aur phir dono ko milakar likhna seekhta hai.</li>
+      </ul>
+
+      <h3>4. Socialization Agencies</h3>
+      <table>
+        <tr><th>Type</th><th>Agencies (Examples)</th><th>Role</th></tr>
+        <tr><td><b>Primary Agency</b></td><td>Family (Parivar)</td><td>Pehla school; values, language aur basic habits.</td></tr>
+        <tr><td><b>Secondary Agency</b></td><td>School, Peers, Media, Library</td><td>Formal education, rules, aur social cooperation.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Exam Golden Formula:</b> Development = <b>Heredity (Nature) &times; Environment (Nurture)</b>. Ye dono aapas mein multiply hote hain, add nahi.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 1 — Child Development Basics</span><span>Page 1 of 10</span></div>
+  </div>
+
+  <!-- PAGE 2: CHAPTER 2 -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part I — Major Theories</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 2</div>
+      <h2 class="chapter-title">Top Learning Theories (Piaget, Vygotsky &amp; Kohlberg)</h2>
+
+      <h3>1. Jean Piaget (Cognitive Development Theory)</h3>
+      <p>Piaget ke mutabik bachche <b>"Little Scientists" (nannhe vaigyanik)</b> hote hain jo duniya ko khud explore karke knowledge construct karte hain. Key terms: <b>Schema</b> (mental packet), <b>Assimilation</b> (purani jaankari mein nayi jodna), aur <b>Accommodation</b> (purani jaankari mein badlav karna).</p>
+      <figure>
+        <svg viewBox="0 0 600 115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="136" height="86" rx="7" fill="#0f172a"/>
+          <text x="76" y="38" fill="#10b981" font-size="11.5" font-family="Arial" font-weight="bold" text-anchor="middle">1. Sensorimotor</text>
+          <text x="76" y="56" fill="#f8fafc" font-size="10.5" font-family="Arial" text-anchor="middle">0 – 2 Years</text>
+          <text x="76" y="75" fill="#cbd5e1" font-size="9.5" font-family="Arial" text-anchor="middle">Object Permanence</text>
+          <text x="76" y="88" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">Senses &amp; Actions</text>
+
+          <rect x="157" y="12" width="136" height="86" rx="7" fill="#0f172a"/>
+          <text x="225" y="38" fill="#10b981" font-size="11.5" font-family="Arial" font-weight="bold" text-anchor="middle">2. Pre-Operational</text>
+          <text x="225" y="56" fill="#f8fafc" font-size="10.5" font-family="Arial" text-anchor="middle">2 – 7 Years</text>
+          <text x="225" y="75" fill="#cbd5e1" font-size="9.5" font-family="Arial" text-anchor="middle">Egocentrism, Animism</text>
+          <text x="225" y="88" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">Irreversibility</text>
+
+          <rect x="306" y="12" width="136" height="86" rx="7" fill="#0f172a"/>
+          <text x="374" y="38" fill="#10b981" font-size="11.5" font-family="Arial" font-weight="bold" text-anchor="middle">3. Concrete Op.</text>
+          <text x="374" y="56" fill="#f8fafc" font-size="10.5" font-family="Arial" text-anchor="middle">7 – 11 Years</text>
+          <text x="374" y="75" fill="#cbd5e1" font-size="9.5" font-family="Arial" text-anchor="middle">Conservation, Logic</text>
+          <text x="374" y="88" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">Seriation, Classification</text>
+
+          <rect x="455" y="12" width="136" height="86" rx="7" fill="#0f172a"/>
+          <text x="523" y="38" fill="#10b981" font-size="11.5" font-family="Arial" font-weight="bold" text-anchor="middle">4. Formal Op.</text>
+          <text x="523" y="56" fill="#f8fafc" font-size="10.5" font-family="Arial" text-anchor="middle">11+ Years</text>
+          <text x="523" y="75" fill="#cbd5e1" font-size="9.5" font-family="Arial" text-anchor="middle">Abstract Thinking</text>
+          <text x="523" y="88" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">Hypothetical Logic</text>
+        </svg>
+        <figcaption>Fig 2.1: Jean Piaget's 4 Stages of Cognitive Development</figcaption>
+      </figure>
+
+      <h3>2. Lev Vygotsky (Socio-Cultural Theory)</h3>
+      <p>Vygotsky ke mutabik <b>Society, Culture, aur Language</b> learning ke liye sabse zaroori hain. <b>Private Speech</b> (bachche ka khud se bolkar kaam karna) unke hisaab se self-regulation ke liye helpful hota hai.</p>
+      <figure>
+        <svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="230" cy="60" rx="210" ry="52" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+          <ellipse cx="230" cy="60" rx="140" ry="37" fill="#d1fae5" stroke="#10b981" stroke-width="2" stroke-dasharray="4"/>
+          <ellipse cx="230" cy="60" rx="68" ry="20" fill="#0f172a"/>
+          <text x="230" y="64" fill="#f8fafc" font-size="10" font-family="Arial" text-anchor="middle">Self Learning</text>
+          <text x="230" y="34" fill="#065f46" font-size="10" font-family="Arial" font-weight="bold" text-anchor="middle">ZPD (Help via MKO &amp; Scaffolding)</text>
+          <text x="230" y="18" fill="#334155" font-size="9" font-family="Arial" text-anchor="middle">Beyond Current Reach</text>
+        </svg>
+        <figcaption>Fig 2.2: Zone of Proximal Development (ZPD) — Temporary help is called Scaffolding</figcaption>
+      </figure>
+
+      <h3>3. Lawrence Kohlberg (Moral Development — 3 Levels, 6 Stages)</h3>
+      <table>
+        <tr><th>Level</th><th>Stages</th><th>Key Motivation</th></tr>
+        <tr><td><b>Pre-Conventional</b></td><td>1. Obedience &amp; Punishment<br>2. Instrumental Relativist</td><td>Saza se bachna ya "Tit-for-Tat".</td></tr>
+        <tr><td><b>Conventional</b></td><td>3. Good Boy / Nice Girl<br>4. Law &amp; Order</td><td>Doosron se tareef pana; samaj ke rules maanna.</td></tr>
+        <tr><td><b>Post-Conventional</b></td><td>5. Social Contract<br>6. Universal Ethical</td><td>Apne morals aur insaniyat (Heinz Dilemma) ke hisaab se faisla.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Quick Contrast:</b> Piaget kehte hain <i>"Thought comes before Language"</i>, jabki Vygotsky kehte hain <i>"Language &amp; Thought merge and Language drives cognitive growth"</i>.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 2 — Learning Theories</span><span>Page 2 of 10</span></div>
+  </div>
+
+  <!-- PAGE 3: CHAPTER 3 -->
+  <div class="page" id="page-3">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part I — Intelligence &amp; Motivation</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 3</div>
+      <h2 class="chapter-title">Intelligence, Motivation &amp; Maslow's Theory</h2>
+      <p>Exam mein intelligence ke types, IQ formula, aur learning ke liye motivation ki theories se aksar direct sawal aate hain. Is page par in teeno topics ko ek hi jagah cover kiya gaya hai.</p>
+
+      <h3>1. Howard Gardner's 8 Multiple Intelligences</h3>
+      <table>
+        <tr><th>Intelligence Type</th><th>Core Strength</th><th>Example Profession</th></tr>
+        <tr><td><b>Linguistic</b></td><td>Words, reading, storytelling</td><td>Writer, Poet, Journalist</td></tr>
+        <tr><td><b>Logical-Mathematical</b></td><td>Numbers, patterns, reasoning</td><td>Scientist, Engineer, Accountant</td></tr>
+        <tr><td><b>Spatial</b></td><td>Visualizing maps &amp; 3D shapes</td><td>Architect, Pilot, Designer</td></tr>
+        <tr><td><b>Musical</b></td><td>Rhythm, pitch, sound patterns</td><td>Composer, Singer, Musician</td></tr>
+        <tr><td><b>Bodily-Kinesthetic</b></td><td>Physical balance &amp; movement</td><td>Athlete, Dancer, Surgeon</td></tr>
+        <tr><td><b>Interpersonal</b></td><td>Understanding others' emotions</td><td>Teacher, Counselor, Leader</td></tr>
+        <tr><td><b>Intrapersonal</b></td><td>Self-awareness &amp; reflection</td><td>Philosopher, Psychologist</td></tr>
+        <tr><td><b>Naturalistic</b></td><td>Nature, plants &amp; animals</td><td>Farmer, Botanist, Biologist</td></tr>
+      </table>
+
+      <h3>2. Maslow's Hierarchy of Needs</h3>
+      <figure>
+        <svg viewBox="0 0 500 135" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="250,8 295,32 205,32" fill="#059669"/>
+          <text x="250" y="27" fill="#fff" font-size="8.5" font-family="Arial" text-anchor="middle">Self-Actualization</text>
+          <polygon points="200,34 300,34 328,58 172,58" fill="#0284c7"/>
+          <text x="250" y="50" fill="#fff" font-size="9.5" font-family="Arial" text-anchor="middle">Esteem Needs (Respect)</text>
+          <polygon points="168,60 332,60 362,84 138,84" fill="#7c3aed"/>
+          <text x="250" y="76" fill="#fff" font-size="9.5" font-family="Arial" text-anchor="middle">Love &amp; Belongingness</text>
+          <polygon points="133,86 367,86 398,110 102,110" fill="#d97706"/>
+          <text x="250" y="102" fill="#fff" font-size="9.5" font-family="Arial" text-anchor="middle">Safety Needs (Security)</text>
+          <polygon points="97,112 403,112 435,132 65,132" fill="#0f172a"/>
+          <text x="250" y="126" fill="#fff" font-size="9.5" font-family="Arial" text-anchor="middle">Physiological Needs (Food, Water, Sleep)</text>
+        </svg>
+        <figcaption>Fig 3.1: Maslow's Pyramid — Basic needs poori hone par hi higher learning hoti hai</figcaption>
+      </figure>
+
+      <h3>3. Intrinsic vs Extrinsic Motivation &amp; IQ Formula</h3>
+      <ul>
+        <li><b>Intrinsic Motivation (Internal):</b> Curiosity, khushi, aur personal interest ke liye seekhna — ye long-term best hota hai.</li>
+        <li><b>Extrinsic Motivation (External):</b> Marks, trophy, chocolate, ya darr ki wajah se kaam karna — ye short-term hota hai.</li>
+        <li><b>IQ Formula (Stern / Terman):</b> <code>IQ = (Mental Age &divide; Chronological Age) &times; 100</code>. Average IQ range: <b>90 to 109</b>.</li>
+      </ul>
+
+      <div class="box">
+        <b>Exam Tip:</b> Ek teacher ko hamesha bachchon mein <b>Intrinsic Motivation</b> (curiosity &amp; mastery) badhana chahiye, na ki sirf marks ya prize ka laalach dena.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 3 — Intelligence &amp; Motivation</span><span>Page 3 of 10</span></div>
+  </div>
+
+  <!-- PAGE 4: CHAPTER 4 -->
+  <div class="page" id="page-4">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part II — Inclusive Education</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 4</div>
+      <h2 class="chapter-title">Inclusive Education &amp; Learning Disabilities</h2>
+      <p><b>Inclusive Education (Samaveshi Shiksha)</b> ka main rule hai: <i>"System should adapt to the child, not the child to the system."</i> Har bachche ko — chahe uski ability, language, ya background kuch bhi ho — ek hi normal classroom mein quality education milni chahiye.</p>
+
+      <h3>1. Common Learning Disabilities &amp; Classroom Support</h3>
+      <table>
+        <tr><th>Disability</th><th>Affected Area</th><th>Key Classroom Symptom</th><th>Teacher Support Strategy</th></tr>
+        <tr><td><b>Dyslexia</b></td><td>Reading</td><td>Letters ulta padhna (b/d, was/saw), slow reading.</td><td>Audio books, large font, multi-sensory teaching.</td></tr>
+        <tr><td><b>Dysgraphia</b></td><td>Writing</td><td>Poor handwriting, pencil grip issue, spelling errors.</td><td>Oral exams, graphic organizers, extra time.</td></tr>
+        <tr><td><b>Dyscalculia</b></td><td>Maths</td><td>Numbers, symbols (+ / -), aur time samajhne mein dikkat.</td><td>Real objects (abacus, counters), step-by-step visuals.</td></tr>
+        <tr><td><b>Dyspraxia</b></td><td>Motor Skills</td><td>Balance, catching ball, button lagane mein dikkat.</td><td>Fine-motor activities, comfortable seating.</td></tr>
+        <tr><td><b>ADHD</b></td><td>Attention</td><td>Ek jagah focus na kar pana, hyperactivity, impulsivity.</td><td>Short tasks, frequent breaks, front-row seat.</td></tr>
+        <tr><td><b>Autism (ASD)</b></td><td>Communication</td><td>Social interaction aur eye-contact mein dikkat.</td><td>Structured routine, visual schedules, calm space.</td></tr>
+        <tr><td><b>Aphasia</b></td><td>Language</td><td>Boli gayi ya likhi hui bhasha samajhne/bolne mein dikkat.</td><td>Simple sentences, gestures, picture cards.</td></tr>
+      </table>
+
+      <h3>2. Gifted vs Creative Learners</h3>
+      <table>
+        <tr><th>Gifted Learners</th><th>Creative Learners</th></tr>
+        <tr><td>High IQ, jaldi syllabus catch kar lete hain.</td><td><b>Divergent thinking</b> — ek sawal ke kai naye jawab sochte hain.</td></tr>
+        <tr><td>Convergent thinking strong hoti hai.</td><td>Curiosity, originality aur risk-taking high hoti hai.</td></tr>
+        <tr><td>Strategy: <b>Enrichment</b> &amp; challenging projects.</td><td>Strategy: Brainstorming, open-ended questions.</td></tr>
+      </table>
+
+      <h3>3. Important Legal Acts &amp; Assistive Tools</h3>
+      <ul>
+        <li><b>RPWD Act 2016:</b> Is act ne <b>21 Disabilities</b> ko official recognition diya hai (pehle 7 thi).</li>
+        <li><b>Braille Script:</b> Visually impaired students ke liye <b>6 raised dots</b> par based writing system (Louis Braille).</li>
+        <li><b>RTE Act 2009:</b> 6 se 14 saal ke sabhi bachchon ke liye free aur compulsory education (1 April 2010 se laagu).</li>
+      </ul>
+
+      <div class="box">
+        <b>Elimination Rule:</b> Agar option mein "Separate School", "Special Class", ya "Ignore the child" likha ho, toh use turant eliminate karein.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 4 — Inclusive Education</span><span>Page 4 of 10</span></div>
+  </div>
+
+  <!-- PAGE 5: CHAPTER 5 -->
+  <div class="page" id="page-5">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part II — Policy &amp; Assessment</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 5</div>
+      <h2 class="chapter-title">NEP 2020, NCF 2005 &amp; Assessment</h2>
+      <p><b>National Education Policy (NEP) 2020</b> ne purane 10+2 structure ko badalkar naya <b>5+3+3+4</b> curricular structure introduce kiya hai, jiska main goal <i>Conceptual Understanding</i> aur <i>Holistic Development</i> hai.</p>
+
+      <figure>
+        <svg viewBox="0 0 600 95" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="136" height="68" rx="6" fill="#059669"/>
+          <text x="76" y="38" fill="#fff" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle">5 Years</text>
+          <text x="76" y="55" fill="#ecfdf5" font-size="10.5" font-family="Arial" text-anchor="middle">Foundational (Age 3–8)</text>
+          <text x="76" y="70" fill="#d1fae5" font-size="9" font-family="Arial" text-anchor="middle">Play + Activity Based</text>
+
+          <rect x="157" y="14" width="136" height="68" rx="6" fill="#0284c7"/>
+          <text x="225" y="38" fill="#fff" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle">3 Years</text>
+          <text x="225" y="55" fill="#e0f2fe" font-size="10.5" font-family="Arial" text-anchor="middle">Preparatory (Age 8–11)</text>
+          <text x="225" y="70" fill="#bae6fd" font-size="9" font-family="Arial" text-anchor="middle">Classes 3–5 (Discovery)</text>
+
+          <rect x="306" y="14" width="136" height="68" rx="6" fill="#7c3aed"/>
+          <text x="374" y="38" fill="#fff" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle">3 Years</text>
+          <text x="374" y="55" fill="#f3e8ff" font-size="10.5" font-family="Arial" text-anchor="middle">Middle (Age 11–14)</text>
+          <text x="374" y="70" fill="#ddd6fe" font-size="9" font-family="Arial" text-anchor="middle">Classes 6–8 (Coding/Voc.)</text>
+
+          <rect x="455" y="14" width="136" height="68" rx="6" fill="#d97706"/>
+          <text x="523" y="38" fill="#fff" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle">4 Years</text>
+          <text x="523" y="55" fill="#fef3c7" font-size="10.5" font-family="Arial" text-anchor="middle">Secondary (Age 14–18)</text>
+          <text x="523" y="70" fill="#fde68a" font-size="9" font-family="Arial" text-anchor="middle">Classes 9–12 (Critical)</text>
+        </svg>
+        <figcaption>Fig 5.1: NEP 2020 — 5+3+3+4 Curricular &amp; Pedagogical Structure</figcaption>
+      </figure>
+
+      <h3>1. Key Highlights of NEP 2020</h3>
+      <ul>
+        <li><b>Mother Tongue / Regional Language:</b> Kam se kam <b>Grade 5</b> tak teaching ka medium ghar ki bhasha hona chahiye.</li>
+        <li><b>Holistic Progress Card (360°):</b> Teacher assessment ke saath <b>Self-Assessment aur Peer-Assessment</b> bhi shamil hoga.</li>
+        <li><b>PARAKH:</b> Performance Assessment, Review, and Analysis of Knowledge for Holistic Development.</li>
+        <li><b>FLN (NIPUN Bharat):</b> Foundational Literacy and Numeracy — Grade 3 tak har bachcha basic reading aur maths seekhe.</li>
+      </ul>
+
+      <h3>2. Assessment Types (CCE)</h3>
+      <table>
+        <tr><th>Term</th><th>When Used?</th><th>Purpose</th></tr>
+        <tr><td><b>Assessment FOR Learning</b> (Formative)</td><td>During the lesson / year</td><td>Feedback dena aur teaching-learning improve karna.</td></tr>
+        <tr><td><b>Assessment OF Learning</b> (Summative)</td><td>End of term / year</td><td>Grading, marks, ya pass/fail decision lena.</td></tr>
+        <tr><td><b>Assessment AS Learning</b></td><td>Continuous self-check</td><td>Bachcha khud apni mistakes pehchanta aur sudharta hai.</td></tr>
+        <tr><td><b>Diagnostic Teaching</b></td><td>Before remediation</td><td>Learning gap ya kamzori ko <i>identify</i> karna.</td></tr>
+        <tr><td><b>Remedial Teaching</b></td><td>After diagnosis</td><td>Identify ki hui kamzori ko <i>solve</i> karna.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>NCF 2005 Core Principles:</b> Knowledge ko school ke baahar ki real life se jodna, <i>Rote Method</i> se shift karna, curriculum ko textbook se aage le jaana, exams ko flexible banana, aur democratic values sikhana.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 5 — NEP 2020 &amp; Assessment</span><span>Page 5 of 10</span></div>
+  </div>
+
+  <!-- PAGE 6: CHAPTER 6 -->
+  <div class="page" id="page-6">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part III — Subject Pedagogy</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 6</div>
+      <h2 class="chapter-title">Language Pedagogy (Hindi / English / Urdu)</h2>
+      <p>Language pedagogy ke sawal Hindi, English aur Urdu teeno sections mein aate hain. Agar aap **Acquisition vs Learning**, **Noam Chomsky**, aur **LSRW skills** samajh lein, toh language section mein achha score karna aasaan ho jaata hai.</p>
+
+      <h3>1. Language Acquisition vs Language Learning</h3>
+      <table>
+        <tr><th>Feature</th><th>Acquisition (Bhasha Arjan)</th><th>Learning (Bhasha Adhigam)</th></tr>
+        <tr><td><b>Process</b></td><td>Natural, subconscious (bina zyada effort ke).</td><td>Formal, conscious (school aur grammar rules ke saath).</td></tr>
+        <tr><td><b>Environment</b></td><td>Home, family, aur daily surroundings (Mother tongue).</td><td>Classroom, teacher, textbooks (2nd / Foreign language).</td></tr>
+        <tr><td><b>Grammar</b></td><td>Bachcha bina rules yaad kiye bolna seekh jaata hai.</td><td>Rules aur structure ko deliberately practice karna padta hai.</td></tr>
+      </table>
+
+      <h3>2. Noam Chomsky &amp; Key Language Theorists</h3>
+      <ul>
+        <li><b>Noam Chomsky (Innatism / LAD):</b> Bachche dimaag mein <b>Language Acquisition Device (LAD)</b> aur <b>Universal Grammar</b> ke saath paida hote hain.</li>
+        <li><b>Stephen Krashen (Comprehensible Input — i+1):</b> Bachche ko uske current level (<i>i</i>) se thoda upar (+1) ka meaningful content dena chahiye.</li>
+        <li><b>B.F. Skinner (Behaviorism):</b> Bhasha <i>Imitation (nakal)</i> aur <i>Reinforcement</i> se seekhi jaati hai.</li>
+      </ul>
+
+      <h3>3. LSRW Skills &amp; Reading Sub-Skills</h3>
+      <table>
+        <tr><th>Skill Type</th><th>Skills</th><th>Sub-Skill / Exam Term</th></tr>
+        <tr><td><b>Receptive (Input)</b></td><td><b>L</b>istening &amp; <b>R</b>eading</td><td>Samajhkar receive karna.</td></tr>
+        <tr><td><b>Productive (Output)</b></td><td><b>S</b>peaking &amp; <b>W</b>riting</td><td>Apne ideas express karna.</td></tr>
+        <tr><td><b>Skimming</b></td><td>Fast Reading</td><td>Text ka <i>main idea / gist</i> jaldi nikalna.</td></tr>
+        <tr><td><b>Scanning</b></td><td>Targeted Reading</td><td>Kisi <i>specific fact, date ya number</i> ko dhoondna.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Golden Rule (Multilingualism):</b> Classroom mein bachchon ki alag-alag mother tongues ko problem nahi, balki ek <b>Resource (sansadhan)</b> ke roop mein use karna chahiye.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 6 — Language Pedagogy</span><span>Page 6 of 10</span></div>
+  </div>
+
+  <!-- PAGE 7: CHAPTER 7 -->
+  <div class="page" id="page-7">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part III — Subject Pedagogy</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 7</div>
+      <h2 class="chapter-title">Maths Pedagogy &amp; Van Hiele Levels</h2>
+      <p><b>NCF 2005</b> ke mutabik school maths ka main goal sirf calculation nahi, balki bachche ki soch ka <b>"Mathematization"</b> (logical thinking) karna hai. Is page par <b>Van Hiele's Geometric Thinking</b> aur primary maths ke core concepts diye gaye hain.</p>
+
+      <h3>1. Van Hiele's 5 Levels of Geometric Thinking</h3>
+      <figure>
+        <svg viewBox="0 0 600 95" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="14" width="112" height="68" rx="6" fill="#0f172a"/>
+          <text x="62" y="36" fill="#10b981" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">Level 0</text>
+          <text x="62" y="52" fill="#f8fafc" font-size="9.5" font-family="Arial" text-anchor="middle">Visualization</text>
+          <text x="62" y="68" fill="#cbd5e1" font-size="8.5" font-family="Arial" text-anchor="middle">Shape by look</text>
+
+          <rect x="125" y="14" width="112" height="68" rx="6" fill="#0f172a"/>
+          <text x="181" y="36" fill="#10b981" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">Level 1</text>
+          <text x="181" y="52" fill="#f8fafc" font-size="9.5" font-family="Arial" text-anchor="middle">Analysis</text>
+          <text x="181" y="68" fill="#cbd5e1" font-size="8.5" font-family="Arial" text-anchor="middle">By properties</text>
+
+          <rect x="244" y="14" width="112" height="68" rx="6" fill="#0f172a"/>
+          <text x="300" y="36" fill="#10b981" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">Level 2</text>
+          <text x="300" y="52" fill="#f8fafc" font-size="9.5" font-family="Arial" text-anchor="middle">Informal Ded.</text>
+          <text x="300" y="68" fill="#cbd5e1" font-size="8.5" font-family="Arial" text-anchor="middle">Relationships</text>
+
+          <rect x="363" y="14" width="112" height="68" rx="6" fill="#0f172a"/>
+          <text x="419" y="36" fill="#10b981" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">Level 3</text>
+          <text x="419" y="52" fill="#f8fafc" font-size="9.5" font-family="Arial" text-anchor="middle">Formal Ded.</text>
+          <text x="419" y="68" fill="#cbd5e1" font-size="8.5" font-family="Arial" text-anchor="middle">Proofs &amp; Theorems</text>
+
+          <rect x="482" y="14" width="112" height="68" rx="6" fill="#0f172a"/>
+          <text x="538" y="36" fill="#10b981" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">Level 4</text>
+          <text x="538" y="52" fill="#f8fafc" font-size="9.5" font-family="Arial" text-anchor="middle">Rigor</text>
+          <text x="538" y="68" fill="#cbd5e1" font-size="8.5" font-family="Arial" text-anchor="middle">Abstract Systems</text>
+        </svg>
+        <figcaption>Fig 7.1: Van Hiele Levels — Bachcha pehle shape ko dekhkar (e.g., samosa = triangle) pehchanta hai</figcaption>
+      </figure>
+
+      <h3>2. Essential Teaching-Learning Materials (TLM) in Maths</h3>
+      <table>
+        <tr><th>TLM Tool</th><th>Best Used For Teaching</th></tr>
+        <tr><td><b>Abacus (Gintara)</b></td><td>Place value (ikaai, dahaai), counting, simple addition/subtraction.</td></tr>
+        <tr><td><b>GeoBoard</b></td><td>2D geometric shapes (triangle, square, rectangle), area &amp; perimeter.</td></tr>
+        <tr><td><b>Tangram</b></td><td>Spatial understanding aur creative shape puzzles (7-piece Chinese puzzle).</td></tr>
+        <tr><td><b>Graph Paper / Grid</b></td><td>Decimals (0.1 vs 0.2), fractions aur multiplication concepts.</td></tr>
+        <tr><td><b>Dienes Blocks</b></td><td>Base-10 number system, regrouping aur borrowing.</td></tr>
+      </table>
+
+      <h3>3. Open-Ended vs Close-Ended Maths Questions</h3>
+      <ul>
+        <li><b>Close-Ended (1 Fixed Answer):</b> e.g., <i>"5 + 3 kitna hota hai?"</i> — Isse convergent thinking check hoti hai.</li>
+        <li><b>Open-Ended (Many Right Answers):</b> e.g., <i>"Aise do numbers batao jinka sum 8 ho."</i> — Isse creativity aur critical thinking badhti hai.</li>
+      </ul>
+
+      <div class="box">
+        <b>ELPS Sequence for Primary Maths:</b> <b>E</b>xperience (real objects) &rarr; <b>L</b>anguage (story/talk) &rarr; <b>P</b>icture (drawing) &rarr; <b>S</b>ymbol (written numbers like 2+3=5).
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 7 — Maths Pedagogy</span><span>Page 7 of 10</span></div>
+  </div>
+
+  <!-- PAGE 8: CHAPTER 8 -->
+  <div class="page" id="page-8">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part IV — Exam Elimination Hack</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 8</div>
+      <h2 class="chapter-title">Tag Words Hack &amp; Option Elimination</h2>
+      <p>Pedagogy ke zyada tar MCQs mein agar aap <b>Positive aur Negative Tag Words</b> pehchan lein, toh bina confuse hue galat options ko jaldi eliminate kar sakte hain. Ye list exam se ek din pehle zaroor revise karein:</p>
+
+      <div class="tag-grid">
+        <div class="tag-box tag-pos">
+          <b>&#10004; POSITIVE TAG WORDS (Choose These)</b>
+          <ul>
+            <li>Child-centered / Active participation</li>
+            <li>Hands-on activity / Exploration</li>
+            <li>Curiosity / Inquiry / Critical thinking</li>
+            <li>Real-life examples / Daily context</li>
+            <li>Multilingualism as a resource</li>
+            <li>Flexible / Inclusive / Empathy</li>
+            <li>Constructivism / Peer learning</li>
+            <li>Divergent thinking / Creativity</li>
+            <li>Errors are windows of learning</li>
+            <li>Intrinsic motivation / Self-efficacy</li>
+            <li>Open-ended questions / Discussion</li>
+            <li>Formative assessment / Portfolio</li>
+          </ul>
+        </div>
+        <div class="tag-box tag-neg">
+          <b>&#10008; NEGATIVE TAG WORDS (Eliminate These)</b>
+          <ul>
+            <li>Only / Solely / Strictly / Always / Never</li>
+            <li>Rote memorization / Drill / Practice</li>
+            <li>Passive listener / Lecture method</li>
+            <li>Punishment / Fear / Scolding / Shame</li>
+            <li>Marks / Ranking / Comparison / Competition</li>
+            <li>Ignore / Discourage mother tongue</li>
+            <li>Textbook-centered / Rigid rules</li>
+            <li>Standardized test for all</li>
+            <li>Gender stereotype / Bias / Labeling</li>
+            <li>Extrinsic reward only (chocolate/trophy)</li>
+            <li>Teacher-centered / Authority</li>
+            <li>Segregation / Separate special school</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Worked Option-Elimination Examples</h3>
+      <table>
+        <tr><th>Question Theme</th><th>Option A (Wrong — Negative Tag)</th><th>Option B (Right — Positive Tag)</th></tr>
+        <tr><td>Bachcha class mein galtiyan (errors) kar raha hai.</td><td>Use saza deni chahiye taaki woh dobara galti na kare.</td><td>Galtiyon ko <b>learning process ka hissa</b> maankar uski thinking samjhein.</td></tr>
+        <tr><td>Class mein alag-alag bhasha ke bachche hain.</td><td><b>Sirf</b> English ya Hindi bolne par zor dena chahiye.</td><td><b>Multilingualism ko ek resource</b> ke roop mein use karna chahiye.</td></tr>
+        <tr><td>Maths ka naya concept sikhana hai.</td><td>Board par formula likhkar 20 baar <b>ratta</b> lagwayein.</td><td><b>Real-life examples</b> aur hands-on activities se concept samjhayein.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Golden Rule:</b> Agar kisi sawal mein <b>"NOT" / "EXCEPT" / "LEAST"</b> pucha ho, toh uska answer typically <b>Negative Tag Word</b> wala option hota hai — sawal ko dhyan se do baar padhein!
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 8 — Tag Words Hack</span><span>Page 8 of 10</span></div>
+  </div>
+
+  <!-- PAGE 9: CHAPTER 9 -->
+  <div class="page" id="page-9">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part IV — Practice Questions</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 9</div>
+      <h2 class="chapter-title">12 Solved Scenario-Based MCQs (PYQ Style)</h2>
+      <div class="qa-grid">
+        <div class="qa-item">
+          <b>Q1.</b> Ek 6 saal ki bachchi sochti hai ki sabhi ko wahi pasand hai jo use pasand hai. Piaget ke hisaab se ye kya hai?<br>
+          <b>Ans:</b> <i>Egocentrism</i> (Pre-operational stage ka feature).
+        </div>
+        <div class="qa-item">
+          <b>Q2.</b> Teacher ek puzzle solve karte waqt bachche ko sirf thoda hint deti hai. Vygotsky ise kya kehte hain?<br>
+          <b>Ans:</b> <i>Scaffolding</i> (Temporary support inside ZPD).
+        </div>
+        <div class="qa-item">
+          <b>Q3.</b> Ek student 'b' ko 'd' aur 'was' ko 'saw' padhta hai. Use kaunsi learning difficulty ho sakti hai?<br>
+          <b>Ans:</b> <i>Dyslexia</i> (Reading-related difficulty).
+        </div>
+        <div class="qa-item">
+          <b>Q4.</b> "Bachcha sirf isliye homework karta hai kyunki use saza se bachna hai." Kohlberg ki kaunsi stage hai?<br>
+          <b>Ans:</b> <i>Pre-Conventional (Obedience &amp; Punishment)</i>.
+        </div>
+        <div class="qa-item">
+          <b>Q5.</b> Assessment <b>FOR</b> Learning ka main uddeshya (purpose) kya hota hai?<br>
+          <b>Ans:</b> <i>Learning ko improve karna aur feedback dena</i> (Formative).
+        </div>
+        <div class="qa-item">
+          <b>Q6.</b> Class mein "Sirf ladke hi football khelenge" kehna kya darshata hai?<br>
+          <b>Ans:</b> <i>Gender Stereotype</i> (Eliminate/discourage this).
+        </div>
+        <div class="qa-item">
+          <b>Q7.</b> Bachchon ko samajik (social) banana shuru karne wali Primary Agency kaunsi hai?<br>
+          <b>Ans:</b> <i>Family (Parivar)</i>.
+        </div>
+        <div class="qa-item">
+          <b>Q8.</b> "Decimal numbers 0.2 aur 0.20 ko compare karna hai." Sabse best TLM kaunsa hoga?<br>
+          <b>Ans:</b> <i>Graph Paper / Grid Paper</i> (Visual comparison).
+        </div>
+        <div class="qa-item">
+          <b>Q9.</b> Ek bachcha bina rules yaad kiye ghar ki bhasha bolna seekh jaata hai. Ise kya kehte hain?<br>
+          <b>Ans:</b> <i>Language Acquisition</i> (Natural process).
+        </div>
+        <div class="qa-item">
+          <b>Q10.</b> Newspaper mein cricket score jaldi dhoondna kaunsi reading skill hai?<br>
+          <b>Ans:</b> <i>Scanning</i> (Searching for specific info).
+        </div>
+        <div class="qa-item">
+          <b>Q11.</b> NEP 2020 ke according foundational stage (5 years) kis age group ke liye hai?<br>
+          <b>Ans:</b> <i>3 to 8 Years</i> (Pre-school + Class 1 &amp; 2).
+        </div>
+        <div class="qa-item">
+          <b>Q12.</b> Ek bachcha khud ki feelings aur strengths ko achhe se samajhta hai. Gardner ke hisaab se ye kaunsi intelligence hai?<br>
+          <b>Ans:</b> <i>Intrapersonal Intelligence</i>.
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:16px;">
+        <b>Practice Strategy:</b> In sawalon ko padhte waqt pehle answer chhupa kar khud guess karein, phir check karein ki kaunsa <b>Theory ya Tag Word</b> apply hua hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 9 — Solved Scenario MCQs</span><span>Page 9 of 10</span></div>
+  </div>
+
+  <!-- PAGE 10: CHAPTER 10 -->
+  <div class="page" id="page-10">
+    <div class="page-header">
+      <span>CTET &amp; TET Complete Pedagogy Guide</span>
+      <span>Part IV — Final Revision</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 10</div>
+      <h2 class="chapter-title">30 Rapid-Fire One-Liners &amp; Exam-Day Plan</h2>
+      <div class="qa-grid">
+        <div class="qa-item"><b>1. Schema</b> shabd kisne diya? — <i>Jean Piaget</i></div>
+        <div class="qa-item"><b>2. Scaffolding</b> ka matlab? — <i>Temporary help (Vygotsky)</i></div>
+        <div class="qa-item"><b>3. "Little Scientists"</b> kisne kaha? — <i>Jean Piaget</i></div>
+        <div class="qa-item"><b>4. NCF 2005</b> ka motto? — <i>Learning Without Burden</i></div>
+        <div class="qa-item"><b>5. RTE Act 2009</b> laagu date? — <i>1 April 2010</i></div>
+        <div class="qa-item"><b>6. Dysgraphia</b> kis se related? — <i>Writing disorder</i></div>
+        <div class="qa-item"><b>7. Dyscalculia</b> kis se related? — <i>Maths calculation</i></div>
+        <div class="qa-item"><b>8. Gender</b> kaisa construct hai? — <i>Social construct</i></div>
+        <div class="qa-item"><b>9. Sex</b> kaisa construct hai? — <i>Biological construct</i></div>
+        <div class="qa-item"><b>10. 360° report card</b> (NEP)? — <i>Holistic Progress Card</i></div>
+        <div class="qa-item"><b>11. Convergent thinking</b> = ? — <i>Intelligence (1 answer)</i></div>
+        <div class="qa-item"><b>12. Divergent thinking</b> = ? — <i>Creativity (many ideas)</i></div>
+        <div class="qa-item"><b>13. Cephalocaudal</b> direction? — <i>Head to Toe</i></div>
+        <div class="qa-item"><b>14. Proximodistal</b> direction? — <i>Center to Outward</i></div>
+        <div class="qa-item"><b>15. Heinz Dilemma</b> theory? — <i>Kohlberg (Moral)</i></div>
+        <div class="qa-item"><b>16. RPWD Act 2016</b> disabilities? — <i>21 Disabilities</i></div>
+        <div class="qa-item"><b>17. Braille Script</b> dots count? — <i>6 Dots</i></div>
+        <div class="qa-item"><b>18. Object Permanence</b> stage? — <i>Sensorimotor (0–2)</i></div>
+        <div class="qa-item"><b>19. Conservation</b> kis stage mein? — <i>Concrete Op. (7–11)</i></div>
+        <div class="qa-item"><b>20. Abstract thinking</b> stage? — <i>Formal Op. (11+)</i></div>
+        <div class="qa-item"><b>21. MKO</b> full form? — <i>More Knowledgeable Other</i></div>
+        <div class="qa-item"><b>22. ZPD</b> full form? — <i>Zone of Proximal Development</i></div>
+        <div class="qa-item"><b>23. LAD</b> (Language) kisne diya? — <i>Noam Chomsky</i></div>
+        <div class="qa-item"><b>24. Skimming</b> ka matlab? — <i>Reading for main idea</i></div>
+        <div class="qa-item"><b>25. GeoBoard</b> kis kaam aata hai? — <i>2D shapes &amp; area</i></div>
+        <div class="qa-item"><b>26. Abacus</b> kis kaam aata hai? — <i>Place value / counting</i></div>
+        <div class="qa-item"><b>27. Diagnostic test</b> ka goal? — <i>Identify learning gaps</i></div>
+        <div class="qa-item"><b>28. Remedial teaching</b> ka goal? — <i>Solve learning gaps</i></div>
+        <div class="qa-item"><b>29. Multiple Intelligences</b>? — <i>8 Types (Gardner)</i></div>
+        <div class="qa-item"><b>30. Bloom's Taxonomy</b> top level? — <i>Create (Revised)</i></div>
+      </div>
+
+      <h3>Suggested 150-Minute Exam Time Plan</h3>
+      <table>
+        <tr><th>Section</th><th>Questions</th><th>Suggested Time</th></tr>
+        <tr><td>CDP (Child Development &amp; Pedagogy)</td><td>30 MCQs</td><td>~25 Minutes</td></tr>
+        <tr><td>Language I &amp; Language II</td><td>60 MCQs (30+30)</td><td>~55 Minutes</td></tr>
+        <tr><td>Maths / EVS / Social Studies / Science</td><td>60 MCQs</td><td>~60 Minutes</td></tr>
+        <tr><td>Final Review &amp; Unanswered Check</td><td>—</td><td>~10 Minutes</td></tr>
+      </table>
+
+      <div class="box" style="text-align:center; margin-top:10px;">
+        <b>All the Best for Your CTET / TET Exam!</b><br>
+        Audio explanation sunne ke liye ReadAndListen Library mein <b>"Listen Book"</b> button par click karein.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 10 — Final Revision &amp; Exam Plan</span><span>Page 10 of 10</span></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">&larr; Prev</button>
+    <div class="page-indicator" id="page-indicator">Page 1 of 10</div>
+    <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next &rarr;</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 10;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      currentPage = num;
+      const target = document.getElementById('page-' + currentPage);
+      if (target) target.classList.add('active');
+      updateNav();
+      window.scrollTo(0, 0);
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        goToPage(next);
+      }
+    }
+
+    function updateNav() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const indicator = document.getElementById('page-indicator');
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      indicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>
