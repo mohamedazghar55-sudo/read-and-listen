@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCERT Class 10 Board Exam Quick Revision Guide — 10-Page A4 Edition</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1526;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1f2937;
+      padding: 18px 10px 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tools {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .print-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+    }
+    .print-btn:hover { border-color: #10b981; color: #10b981; }
+
+    /* Standard A4 Book Page */
+    .page {
+      display: none;
+      width: 210mm;
+      min-height: 297mm;
+      background: #faf3e0;
+      color: #1f2937;
+      padding: 18mm 18mm 16mm 18mm;
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      border: 1px solid #e2d5b5;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .page.active { display: flex; }
+
+    .page-header {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #78716c;
+      border-bottom: 1px solid #d6c7a1;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-content {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .page-footer {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #78716c;
+      border-top: 1px solid #d6c7a1;
+      padding-top: 8px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Typography */
+    .chapter-label {
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #059669;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chapter-title {
+      text-align: center;
+      font-size: 22.5px;
+      color: #0f172a;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 14.5px;
+      color: #0f172a;
+      margin: 13px 0 6px;
+      border-left: 4px solid #10b981;
+      padding-left: 8px;
+    }
+    p { margin-bottom: 8px; text-align: justify; }
+    ul, ol { margin: 5px 0 10px 20px; }
+    li { margin-bottom: 4px; }
+
+    /* Highlight Boxes */
+    .box {
+      background: #f3e8ce;
+      border: 1px solid #d6c7a1;
+      border-left: 4px solid #d4af37;
+      padding: 10px 12px;
+      border-radius: 5px;
+      margin: 11px 0;
+      font-size: 12.8px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 9px 0 11px;
+      font-size: 12.2px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #c9b994;
+      padding: 6.5px 8.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0f172a; color: #f8fafc; }
+    tr:nth-child(even) td { background: #f3e8ce; }
+
+    /* Figures */
+    figure {
+      margin: 10px 0;
+      text-align: center;
+      background: #fffdf7;
+      border: 1px solid #d6c7a1;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    figcaption {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #57534e;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    svg { max-width: 100%; height: auto; }
+
+    /* Two-column Q&A */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 11.8px;
+      line-height: 1.48;
+    }
+    .qa-item {
+      border-bottom: 1px dashed #d6c7a1;
+      padding-bottom: 4.5px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .page { width: 100%; min-height: auto; padding: 18px 14px; }
+      .qa-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 20px; }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .nav-bar { display: none !important; }
+      .page {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button class="print-btn" onclick="window.print()">Print / Save A4 PDF</button>
+  </div>
+
+  <!-- PAGE 1: PHYSICS -->
+  <div class="page active" id="page-1">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part I — Science (Physics)</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 1 • Physics</div>
+      <h2 class="chapter-title">Light, Electricity &amp; Key Formulas</h2>
+      <p>Board exams mein numericals aur ray diagrams se sabse zyada marks milte hain. Neeche diye gaye formulas aur sign-conventions ko exam se pehle zaroor revise karein.</p>
+
+      <h3>1. Light — Reflection &amp; Refraction Formula Sheet</h3>
+      <table>
+        <tr><th>Concept</th><th>Formula</th><th>Key Note / SI Unit</th></tr>
+        <tr><td><b>Mirror Formula</b></td><td>1/f = 1/v + 1/u</td><td>u is negative; f is (−) for Concave, (+) for Convex.</td></tr>
+        <tr><td><b>Lens Formula</b></td><td>1/f = 1/v − 1/u</td><td>f is (+) for Convex lens, (−) for Concave lens.</td></tr>
+        <tr><td><b>Magnification (Mirror / Lens)</b></td><td>m = h'/h = −v/u (Mirror) | v/u (Lens)</td><td>m &lt; 0: Real &amp; Inverted; m &gt; 0: Virtual &amp; Erect.</td></tr>
+        <tr><td><b>Power of a Lens</b></td><td>P = 1 / f (in metres)</td><td>SI Unit: Dioptre (D).</td></tr>
+        <tr><td><b>Snell's Law (Refraction)</b></td><td>n = sin i / sin r = c / v</td><td>n = Refractive Index (no unit).</td></tr>
+      </table>
+
+      <h3>2. Electricity &amp; Magnetic Effects</h3>
+      <figure>
+        <svg viewBox="0 0 600 95" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="136" height="68" rx="6" fill="#0f172a"/>
+          <text x="76" y="38" fill="#10b981" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">Ohm's Law</text>
+          <text x="76" y="58" fill="#facc15" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle">V = I × R</text>
+          <text x="76" y="73" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">R = ρ (L / A)</text>
+
+          <rect x="157" y="14" width="136" height="68" rx="6" fill="#0f172a"/>
+          <text x="225" y="38" fill="#10b981" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">Series &amp; Parallel</text>
+          <text x="225" y="56" fill="#facc15" font-size="10.5" font-family="Arial" text-anchor="middle">Rₛ = R₁ + R₂ + R₃</text>
+          <text x="225" y="72" fill="#cbd5e1" font-size="10" font-family="Arial" text-anchor="middle">1/Rₚ = 1/R₁ + 1/R₂</text>
+
+          <rect x="306" y="14" width="136" height="68" rx="6" fill="#0f172a"/>
+          <text x="374" y="38" fill="#10b981" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">Electric Power</text>
+          <text x="374" y="58" fill="#facc15" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">P = V·I = I²R = V²/R</text>
+          <text x="374" y="73" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">1 kWh = 3.6 × 10⁶ J</text>
+
+          <rect x="455" y="14" width="136" height="68" rx="6" fill="#0f172a"/>
+          <text x="523" y="38" fill="#10b981" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">Joule's Heating</text>
+          <text x="523" y="58" fill="#facc15" font-size="13" font-family="Arial" font-weight="bold" text-anchor="middle">H = I² · R · t</text>
+          <text x="523" y="73" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">Unit: Joule (J)</text>
+        </svg>
+        <figcaption>Fig 1.1: Core Electricity Formulas for Class 10 Board Numericals</figcaption>
+      </figure>
+
+      <h3>3. Human Eye &amp; Magnetism Quick Notes</h3>
+      <ul>
+        <li><b>Myopia (Near-sightedness):</b> Door ki cheezein dhundli; corrected using a <b>Concave lens</b>.</li>
+        <li><b>Hypermetropia (Far-sightedness):</b> Paas ki cheezein dhundli; corrected using a <b>Convex lens</b>.</li>
+        <li><b>Fleming's Left-Hand Rule:</b> Electric Motor mein Force ki direction nikalne ke liye (Thumb = Force, Forefinger = Field, Middle = Current).</li>
+        <li><b>Right-Hand Thumb Rule:</b> Straight current-carrying wire ke around Magnetic Field ki direction batata hai.</li>
+      </ul>
+
+      <div class="box">
+        <b>Board Exam Tip:</b> Numerical solve karte waqt hamesha pehle <b>Given</b> values likhein, units (cm to m) convert karein, formula box mein likhein, aur final answer ke saath SI unit zaroor dalein.
+      </div>
+    </div>
+    <div class="page-footer"><span>Science — Physics Cheat Sheet</span><span>Page 1 of 10</span></div>
+  </div>
+
+  <!-- PAGE 2: CHEMISTRY -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part I — Science (Chemistry)</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 2 • Chemistry</div>
+      <h2 class="chapter-title">Reactions, Acids/Bases &amp; Carbon Compounds</h2>
+
+      <h3>1. Types of Chemical Reactions</h3>
+      <table>
+        <tr><th>Reaction Type</th><th>General Pattern</th><th>Classic NCERT Example</th></tr>
+        <tr><td><b>Combination</b></td><td>A + B → AB</td><td>CaO + H₂O → Ca(OH)₂ (Slaked lime + Heat)</td></tr>
+        <tr><td><b>Decomposition</b></td><td>AB → A + B</td><td>2FeSO₄ → Fe₂O₃ + SO₂ + SO₃ (Thermal)</td></tr>
+        <tr><td><b>Displacement</b></td><td>A + BC → AC + B</td><td>Fe + CuSO₄ → FeSO₄ + Cu</td></tr>
+        <tr><td><b>Double Displacement</b></td><td>AB + CD → AD + CB</td><td>Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl</td></tr>
+        <tr><td><b>Redox (Oxidation + Reduction)</b></td><td>O₂ gain / H₂ loss</td><td>CuO + H₂ → Cu + H₂O</td></tr>
+      </table>
+
+      <h3>2. Acids, Bases &amp; Important Salts</h3>
+      <ul>
+        <li><b>pH Scale (0 to 14):</b> pH &lt; 7 = Acidic, pH = 7 = Neutral (Pure water), pH &gt; 7 = Basic. Tooth decay starts when mouth pH falls below <b>5.5</b>.</li>
+        <li><b>Bleaching Powder (CaOCl₂):</b> Dry slaked lime + Cl₂. Used for disinfecting drinking water.</li>
+        <li><b>Baking Soda (NaHCO₃):</b> Sodium hydrogen carbonate — antacid aur baking mein use hota hai.</li>
+        <li><b>Washing Soda (Na₂CO₃·10H₂O):</b> Permanent hardness of water hatane ke kaam aata hai.</li>
+        <li><b>Plaster of Paris (CaSO₄·½H₂O):</b> Gypsum ko 373K par heat karke banaya jaata hai.</li>
+      </ul>
+
+      <h3>3. Metals &amp; Non-Metals + Reactivity Series</h3>
+      <div class="box">
+        <b>Reactivity Trick (High to Low):</b> <b>K &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Pb &gt; [H] &gt; Cu &gt; Hg &gt; Ag &gt; Au</b><br>
+        <i>(Most reactive: Potassium; Least reactive: Gold).</i> Amphoteric oxides: <b>Al₂O₃</b> aur <b>ZnO</b> (acid aur base dono se react karte hain).
+      </div>
+
+      <h3>4. Carbon &amp; Its Compounds (Functional Groups)</h3>
+      <table>
+        <tr><th>Homologous Series</th><th>General Formula</th><th>Functional Group / Suffix</th></tr>
+        <tr><td><b>Alkanes (Single bond)</b></td><td>CₙH₂ₙ₊₂</td><td>—ane (e.g., Methane CH₄)</td></tr>
+        <tr><td><b>Alkenes (Double bond)</b></td><td>CₙH₂ₙ</td><td>—ene (e.g., Ethene C₂H₄)</td></tr>
+        <tr><td><b>Alkynes (Triple bond)</b></td><td>CₙH₂ₙ₋₂</td><td>—yne (e.g., Ethyne C₂H₂)</td></tr>
+        <tr><td><b>Alcohols</b></td><td>CₙH₂ₙ₊₁OH</td><td>—OH (—ol, e.g., Ethanol)</td></tr>
+        <tr><td><b>Carboxylic Acids</b></td><td>R—COOH</td><td>—COOH (—oic acid, e.g., Ethanoic acid)</td></tr>
+      </table>
+    </div>
+    <div class="page-footer"><span>Science — Chemistry Cheat Sheet</span><span>Page 2 of 10</span></div>
+  </div>
+
+  <!-- PAGE 3: BIOLOGY -->
+  <div class="page" id="page-3">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part I — Science (Biology)</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 3 • Biology</div>
+      <h2 class="chapter-title">Life Processes, Control &amp; Heredity</h2>
+
+      <h3>1. Life Processes Quick Table</h3>
+      <table>
+        <tr><th>Process</th><th>Key Organ / Site</th><th>Important Equation / Fact</th></tr>
+        <tr><td><b>Photosynthesis</b></td><td>Chloroplast (Leaves)</td><td>6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (Sunlight + Chlorophyll)</td></tr>
+        <tr><td><b>Human Digestion</b></td><td>Mouth → Stomach → Small Intestine</td><td>Complete digestion &amp; absorption happens in <b>Small Intestine</b> (Villi).</td></tr>
+        <tr><td><b>Respiration</b></td><td>Mitochondria (Cell)</td><td>Aerobic = 38 ATP; Anaerobic (Yeast) = Ethanol + CO₂ + 2 ATP.</td></tr>
+        <tr><td><b>Transportation</b></td><td>Heart (4 chambers) + Xylem/Phloem</td><td><b>Xylem:</b> Water &amp; minerals (upward). <b>Phloem:</b> Food (bidirectional).</td></tr>
+        <tr><td><b>Excretion</b></td><td>Kidneys (Nephron)</td><td>Nephron is the structural &amp; functional filtration unit of kidney.</td></tr>
+      </table>
+
+      <h3>2. Control &amp; Coordination (Brain &amp; Hormones)</h3>
+      <ul>
+        <li><b>Neuron (Nerve Cell):</b> Dendrite → Cell Body → Axon → Nerve Ending (Synapse gap par chemical signal).</li>
+        <li><b>Brain Parts:</b> <b>Cerebrum</b> (thinking/memory), <b>Cerebellum</b> (balance &amp; posture), <b>Medulla</b> (heartbeat, breathing).</li>
+        <li><b>Plant Hormones:</b> <b>Auxin</b> (cell elongation / phototropism), <b>Gibberellin</b> (stem growth), <b>Cytokinin</b> (cell division), <b>Abscisic Acid</b> (growth inhibitor / wilting).</li>
+        <li><b>Endocrine Glands:</b> Insulin (Pancreas — sugar control), Adrenaline (Adrenal — fight/flight), Thyroxine (Thyroid — metabolism).</li>
+      </ul>
+
+      <h3>3. Reproduction &amp; Heredity (Mendel's Genetics)</h3>
+      <ul>
+        <li><b>Asexual Modes:</b> Binary Fission (<i>Amoeba</i>), Budding (<i>Hydra, Yeast</i>), Fragmentation (<i>Spirogyra</i>), Regeneration (<i>Planaria</i>).</li>
+        <li><b>Mendel's Monohybrid Cross (F₂):</b> Phenotypic ratio = <b>3 : 1</b> (Tall : Dwarf); Genotypic ratio = <b>1 : 2 : 1</b>.</li>
+        <li><b>Dihybrid Cross (F₂):</b> Phenotypic ratio = <b>9 : 3 : 3 : 1</b>.</li>
+        <li><b>Sex Determination:</b> Human female = <b>XX</b>, Male = <b>XY</b>. Father's sperm determines the child's sex.</li>
+      </ul>
+
+      <div class="box">
+        <b>Our Environment (10% Law):</b> Food chain mein ek trophic level se agle level par sirf <b>10% energy</b> transfer hoti hai; baaki 90% heat/metabolism mein use ho jaati hai. Ozone layer formula: <b>O₃</b> (depleted by CFCs).
+      </div>
+    </div>
+    <div class="page-footer"><span>Science — Biology Cheat Sheet</span><span>Page 3 of 10</span></div>
+  </div>
+
+  <!-- PAGE 4: MATHS (ALGEBRA & AP) -->
+  <div class="page" id="page-4">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part II — Mathematics</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 4 • Mathematics</div>
+      <h2 class="chapter-title">Real Numbers, Polynomials, Quadratics &amp; AP</h2>
+
+      <h3>1. Real Numbers &amp; Polynomials</h3>
+      <ul>
+        <li><b>HCF &amp; LCM Relation (for 2 numbers):</b> <b>HCF(a, b) × LCM(a, b) = a × b</b>.</li>
+        <li><b>Quadratic Polynomial:</b> p(x) = ax² + bx + c. If zeros are α and β:
+          <br>Sum of zeros: <b>α + β = −b / a</b> &nbsp;|&nbsp; Product of zeros: <b>α · β = c / a</b>.</li>
+      </ul>
+
+      <h3>2. Pair of Linear Equations (a₁x + b₁y + c₁ = 0 &amp; a₂x + b₂y + c₂ = 0)</h3>
+      <table>
+        <tr><th>Condition</th><th>Graphical Representation</th><th>Number of Solutions</th></tr>
+        <tr><td><b>a₁/a₂ ≠ b₁/b₂</b></td><td>Intersecting Lines</td><td>Exactly 1 (Unique solution — Consistent)</td></tr>
+        <tr><td><b>a₁/a₂ = b₁/b₂ = c₁/c₂</b></td><td>Coincident Lines</td><td>Infinitely many solutions (Dependent/Consistent)</td></tr>
+        <tr><td><b>a₁/a₂ = b₁/b₂ ≠ c₁/c₂</b></td><td>Parallel Lines</td><td>No solution (Inconsistent)</td></tr>
+      </table>
+
+      <h3>3. Quadratic Equations (ax² + bx + c = 0)</h3>
+      <ul>
+        <li><b>Quadratic Formula:</b> x = <b>[ −b ± √(b² − 4ac) ] / 2a</b></li>
+        <li><b>Discriminant (D = b² − 4ac):</b>
+          <ul>
+            <li><b>D &gt; 0:</b> Two distinct real roots.</li>
+            <li><b>D = 0:</b> Two equal real roots (x = −b / 2a).</li>
+            <li><b>D &lt; 0:</b> No real roots.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>4. Arithmetic Progressions (AP)</h3>
+      <table>
+        <tr><th>Term</th><th>Formula</th><th>Where</th></tr>
+        <tr><td><b>n-th term</b></td><td>aₙ = a + (n − 1)d</td><td>a = first term, d = common difference</td></tr>
+        <tr><td><b>Sum of n terms</b></td><td>Sₙ = (n/2) [2a + (n − 1)d]</td><td>Or Sₙ = (n/2) (a + l), l = last term</td></tr>
+        <tr><td><b>Relation</b></td><td>aₙ = Sₙ − Sₙ₋₁</td><td>Useful when Sₙ is directly given</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Quick Algebra Identities:</b> (a+b)² = a² + 2ab + b² &nbsp;|&nbsp; (a−b)² = a² − 2ab + b² &nbsp;|&nbsp; a² − b² = (a+b)(a−b) &nbsp;|&nbsp; (a+b)³ = a³ + b³ + 3ab(a+b).
+      </div>
+    </div>
+    <div class="page-footer"><span>Mathematics — Algebra &amp; AP</span><span>Page 4 of 10</span></div>
+  </div>
+
+  <!-- PAGE 5: MATHS (TRIGONOMETRY & COORDINATE) -->
+  <div class="page" id="page-5">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part II — Mathematics</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 5 • Mathematics</div>
+      <h2 class="chapter-title">Trigonometry &amp; Coordinate Geometry</h2>
+
+      <h3>1. Trigonometric Ratios &amp; Identities</h3>
+      <p>Right-angled triangle mein (<b>P</b> = Perpendicular, <b>B</b> = Base, <b>H</b> = Hypotenuse):<br>
+      <b>sin θ = P/H</b> &nbsp;|&nbsp; <b>cos θ = B/H</b> &nbsp;|&nbsp; <b>tan θ = P/B = sin θ / cos θ</b><br>
+      Reciprocals: <b>cosec θ = 1/sin θ</b> &nbsp;|&nbsp; <b>sec θ = 1/cos θ</b> &nbsp;|&nbsp; <b>cot θ = 1/tan θ</b>.</p>
+
+      <table>
+        <tr><th>Ratio</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+        <tr><td><b>sin θ</b></td><td>0</td><td>1/2</td><td>1/√2</td><td>√3/2</td><td>1</td></tr>
+        <tr><td><b>cos θ</b></td><td>1</td><td>√3/2</td><td>1/√2</td><td>1/2</td><td>0</td></tr>
+        <tr><td><b>tan θ</b></td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>Not Defined</td></tr>
+      </table>
+
+      <div class="box">
+        <b>3 Golden Trigonometric Identities:</b><br>
+        1. <b>sin²θ + cos²θ = 1</b> &nbsp;&nbsp; 2. <b>1 + tan²θ = sec²θ</b> &nbsp;&nbsp; 3. <b>1 + cot²θ = cosec²θ</b>
+      </div>
+
+      <h3>2. Coordinate Geometry Formulas</h3>
+      <table>
+        <tr><th>Formula Name</th><th>Expression</th><th>Usage</th></tr>
+        <tr><td><b>Distance Formula</b></td><td>d = √[(x₂ − x₁)² + (y₂ − y₁)²]</td><td>Length between two points A &amp; B.</td></tr>
+        <tr><td><b>Section Formula (Internal)</b></td><td>x = (m₁x₂ + m₂x₁)/(m₁+m₂), y = (m₁y₂ + m₂y₁)/(m₁+m₂)</td><td>Point dividing AB in ratio m₁ : m₂.</td></tr>
+        <tr><td><b>Mid-Point Formula</b></td><td>x = (x₁ + x₂)/2, y = (y₁ + y₂)/2</td><td>When ratio is 1 : 1.</td></tr>
+      </table>
+
+      <h3>3. Heights &amp; Distances Quick Tip</h3>
+      <ul>
+        <li><b>Angle of Elevation:</b> Neeche se upar dekhne par horizontal line ke saath banne wala angle.</li>
+        <li><b>Angle of Depression:</b> Upar se neeche dekhne par horizontal line ke saath banne wala angle (alternate interior angle = elevation).</li>
+      </ul>
+    </div>
+    <div class="page-footer"><span>Mathematics — Trigonometry &amp; Coordinate</span><span>Page 5 of 10</span></div>
+  </div>
+
+  <!-- PAGE 6: MATHS (MENSURATION, STATS & PROBABILITY) -->
+  <div class="page" id="page-6">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part II — Mathematics</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 6 • Mathematics</div>
+      <h2 class="chapter-title">Mensuration, Circles, Stats &amp; Probability</h2>
+
+      <h3>1. Surface Areas &amp; Volumes Cheat Sheet</h3>
+      <table>
+        <tr><th>3D Solid</th><th>Curved / Lateral SA</th><th>Total Surface Area</th><th>Volume</th></tr>
+        <tr><td><b>Cube (side a)</b></td><td>4a²</td><td>6a²</td><td>a³</td></tr>
+        <tr><td><b>Cuboid (l, b, h)</b></td><td>2h(l + b)</td><td>2(lb + bh + hl)</td><td>l × b × h</td></tr>
+        <tr><td><b>Cylinder (r, h)</b></td><td>2πrh</td><td>2πr(r + h)</td><td>πr²h</td></tr>
+        <tr><td><b>Cone (r, h, l)</b></td><td>πrl</td><td>πr(r + l)</td><td>⅓ πr²h</td></tr>
+        <tr><td><b>Sphere (r)</b></td><td>4πr²</td><td>4πr²</td><td>4/3 πr³</td></tr>
+        <tr><td><b>Hemisphere (r)</b></td><td>2πr²</td><td>3πr²</td><td>2/3 πr³</td></tr>
+      </table>
+
+      <h3>2. Circles &amp; Areas Related to Circles</h3>
+      <ul>
+        <li><b>Length of an Arc:</b> (θ / 360°) × 2πr &nbsp;|&nbsp; <b>Area of a Sector:</b> (θ / 360°) × πr².</li>
+        <li><b>Tangent Theorem:</b> Tangent at any point of a circle is perpendicular (90°) to the radius at the point of contact.</li>
+        <li><b>External Point Tangents:</b> Kisi external point se circle par khinchi gayi dono tangents ki length <b>equal</b> hoti hai.</li>
+      </ul>
+
+      <h3>3. Statistics &amp; Probability</h3>
+      <ul>
+        <li><b>Mean (Direct):</b> x̄ = Σfᵢxᵢ / Σfᵢ</li>
+        <li><b>Mode (Grouped):</b> Mode = l + [ (f₁ − f₀) / (2f₁ − f₀ − f₂) ] × h</li>
+        <li><b>Median (Grouped):</b> Median = l + [ (n/2 − cf) / f ] × h</li>
+        <li><b>Empirical Relationship:</b> <b>3 Median = Mode + 2 Mean</b></li>
+        <li><b>Probability:</b> P(E) = Favourable Outcomes / Total Outcomes. Note: <b>0 ≤ P(E) ≤ 1</b> and <b>P(E) + P(not E) = 1</b>.</li>
+      </ul>
+
+      <div class="box">
+        <b>Triangle Similarity (BPT / Thales Theorem):</b> Agar ek line triangle ki kisi side ke parallel draw ki jaye, toh woh baaki do sides ko <b>same ratio</b> mein divide karti hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>Mathematics — Mensuration &amp; Statistics</span><span>Page 6 of 10</span></div>
+  </div>
+
+  <!-- PAGE 7: SOCIAL SCIENCE (HISTORY) -->
+  <div class="page" id="page-7">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part III — Social Science (History)</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 7 • History</div>
+      <h2 class="chapter-title">Nationalism in Europe &amp; India — Timeline</h2>
+
+      <h3>1. Key Dates: Nationalism in India</h3>
+      <table>
+        <tr><th>Year</th><th>Historical Event</th><th>Key Significance</th></tr>
+        <tr><td><b>1915</b></td><td>Gandhiji returns to India</td><td>South Africa se wapsi; Satyagraha ki shuruat.</td></tr>
+        <tr><td><b>1917–1918</b></td><td>Champaran, Kheda &amp; Ahmedabad</td><td>Early local Satyagraha movements (indigo, tax, mill workers).</td></tr>
+        <tr><td><b>1919</b></td><td>Rowlatt Act &amp; Jallianwala Bagh</td><td>13 April 1919 (Amritsar); nationwide hartal aur Khilafat issue.</td></tr>
+        <tr><td><b>1920–1922</b></td><td>Non-Cooperation Movement</td><td>Chauri Chaura incident (Feb 1922) ke baad call-off kiya gaya.</td></tr>
+        <tr><td><b>1928</b></td><td>Simon Commission</td><td>No Indian member — protested with "Go Back Simon".</td></tr>
+        <tr><td><b>1929</b></td><td>Lahore Congress Session</td><td>President J.L. Nehru — <b>Purna Swaraj</b> demand (26 Jan 1930).</td></tr>
+        <tr><td><b>1930</b></td><td>Dandi March (Salt Satyagraha)</td><td>12 March to 6 April 1930 — Civil Disobedience Movement start.</td></tr>
+        <tr><td><b>1932</b></td><td>Poona Pact</td><td>Gandhiji &amp; Dr. B.R. Ambedkar (reserved seats for depressed classes).</td></tr>
+      </table>
+
+      <h3>2. Nationalism in Europe &amp; Print Culture</h3>
+      <ul>
+        <li><b>1789:</b> French Revolution — Idea of Nation-State, Tricolour flag, aur Estates General ka transformation.</li>
+        <li><b>1804:</b> Napoleonic Code (Civil Code) — Feudal privileges khatam, equality before law.</li>
+        <li><b>1815:</b> Treaty of Vienna — Napoleon ki haar ke baad conservatism restore kiya gaya (Duke Metternich).</li>
+        <li><b>1861 &amp; 1871:</b> Unification of Italy (1861 — Garibaldi, Cavour, Mazzini) &amp; Germany (1871 — Otto von Bismarck).</li>
+        <li><b>Print Culture:</b> <b>Johannes Gutenberg</b> ne 1448 ke aas-paas pehla mechanical printing press banaya (Bible print hui).</li>
+      </ul>
+
+      <div class="box">
+        <b>Map Pointing Tip:</b> History map mein hamesha 3 Congress Sessions (<b>Calcutta 1920, Nagpur 1920, Madras 1927</b>) aur <b>Champaran, Kheda, Ahmedabad, Amritsar, Chauri Chaura, Dandi</b> ki exact location practice karke jayein.
+      </div>
+    </div>
+    <div class="page-footer"><span>Social Science — History Timeline</span><span>Page 7 of 10</span></div>
+  </div>
+
+  <!-- PAGE 8: SOCIAL SCIENCE (CIVICS, ECO, GEO) -->
+  <div class="page" id="page-8">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part III — Civics, Economics &amp; Geography</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 8 • SST Core</div>
+      <h2 class="chapter-title">Civics, Economics &amp; Geography Essentials</h2>
+
+      <h3>1. Civics (Democratic Politics)</h3>
+      <ul>
+        <li><b>Power Sharing:</b> Horizontal (Legislature, Executive, Judiciary — checks &amp; balances) aur Vertical (Central, State, Local Govt).</li>
+        <li><b>Federalism:</b> Union List (Defence, Banking), State List (Police, Agriculture), Concurrent List (Education, Forests).</li>
+        <li><b>Political Parties:</b> 3 components — Leaders, Active Members, aur Followers. Multi-party system India mein prevalent hai.</li>
+      </ul>
+
+      <h3>2. Economics (Understanding Economic Development)</h3>
+      <table>
+        <tr><th>Sector / Concept</th><th>Key Features / Examples</th></tr>
+        <tr><td><b>Primary Sector</b></td><td>Natural resources extraction (Agriculture, Fishing, Mining, Dairy).</td></tr>
+        <tr><td><b>Secondary Sector</b></td><td>Manufacturing &amp; industrial processing (Textiles, Sugar mill, Steel).</td></tr>
+        <tr><td><b>Tertiary Sector</b></td><td>Services (Banking, Transport, IT, Teaching) — largest GDP contributor in India.</td></tr>
+        <tr><td><b>SHGs (Self Help Groups)</b></td><td>15–20 rural members pooled savings; collateral-free cheap loans to avoid moneylenders.</td></tr>
+        <tr><td><b>Globalization &amp; MNCs</b></td><td>Rapid integration between countries via trade, foreign investment (FDI), &amp; technology.</td></tr>
+      </table>
+
+      <h3>3. Geography (Major Soil &amp; Crop Types)</h3>
+      <table>
+        <tr><th>Soil / Crop Type</th><th>Key Characteristics &amp; Major States</th></tr>
+        <tr><td><b>Alluvial Soil</b></td><td>Sabse fertile; Northern plains (Punjab, UP, Bihar); ideal for Wheat &amp; Rice.</td></tr>
+        <tr><td><b>Black (Regur) Soil</b></td><td>Moisture-retaining; Deccan plateau (Maharashtra, Gujarat); best for <b>Cotton</b>.</td></tr>
+        <tr><td><b>Kharif Crops</b></td><td>Monsoon sown (June–July), harvested Sept–Oct: Rice, Maize, Cotton, Jowar.</td></tr>
+        <tr><td><b>Rabi Crops</b></td><td>Winter sown (Oct–Dec), harvested April–June: Wheat, Barley, Peas, Mustard.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>HDI (Human Development Index):</b> UNDP sirf Income (Per Capita) nahi dekhta, balki <b>Health (Life Expectancy) + Education (Literacy/Schooling) + Income</b> teeno ko compare karta hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>Social Science — Civics, Eco &amp; Geo</span><span>Page 8 of 10</span></div>
+  </div>
+
+  <!-- PAGE 9: 20 SOLVED BOARD MCQs -->
+  <div class="page" id="page-9">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part IV — Practice MCQs</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 9 • Practice</div>
+      <h2 class="chapter-title">Top 20 High-Probability Board MCQs (Solved)</h2>
+      <div class="qa-grid">
+        <div class="qa-item"><b>1.</b> SI unit of Power of a lens? — <i>Dioptre (D)</i></div>
+        <div class="qa-item"><b>2.</b> Which mirror gives wide rear-view? — <i>Convex Mirror</i></div>
+        <div class="qa-item"><b>3.</b> Device to measure electric current? — <i>Ammeter (in series)</i></div>
+        <div class="qa-item"><b>4.</b> Gas evolved when acid reacts with metal? — <i>Hydrogen (H₂)</i></div>
+        <div class="qa-item"><b>5.</b> Chemical name of Plaster of Paris? — <i>Calcium sulphate hemihydrate</i></div>
+        <div class="qa-item"><b>6.</b> Metal liquid at room temperature? — <i>Mercury (Hg)</i></div>
+        <div class="qa-item"><b>7.</b> Structural unit of Human Kidney? — <i>Nephron</i></div>
+        <div class="qa-item"><b>8.</b> Tissue transporting water in plants? — <i>Xylem</i></div>
+        <div class="qa-item"><b>9.</b> Mendel's monohybrid F₂ ratio? — <i>3 : 1</i></div>
+        <div class="qa-item"><b>10.</b> If D = 0 in quadratic eq., roots are? — <i>Real &amp; Equal</i></div>
+        <div class="qa-item"><b>11.</b> Value of sin²60° + cos²60°? — <i>1</i></div>
+        <div class="qa-item"><b>12.</b> Distance of (3, 4) from origin? — <i>√(9+16) = 5 units</i></div>
+        <div class="qa-item"><b>13.</b> 3 Median − 2 Mean = ? — <i>Mode</i></div>
+        <div class="qa-item"><b>14.</b> Probability of an impossible event? — <i>0</i></div>
+        <div class="qa-item"><b>15.</b> Who unified Germany in 1871? — <i>Otto von Bismarck</i></div>
+        <div class="qa-item"><b>16.</b> Year of Jallianwala Bagh tragedy? — <i>1919 (13 April)</i></div>
+        <div class="qa-item"><b>17.</b> Soil best suited for cotton cultivation? — <i>Black (Regur) Soil</i></div>
+        <div class="qa-item"><b>18.</b> Example of a Rabi crop? — <i>Wheat / Mustard</i></div>
+        <div class="qa-item"><b>19.</b> Which sector provides services? — <i>Tertiary Sector</i></div>
+        <div class="qa-item"><b>20.</b> Power sharing among govt organs? — <i>Horizontal Power Sharing</i></div>
+      </div>
+
+      <div class="box" style="margin-top:16px;">
+        <b>Assertion-Reason MCQ Hack:</b> Pehle dono statements ko alag-alag <b>True / False</b> check karein. Agar dono True hain, toh beech mein <b>"because"</b> lagakar padhein — agar sentence logical lage toh Option (A), warna Option (B).
+      </div>
+    </div>
+    <div class="page-footer"><span>20 High-Probability Solved MCQs</span><span>Page 9 of 10</span></div>
+  </div>
+
+  <!-- PAGE 10: EXAM STRATEGY -->
+  <div class="page" id="page-10">
+    <div class="page-header">
+      <span>NCERT Class 10 Board Revision Guide</span>
+      <span>Part IV — Exam-Day Strategy</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Page 10 • Exam Strategy</div>
+      <h2 class="chapter-title">3-Hour Time Plan &amp; Presentation Tips</h2>
+      <p>Board exams mein sirf padhai hi nahi, balki <b>clean presentation aur smart time management</b> se bhi 5–10 extra marks mil jaate hain. Ye final checklist exam hall mein zaroor follow karein:</p>
+
+      <h3>1. Suggested 180-Minute Board Paper Time Plan</h3>
+      <table>
+        <tr><th>Paper Section</th><th>Question Type</th><th>Suggested Time</th></tr>
+        <tr><td><b>Reading Time (Before start)</b></td><td>Read full paper &amp; mark easy Qs</td><td>15 Minutes (extra)</td></tr>
+        <tr><td><b>Section A (MCQs / 1-Mark)</b></td><td>20 Objective Questions</td><td>25–30 Minutes</td></tr>
+        <tr><td><b>Section B &amp; C (2 &amp; 3-Mark)</b></td><td>Short Answer Questions</td><td>65 Minutes</td></tr>
+        <tr><td><b>Section D (5-Mark)</b></td><td>Long Answers / Derivations</td><td>45 Minutes</td></tr>
+        <tr><td><b>Section E (Case-Based)</b></td><td>Passage / Data Questions</td><td>25 Minutes</td></tr>
+        <tr><td><b>Final Revision</b></td><td>Check units, diagrams &amp; Q numbers</td><td>15 Minutes</td></tr>
+      </table>
+
+      <h3>2. High-Scoring Answer Presentation Checklist</h3>
+      <ul>
+        <li><b>Point-Wise Answers:</b> Long paragraphs ke bajaye bullet points aur headings use karein — examiner ko check karne mein aasaani hoti hai.</li>
+        <li><b>Box Your Final Answer:</b> Maths aur Physics ke numericals mein final answer ko pencil se box mein band karein.</li>
+        <li><b>Label Diagrams Clearly:</b> Science aur Geography mein pencil se neat diagrams banayein aur saare labels ek hi side mein straight lines se likhein.</li>
+        <li><b>Underline Keywords:</b> Important terms, dates, aur formulas ko black pen ya pencil se underline karein.</li>
+        <li><b>Attempt Everything:</b> Negative marking nahi hoti — kisi sawal par atak jayein toh uske liye space chhodkar aage badhein aur end mein zaroor attempt karein.</li>
+      </ul>
+
+      <div class="box" style="text-align:center; margin-top:16px;">
+        <b>All the Best for Your Class 10 Board Exams!</b><br>
+        Audio explanation sunne ke liye ReadAndListen Library mein <b>"Listen Book"</b> button par click karein.
+      </div>
+    </div>
+    <div class="page-footer"><span>Exam-Day Strategy &amp; Final Checklist</span><span>Page 10 of 10</span></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">&larr; Prev</button>
+    <div class="page-indicator" id="page-indicator">Page 1 of 10</div>
+    <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next &rarr;</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 10;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      currentPage = num;
+      const target = document.getElementById('page-' + currentPage);
+      if (target) target.classList.add('active');
+      updateNav();
+      window.scrollTo(0, 0);
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        goToPage(next);
+      }
+    }
+
+    function updateNav() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const indicator = document.getElementById('page-indicator');
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      indicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>

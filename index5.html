@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World History: Ancient Civilizations to Modern Era — 10-Page A4 Edition</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1526;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1f2937;
+      padding: 18px 10px 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tools {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .print-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+    }
+    .print-btn:hover { border-color: #10b981; color: #10b981; }
+
+    /* Standard A4 Book Page */
+    .page {
+      display: none;
+      width: 210mm;
+      min-height: 297mm;
+      background: #faf3e0;
+      color: #1f2937;
+      padding: 18mm 18mm 16mm 18mm;
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      border: 1px solid #e2d5b5;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .page.active { display: flex; }
+
+    .page-header {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #78716c;
+      border-bottom: 1px solid #d6c7a1;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-content {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .page-footer {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #78716c;
+      border-top: 1px solid #d6c7a1;
+      padding-top: 8px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Typography */
+    .chapter-label {
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #059669;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chapter-title {
+      text-align: center;
+      font-size: 22.5px;
+      color: #0f172a;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 14.5px;
+      color: #0f172a;
+      margin: 13px 0 6px;
+      border-left: 4px solid #10b981;
+      padding-left: 8px;
+    }
+    p { margin-bottom: 8px; text-align: justify; }
+    ul, ol { margin: 5px 0 10px 20px; }
+    li { margin-bottom: 4px; }
+
+    /* Highlight Boxes */
+    .box {
+      background: #f3e8ce;
+      border: 1px solid #d6c7a1;
+      border-left: 4px solid #d4af37;
+      padding: 10px 12px;
+      border-radius: 5px;
+      margin: 11px 0;
+      font-size: 12.8px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 9px 0 11px;
+      font-size: 12.2px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #c9b994;
+      padding: 6.5px 8.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0f172a; color: #f8fafc; }
+    tr:nth-child(even) td { background: #f3e8ce; }
+
+    /* Figures */
+    figure {
+      margin: 10px 0;
+      text-align: center;
+      background: #fffdf7;
+      border: 1px solid #d6c7a1;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    figcaption {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #57534e;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    svg { max-width: 100%; height: auto; }
+
+    /* Two-column Q&A */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 11.8px;
+      line-height: 1.48;
+    }
+    .qa-item {
+      border-bottom: 1px dashed #d6c7a1;
+      padding-bottom: 4.5px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .page { width: 100%; min-height: auto; padding: 18px 14px; }
+      .qa-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 20px; }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .nav-bar { display: none !important; }
+      .page {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button class="print-btn" onclick="window.print()">Print / Save A4 PDF</button>
+  </div>
+
+  <!-- PAGE 1: PREHISTORY TO FIRST FARMERS -->
+  <div class="page active" id="page-1">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part I — Origins of Humanity</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 1</div>
+      <h2 class="chapter-title">Prehistory to First Farmers</h2>
+      <p>Human civilization ki kahani sirf kings aur wars se nahi, balki <b>Cognitive Revolution</b>, <b>Agricultural Revolution</b>, aur early tool-making se shuru hui thi.</p>
+
+      <h3>1. Major Revolutions in Early Human History</h3>
+      <figure>
+        <svg viewBox="0 0 600 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="180" height="72" rx="7" fill="#0f172a"/>
+          <text x="98" y="37" fill="#10b981" font-size="11.5" font-family="Arial" font-weight="bold" text-anchor="middle">1. Cognitive (~70,000 BCE)</text>
+          <text x="98" y="55" fill="#f8fafc" font-size="10" font-family="Arial" text-anchor="middle">Complex language &amp; myths</text>
+          <text x="98" y="71" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">Flexible mass cooperation</text>
+
+          <rect x="210" y="14" width="180" height="72" rx="7" fill="#1e293b"/>
+          <text x="300" y="37" fill="#facc15" font-size="11.5" font-family="Arial" font-weight="bold" text-anchor="middle">2. Agricultural (~10,000 BCE)</text>
+          <text x="300" y="55" fill="#f8fafc" font-size="10" font-family="Arial" text-anchor="middle">Farming &amp; animal herding</text>
+          <text x="300" y="71" fill="#cbd5e1" font-size="9" font-family="Arial" text-anchor="middle">Permanent villages &amp; surplus</text>
+
+          <rect x="412" y="14" width="180" height="72" rx="7" fill="#065f46"/>
+          <text x="502" y="37" fill="#a7f3d0" font-size="11.5" font-family="Arial" font-weight="bold" text-anchor="middle">3. Bronze &amp; Cities (~3,300 BCE)</text>
+          <text x="502" y="55" fill="#f8fafc" font-size="10" font-family="Arial" text-anchor="middle">Writing, laws &amp; trade</text>
+          <text x="502" y="71" fill="#d1fae5" font-size="9" font-family="Arial" text-anchor="middle">First states &amp; empires</text>
+        </svg>
+        <figcaption>Fig 1.1: The Three Foundational Shifts Before Classical Empires</figcaption>
+      </figure>
+
+      <h3>2. Stone Age Stages</h3>
+      <table>
+        <tr><th>Era</th><th>Approx. Period</th><th>Key Tools &amp; Lifestyle</th></tr>
+        <tr><td><b>Paleolithic (Old Stone)</b></td><td>~2.5M – 10,000 BCE</td><td>Hunter-gatherers, chipped stone tools, discovery of fire, cave art.</td></tr>
+        <tr><td><b>Mesolithic (Middle Stone)</b></td><td>~10,000 – 8,000 BCE</td><td>Microliths (small sharp tools), early fishing, transitional camps.</td></tr>
+        <tr><td><b>Neolithic (New Stone)</b></td><td>~8,000 – 3,300 BCE</td><td>Polished tools, agriculture (wheat, barley, rice), pottery, wheel.</td></tr>
+      </table>
+
+      <h3>3. Why the Fertile Crescent Led Early Farming</h3>
+      <ul>
+        <li><b>Geography Advantage:</b> Middle East ke Fertile Crescent (Tigris–Euphrates valleys) mein wild wheat, barley, aur easily domesticated animals (sheep, goats, cattle) naturally maujood the.</li>
+        <li><b>Food Surplus → Specialization:</b> Jab sabko shikaar karne ki zaroorat nahi rahi, tab log weavers, potters, builders, scribes, aur rulers bane.</li>
+      </ul>
+
+      <div class="box">
+        <b>Core Historical Insight:</b> <i>Sapiens</i> ke mutabik humans ne duniya ko sirf taqat se nahi, balki <b>shared stories</b> (laws, money, nations, trade trusts) par bharosa karke cooperate karne ki shamta se jeeta.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 1 — Prehistory to First Farmers</span><span>Page 1 of 10</span></div>
+  </div>
+
+  <!-- PAGE 2: ANCIENT RIVER VALLEY CIVILIZATIONS -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part I — Cradle of Civilizations</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 2</div>
+      <h2 class="chapter-title">Ancient River Valley Civilizations</h2>
+      <p>Duniya ki 4 sabse badi prachin sabhyataein (ancient civilizations) upjau nadi ghatiyon (river valleys) ke kinare basi thin — kyunki paani se farming, transport, aur shahar (cities) bane.</p>
+
+      <h3>1. Comparison of the 4 Great River Civilizations</h3>
+      <table>
+        <tr><th>Civilization</th><th>River System</th><th>Script / Writing</th><th>Key Legacy &amp; Achievements</th></tr>
+        <tr><td><b>Mesopotamia</b> *(Sumer/Babylon)*</td><td>Tigris &amp; Euphrates</td><td><b>Cuneiform</b> (clay tablets)</td><td>Ziggurats, wheel, 60-minute hour, <b>Code of Hammurabi</b> (written law).</td></tr>
+        <tr><td><b>Ancient Egypt</b></td><td>Nile River</td><td><b>Hieroglyphics</b> (papyrus)</td><td>Pyramids of Giza, solar calendar (365 days), mummification, Pharaohs.</td></tr>
+        <tr><td><b>Indus Valley</b> *(Harappa/Mohenjo-daro)*</td><td>Indus &amp; Ghaggar-Hakra</td><td>Undeciphered pictographic</td><td>Grid-planned cities, covered drainage, standardized weights, Great Bath.</td></tr>
+        <tr><td><b>Ancient China</b> *(Shang/Zhou)*</td><td>Yellow River (Huang He)</td><td>Oracle bone script</td><td>Bronze casting, silk weaving, Mandate of Heaven philosophy.</td></tr>
+      </table>
+
+      <h3>2. Why Early Writing Changed History</h3>
+      <ul>
+        <li><b>Trade &amp; Accounting:</b> Pehli likhawat (Cuneiform) shayari ya kahaniyon ke liye nahi, balki <b>anaaj, tax, aur karz (debt)</b> ka hisaab rakhne ke liye shuru hui thi.</li>
+        <li><b>Code of Hammurabi (~1750 BCE):</b> Duniya ke sabse purane codified laws mein se ek — <i>"an eye for an eye"</i> principle, jisme har samajik varg ke liye alag saza tay thi.</li>
+        <li><b>Indus Urban Planning:</b> Harappa aur Mohenjo-daro apne advanced sanitation, baked-brick houses, aur peaceful maritime trade (with Mesopotamia) ke liye mashhoor the.</li>
+      </ul>
+
+      <div class="box">
+        <b>Bronze Age Collapse (~1200 BCE):</b> Droughts, trade disruptions, aur migrations ke kaaran Eastern Mediterranean ke kai bade Bronze Age kingdoms (Mycenae, Hittites) ek saath kamzor ya khatam ho gaye — jiske baad <b>Iron Age</b> shuru hua.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 2 — River Valley Civilizations</span><span>Page 2 of 10</span></div>
+  </div>
+
+  <!-- PAGE 3: CLASSICAL WORLD -->
+  <div class="page" id="page-3">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part II — Classical Empires</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 3</div>
+      <h2 class="chapter-title">Classical World: Persia, Greece &amp; Rome</h2>
+      <p>Iron Age ke dauran chhote city-states ne bade, well-organized empires ka roop liya — jinhone modern politics, philosophy, law, aur engineering ki neev rakhi.</p>
+
+      <h3>1. The Three Pillars of the Classical Era</h3>
+      <table>
+        <tr><th>Empire / Civilization</th><th>Peak Period</th><th>Governance &amp; Key Contributions</th></tr>
+        <tr><td><b>Achaemenid Persian Empire</b></td><td>~550 – 330 BCE</td><td>Cyrus the Great &amp; Darius I; <b>Satrapy</b> provincial system, Royal Road, tolerance of local customs.</td></tr>
+        <tr><td><b>Ancient Greece</b> *(Athens/Sparta)*</td><td>~500 – 323 BCE</td><td>Athens: Democracy, philosophy (Socrates, Plato, Aristotle). Alexander the Great spread Hellenistic culture.</td></tr>
+        <tr><td><b>Roman Republic &amp; Empire</b></td><td>~509 BCE – 476 CE</td><td>Senate, <b>Roman Law</b> (innocent until proven guilty), aqueducts, roads, concrete domes, Pax Romana.</td></tr>
+      </table>
+
+      <h3>2. Classical India &amp; China (Parallel Golden Ages)</h3>
+      <ul>
+        <li><b>Mauryan Empire (India, ~322–185 BCE):</b> Chandragupta Maurya aur <b>Ashoka the Great</b> (Kalinga War ke baad Dhamma aur rock edicts ka prachar).</li>
+        <li><b>Han Dynasty (China, 202 BCE–220 CE):</b> Silk Road trade shuru hui, paper ki khoj hui, aur Confucianism ko state philosophy banaya gaya.</li>
+      </ul>
+
+      <h3>3. Fall of the Western Roman Empire (476 CE)</h3>
+      <ul>
+        <li><b>Key Causes:</b> Over-expansion, economic inflation, political corruption, aur Germanic tribes ke continuous attacks.</li>
+        <li><b>Eastern Survival:</b> Eastern Roman Empire (<b>Byzantine Empire</b>, capital Constantinople) agle ~1,000 saal tak (1453 CE tak) mazboot bana raha.</li>
+      </ul>
+
+      <div class="box">
+        <b>Enduring Legacy:</b> Aaj ke modern democracies aur courts mein <b>Greek political thought</b> aur <b>Roman legal principles</b> (republic, senate, veto, written civil code) ki seedhi jhalak milti hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 3 — Classical World</span><span>Page 3 of 10</span></div>
+  </div>
+
+  <!-- PAGE 4: SILK ROADS & MEDIEVAL GOLDEN AGES -->
+  <div class="page" id="page-4">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part II — Trade &amp; Medieval Crossroads</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 4</div>
+      <h2 class="chapter-title">The Silk Roads &amp; Medieval Golden Ages</h2>
+      <p>Jab Europe Middle Ages (Feudalism) se guzar raha tha, tab <b>Asia, Middle East, aur China</b> science, trade, aur cultural exchange ke global center bane hue the.</p>
+
+      <h3>1. The Silk Roads (More Than Just Silk)</h3>
+      <ul>
+        <li><b>What Moved:</b> China se <i>silk, paper, gunpowder, compass</i>; India se <i>spices, textiles, zero/numerals</i>; Middle East aur Europe se <i>glassware, wool, silver</i>.</li>
+        <li><b>Ideas &amp; Diseases:</b> Buddhism Central Asia se China gaya; isi route se 14th century mein <b>Black Death (Bubonic Plague)</b> Europe tak pahunchi.</li>
+      </ul>
+
+      <h3>2. The Islamic Golden Age (~8th–13th Century)</h3>
+      <table>
+        <tr><th>Field</th><th>Key Scholar / Center</th><th>Global Impact</th></tr>
+        <tr><td><b>Knowledge Hub</b></td><td>House of Wisdom (Baghdad)</td><td>Greek, Persian, aur Indian texts ka Arabic translation &amp; preservation.</td></tr>
+        <tr><td><b>Mathematics</b></td><td>Al-Khwarizmi</td><td><b>Algebra</b> (al-jabr) aur Hindu-Arabic numerals ka Europe tak prachar.</td></tr>
+        <tr><td><b>Medicine</b></td><td>Ibn Sina (Avicenna)</td><td><i>The Canon of Medicine</i> — centuries tak Europe &amp; Asia mein padhi gayi.</td></tr>
+        <tr><td><b>Optics &amp; Science</b></td><td>Ibn al-Haytham</td><td>Early scientific method &amp; camera obscura experiments.</td></tr>
+      </table>
+
+      <h3>3. The Mongol Empire (13th Century)</h3>
+      <ul>
+        <li><b>Genghis Khan &amp; Kublai Khan:</b> Itihaas ka sabse bada connected land empire (Pacific Ocean se Eastern Europe tak).</li>
+        <li><b>Pax Mongolica:</b> Safe trade routes ki wajah se East aur West ke beech travelers (jaise <i>Marco Polo</i>) aur ideas tezi se aaye-gaye.</li>
+      </ul>
+
+      <div class="box">
+        <b>Perspective Shift (<i>The Silk Roads</i>):</b> Medieval world history ka center Europe nahi, balki <b>Baghdad, Samarkand, Constantinople, aur India/China ke trade hubs</b> the.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 4 — Silk Roads &amp; Golden Ages</span><span>Page 4 of 10</span></div>
+  </div>
+
+  <!-- PAGE 5: RENAISSANCE, REFORMATION & EXPLORATION -->
+  <div class="page" id="page-5">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part II — Dawn of the Modern World</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 5</div>
+      <h2 class="chapter-title">Renaissance, Reformation &amp; Exploration</h2>
+      <p>1400 se 1700 ke beech teen bade badlav — <b>Printing Press</b>, <b>Renaissance</b>, aur <b>Ocean Exploration</b> — ne duniya ko medieval era se nikal kar modern age mein daakhil kar diya.</p>
+
+      <h3>1. Key Pillars of Transition (1400–1700)</h3>
+      <table>
+        <tr><th>Movement</th><th>Time &amp; Origin</th><th>Core Transformation</th></tr>
+        <tr><td><b>Renaissance</b></td><td>14th–17th C. (Italy)</td><td>"Rebirth" of art, humanism, science (Leonardo da Vinci, Michelangelo, Galileo).</td></tr>
+        <tr><td><b>Printing Revolution</b></td><td>~1448 (Germany)</td><td><b>Johannes Gutenberg</b> — movable type press se books sasti aur fast chhapne lagi.</td></tr>
+        <tr><td><b>Reformation</b></td><td>1517 (Germany)</td><td><b>Martin Luther</b> — religious authority ko challenge kiya; Protestant churches bane.</td></tr>
+        <tr><td><b>Scientific Revolution</b></td><td>16th–17th C.</td><td>Copernicus, Galileo, Isaac Newton — observation &amp; math-based modern science.</td></tr>
+      </table>
+
+      <h3>2. Age of Exploration &amp; Columbian Exchange</h3>
+      <ul>
+        <li><b>Why Sea Routes?</b> 1453 mein Ottoman Empire dwara Constantinople par control ke baad Europe ne India aur Asia ke liye naye samundari raaste (sea routes) dhoondhe.</li>
+        <li><b>Key Voyages:</b> <b>Christopher Columbus (1492)</b> Americas pahunche; <b>Vasco da Gama (1498)</b> Cape of Good Hope ghoomkar Calicut (India) aaye.</li>
+        <li><b>Columbian Exchange:</b> Americas se <i>potatoes, tomatoes, maize, cocoa</i> Old World aaye; Europe se <i>horses, wheat</i> (aur devastating diseases) Americas gaye.</li>
+      </ul>
+
+      <div class="box">
+        <b>Turning Point:</b> Gutenberg ke <b>Printing Press</b> ke bina Renaissance, Reformation, aur Scientific Revolution itni tezi se poori duniya mein nahi phail paate — ye early human history ka sabse bada "information technology" jump tha.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 5 — Renaissance &amp; Exploration</span><span>Page 5 of 10</span></div>
+  </div>
+
+  <!-- PAGE 6: THE AGE OF REVOLUTIONS -->
+  <div class="page" id="page-6">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part III — The Modern Transformation</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 6</div>
+      <h2 class="chapter-title">The Age of Revolutions (1776–1848)</h2>
+      <p>18th aur 19th century mein teen bade revolutions — <b>American</b>, <b>French</b>, aur <b>Industrial</b> — ne kings aur feudal system ko kamzor karke modern democracies aur machine-based economies ki neev rakhi.</p>
+
+      <h3>1. Comparing the Three Major Revolutions</h3>
+      <table>
+        <tr><th>Revolution</th><th>Period &amp; Origin</th><th>Core Trigger &amp; Turning Point</th><th>Long-Term Global Impact</th></tr>
+        <tr><td><b>American Revolution</b></td><td>1775–1783 (USA)</td><td><i>"No Taxation Without Representation"</i>; Declaration of Independence (1776).</td><td>Pehli modern constitutional republic; human rights ka idea faila.</td></tr>
+        <tr><td><b>French Revolution</b></td><td>1789–1799 (France)</td><td>Social inequality (3 Estates), tax burden, food crisis; Bastille storming (14 July 1789).</td><td><b>Liberty, Equality, Fraternity</b>; feudal privileges khatam; Napoleonic Code.</td></tr>
+        <tr><td><b>Industrial Revolution</b></td><td>~1760–1840 (Britain)</td><td>Steam engine (James Watt), spinning jenny, coal &amp; iron factories.</td><td>Rural to urban shift; railways, mass production, global capitalism.</td></tr>
+      </table>
+
+      <h3>2. Rise of New Ideologies</h3>
+      <ul>
+        <li><b>Liberalism:</b> Individual freedom, written constitutions, free trade, aur voting rights ka samarthan.</li>
+        <li><b>Nationalism:</b> Bhasha, culture, aur shared history ke basis par sovereign nation-states ki maang.</li>
+        <li><b>Socialism / Marxism:</b> Industrial workers ke exploitation ke khilaf (Karl Marx &amp; Friedrich Engels, <i>The Communist Manifesto</i>, 1848).</li>
+      </ul>
+
+      <div class="box">
+        <b>Enlightenment Thinkers:</b> <b>John Locke</b> (Natural Rights — Life, Liberty, Property), <b>Voltaire</b> (Freedom of Speech), <b>Montesquieu</b> (Separation of Powers), aur <b>Rousseau</b> (Social Contract).
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 6 — The Age of Revolutions</span><span>Page 6 of 10</span></div>
+  </div>
+
+  <!-- PAGE 7: COLONIALISM, IMPERIALISM & NATIONALISM -->
+  <div class="page" id="page-7">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part III — Empire &amp; Resistance</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 7</div>
+      <h2 class="chapter-title">Colonialism, Imperialism &amp; Nationalism</h2>
+      <p>Industrial Revolution ke baad European powers ko apni factories ke liye <b>cheap raw materials</b> aur <b>new markets</b> ki zaroorat padi — jisse Asia aur Africa mein rapid colonization shuru hua.</p>
+
+      <h3>1. Key Imperial Shifts (1800–1914)</h3>
+      <table>
+        <tr><th>Region</th><th>Major Event / Pattern</th><th>Key Outcome</th></tr>
+        <tr><td><b>India</b></td><td>East India Co. → British Crown (1858)</td><td>1857 Revolt ke baad direct British Raj; rail/telegraph network, par heavy economic drain.</td></tr>
+        <tr><td><b>Africa</b></td><td>Scramble for Africa (Berlin Conf. 1884–85)</td><td>European powers ne bina local ethnic borders dekhe poora Africa map par baant liya.</td></tr>
+        <tr><td><b>China</b></td><td>Opium Wars (1839–1860)</td><td>Unequal treaties, Hong Kong ceded to Britain, spheres of influence.</td></tr>
+        <tr><td><b>Japan</b></td><td>Meiji Restoration (1868)</td><td>Feudalism khatam karke tezi se modernize &amp; industrialize hua; Asian power bana.</td></tr>
+      </table>
+
+      <h3>2. Unification in Europe (1861 &amp; 1871)</h3>
+      <ul>
+        <li><b>Italy (1861):</b> Mazzini (ideas), Cavour (diplomacy), aur Garibaldi (Red Shirts) ki koshishon se unify hua.</li>
+        <li><b>Germany (1871):</b> <b>Otto von Bismarck</b> ki <i>"Blood and Iron"</i> policy se Prussia ke under ek powerful German Empire bana.</li>
+      </ul>
+
+      <div class="box">
+        <b>Core Pattern:</b> Industrialization ne jahan Europe ki military aur economic taqat badhayi, wahin usi colonization ne Asia aur Africa mein <b>anti-colonial nationalism</b> (jaise India ka freedom movement) ko janm diya.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 7 — Colonialism &amp; Nationalism</span><span>Page 7 of 10</span></div>
+  </div>
+
+  <!-- PAGE 8: WORLD WARS I & II -->
+  <div class="page" id="page-8">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part IV — The 20th Century Crises</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 8</div>
+      <h2 class="chapter-title">World War I (1914–18) &amp; World War II (1939–45)</h2>
+      <p>20th century ki sabse badi do global wars ne purane European empires (Ottoman, Austro-Hungarian, Russian, German) ko khatam karke duniya ka power map poori tarah badal diya.</p>
+
+      <h3>1. Side-by-Side Comparison of the Two World Wars</h3>
+      <table>
+        <tr><th>Feature</th><th>World War I (1914–1918)</th><th>World War II (1939–1945)</th></tr>
+        <tr><td><b>Opposing Sides</b></td><td><b>Allies</b> (UK, France, Russia, USA) vs <b>Central Powers</b> (Germany, Austria-Hungary, Ottoman).</td><td><b>Allies</b> (UK, USSR, USA, China, France) vs <b>Axis</b> (Germany, Italy, Japan).</td></tr>
+        <tr><td><b>Immediate Trigger</b></td><td>Assassination of Archduke Franz Ferdinand (Sarajevo, June 1914).</td><td>Germany's invasion of Poland (1 September 1939).</td></tr>
+        <tr><td><b>Underlying Causes</b></td><td><b>MAIN</b>: Militarism, Alliances, Imperialism, Nationalism.</td><td>Harsh Treaty of Versailles (1919), Great Depression, Fascism/Nazism (Hitler).</td></tr>
+        <tr><td><b>Major Outcome</b></td><td>Russian Revolution (1917), League of Nations formed (1920).</td><td>United Nations formed (1945), Nuclear age begins, Europe divided.</td></tr>
+      </table>
+
+      <h3>2. Key Turning Points (1917–1945)</h3>
+      <ul>
+        <li><b>1917 Russian Revolution:</b> Bolsheviks (Vladimir Lenin) ne Tsar rule khatam karke world ka pehla Communist state (USSR) banaya.</li>
+        <li><b>1941 (WWII Shift):</b> Germany ne USSR par attack kiya (Operation Barbarossa) aur Japan ne USA ke <b>Pearl Harbor</b> par — dono superpowers war mein aayi.</li>
+        <li><b>1945 End of WWII:</b> May 1945 mein Germany ki haar; August 1945 mein Hiroshima &amp; Nagasaki par atomic bombs ke baad Japan ka surrender.</li>
+      </ul>
+
+      <div class="box">
+        <b>League vs UN:</b> WWI ke baad bana <i>League of Nations</i> WWII ko rok nahi saka. Isliye <b>24 October 1945</b> ko zyada strong mandate ke saath <b>United Nations (UN)</b> ki sthapna hui.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 8 — World Wars I &amp; II</span><span>Page 8 of 10</span></div>
+  </div>
+
+  <!-- PAGE 9: COLD WAR, DECOLONIZATION & MODERN TECH ERA -->
+  <div class="page" id="page-9">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part IV — Contemporary World</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 9</div>
+      <h2 class="chapter-title">Cold War, Decolonization &amp; Digital Era</h2>
+      <p>1945 ke baad duniya <b>do superpowers (USA aur USSR)</b> ke beech ideological competition mein bat gayi, jabki Asia aur Africa ke deshon ne ek ke baad ek azaadi (independence) hasil ki.</p>
+
+      <h3>1. Key Events of the Cold War Era (1947–1991)</h3>
+      <ul>
+        <li><b>Ideological Divide:</b> <b>USA (NATO)</b> — Capitalism &amp; Liberal Democracy vs <b>USSR (Warsaw Pact)</b> — Communism &amp; State-controlled economy.</li>
+        <li><b>Space Race &amp; Proxy Wars:</b> Korean War (1950–53), Cuban Missile Crisis (1962), Vietnam War; USSR ka <b>Sputnik (1957)</b> aur USA ka <b>Apollo 11 Moon Landing (1969)</b>.</li>
+        <li><b>Non-Aligned Movement (NAM, 1961):</b> India (Nehru), Egypt (Nasser), aur Yugoslavia (Tito) ne dono military blocs se alag rehne ka rasta chuna.</li>
+        <li><b>End of Cold War:</b> <b>1989</b> mein Berlin Wall giri aur <b>1991</b> mein USSR ka dissolution (15 independent republics bane).</li>
+      </ul>
+
+      <h3>2. Decolonization &amp; Rise of the Modern World</h3>
+      <table>
+        <tr><th>Era / Milestone</th><th>Key Highlights</th></tr>
+        <tr><td><b>Decolonization (1947–1975)</b></td><td>India &amp; Pakistan (1947), People's Republic of China (1949), Ghana &amp; Africa independence wave (1957–60s).</td></tr>
+        <tr><td><b>Globalization (1990s–2000s)</b></td><td>WTO (1995), rise of China &amp; India as major economies, global supply chains, European Union (Euro).</td></tr>
+        <tr><td><b>Information &amp; AI Era (2000s–Present)</b></td><td>Internet, smartphones, cloud computing, renewable energy transition, aur Generative AI revolution.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Big Picture Lesson (<i>The Lessons of History</i>):</b> Empires badalte hain, technology tez hoti hai, lekin human history ke core drivers — <b>geography, trade, cooperation, aur innovation</b> — hamesha wahi rehte hain.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 9 — Cold War to Digital Era</span><span>Page 9 of 10</span></div>
+  </div>
+
+  <!-- PAGE 10: 25 SOLVED CHRONOLOGICAL WORLD HISTORY MCQs -->
+  <div class="page" id="page-10">
+    <div class="page-header">
+      <span>World History: Ancient to Modern Era</span>
+      <span>Part IV — Practice MCQs</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 10</div>
+      <h2 class="chapter-title">Top 25 World History MCQs (Solved)</h2>
+      <div class="qa-grid">
+        <div class="qa-item"><b>1.</b> Shift from hunting-gathering to farming is called? — <i>Neolithic / Agricultural Revolution</i></div>
+        <div class="qa-item"><b>2.</b> Earliest writing script of Mesopotamia? — <i>Cuneiform (clay tablets)</i></div>
+        <div class="qa-item"><b>3.</b> Famous early written law code of Babylon? — <i>Code of Hammurabi</i></div>
+        <div class="qa-item"><b>4.</b> Writing system of Ancient Egypt? — <i>Hieroglyphics</i></div>
+        <div class="qa-item"><b>5.</b> Indus Valley cities known for grid planning? — <i>Harappa &amp; Mohenjo-daro</i></div>
+        <div class="qa-item"><b>6.</b> Provincial administration system of Persia? — <i>Satrapy System</i></div>
+        <div class="qa-item"><b>7.</b> City-state credited with early democracy? — <i>Athens (Greece)</i></div>
+        <div class="qa-item"><b>8.</b> Year Western Roman Empire fell? — <i>476 CE</i></div>
+        <div class="qa-item"><b>9.</b> Capital of the Byzantine Empire? — <i>Constantinople (now Istanbul)</i></div>
+        <div class="qa-item"><b>10.</b> Famous learning center in medieval Baghdad? — <i>House of Wisdom</i></div>
+        <div class="qa-item"><b>11.</b> Scholar behind "Algebra" (al-jabr)? — <i>Al-Khwarizmi</i></div>
+        <div class="qa-item"><b>12.</b> Author of "The Canon of Medicine"? — <i>Ibn Sina (Avicenna)</i></div>
+        <div class="qa-item"><b>13.</b> Who built the largest contiguous land empire? — <i>Mongol Empire (Genghis Khan)</i></div>
+        <div class="qa-item"><b>14.</b> Inventor of movable-type printing press in Europe? — <i>Johannes Gutenberg (~1448)</i></div>
+        <div class="qa-item"><b>15.</b> Leader of the 1517 Protestant Reformation? — <i>Martin Luther</i></div>
+        <div class="qa-item"><b>16.</b> Year Vasco da Gama reached Calicut, India? — <i>1498</i></div>
+        <div class="qa-item"><b>17.</b> Year the French Revolution began? — <i>1789 (14 July)</i></div>
+        <div class="qa-item"><b>18.</b> Revolution that began in Britain (~1760)? — <i>Industrial Revolution</i></div>
+        <div class="qa-item"><b>19.</b> Japan's modernization era starting in 1868? — <i>Meiji Restoration</i></div>
+        <div class="qa-item"><b>20.</b> Architect of German unification (1871)? — <i>Otto von Bismarck</i></div>
+        <div class="qa-item"><b>21.</b> Year of the Russian Bolshevik Revolution? — <i>1917</i></div>
+        <div class="qa-item"><b>22.</b> Event that triggered World War II (1939)? — <i>Germany invaded Poland</i></div>
+        <div class="qa-item"><b>23.</b> Date the United Nations (UN) was founded? — <i>24 October 1945</i></div>
+        <div class="qa-item"><b>24.</b> Year the Berlin Wall fell? — <i>1989</i></div>
+        <div class="qa-item"><b>25.</b> Year the Soviet Union (USSR) dissolved? — <i>1991</i></div>
+      </div>
+
+      <div class="box" style="text-align:center; margin-top:16px;">
+        <b>ReadAndListen — World History: Ancient to Modern Era Complete!</b><br>
+        Audio explanation sunne ke liye Library mein <b>"Listen Book"</b> button par click karein.
+      </div>
+    </div>
+    <div class="page-footer"><span>25 Solved World History MCQs</span><span>Page 10 of 10</span></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">&larr; Prev</button>
+    <div class="page-indicator" id="page-indicator">Page 1 of 10</div>
+    <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next &rarr;</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 10;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      currentPage = num;
+      const target = document.getElementById('page-' + currentPage);
+      if (target) target.classList.add('active');
+      updateNav();
+      window.scrollTo(0, 0);
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        goToPage(next);
+      }
+    }
+
+    function updateNav() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const indicator = document.getElementById('page-indicator');
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      indicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>

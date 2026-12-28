@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Geography & Atlas Quick Guide — 10-Page A4 Edition</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1526;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1f2937;
+      padding: 18px 10px 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tools {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .print-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+    }
+    .print-btn:hover { border-color: #10b981; color: #10b981; }
+
+    /* Standard A4 Book Page */
+    .page {
+      display: none;
+      width: 210mm;
+      min-height: 297mm;
+      background: #faf3e0;
+      color: #1f2937;
+      padding: 18mm 18mm 16mm 18mm;
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      border: 1px solid #e2d5b5;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .page.active { display: flex; }
+
+    .page-header {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #78716c;
+      border-bottom: 1px solid #d6c7a1;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-content {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .page-footer {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #78716c;
+      border-top: 1px solid #d6c7a1;
+      padding-top: 8px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Typography */
+    .chapter-label {
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #059669;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chapter-title {
+      text-align: center;
+      font-size: 22.5px;
+      color: #0f172a;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 14.5px;
+      color: #0f172a;
+      margin: 13px 0 6px;
+      border-left: 4px solid #10b981;
+      padding-left: 8px;
+    }
+    p { margin-bottom: 8px; text-align: justify; }
+    ul, ol { margin: 5px 0 10px 20px; }
+    li { margin-bottom: 4px; }
+
+    /* Highlight Boxes */
+    .box {
+      background: #f3e8ce;
+      border: 1px solid #d6c7a1;
+      border-left: 4px solid #d4af37;
+      padding: 10px 12px;
+      border-radius: 5px;
+      margin: 11px 0;
+      font-size: 12.8px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 9px 0 11px;
+      font-size: 12.2px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    th, td {
+      border: 1px solid #c9b994;
+      padding: 6.5px 8.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0f172a; color: #f8fafc; }
+    tr:nth-child(even) td { background: #f3e8ce; }
+
+    /* Figures */
+    figure {
+      margin: 10px 0;
+      text-align: center;
+      background: #fffdf7;
+      border: 1px solid #d6c7a1;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    figcaption {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #57534e;
+      margin-top: 6px;
+      font-style: italic;
+    }
+    svg { max-width: 100%; height: auto; }
+
+    /* Two-column Q&A */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 11.8px;
+      line-height: 1.48;
+    }
+    .qa-item {
+      border-bottom: 1px dashed #d6c7a1;
+      padding-bottom: 4.5px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .page { width: 100%; min-height: auto; padding: 18px 14px; }
+      .qa-grid { grid-template-columns: 1fr; }
+      .chapter-title { font-size: 20px; }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .nav-bar { display: none !important; }
+      .page {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button class="print-btn" onclick="window.print()">Print / Save A4 PDF</button>
+  </div>
+
+  <!-- PAGE 1: EARTH STRUCTURE, LATITUDES & TIME ZONES -->
+  <div class="page active" id="page-1">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part I — Earth &amp; Coordinates</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 1</div>
+      <h2 class="chapter-title">Earth Structure, Latitudes &amp; Time Zones</h2>
+      <p><b>Geography</b> ki foundation samajhne ke liye Earth ke interior layers, coordinates (Latitudes &amp; Longitudes), aur global time calculation ko samajhna sabse zaroori hai.</p>
+
+      <h3>1. Interior of the Earth (3 Core Layers)</h3>
+      <figure>
+        <svg viewBox="0 0 560 115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="172" height="82" rx="7" fill="#0f172a"/>
+          <text x="94" y="38" fill="#10b981" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">1. Crust (SiAl / SiMa)</text>
+          <text x="94" y="56" fill="#f8fafc" font-size="10.5" font-family="Arial" text-anchor="middle">Thickness: ~5–70 km</text>
+          <text x="94" y="74" fill="#cbd5e1" font-size="9.5" font-family="Arial" text-anchor="middle">Continental (Granite) &amp; Oceanic (Basalt)</text>
+
+          <rect x="194" y="14" width="172" height="82" rx="7" fill="#1e293b"/>
+          <text x="280" y="38" fill="#facc15" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">2. Mantle (Asthenosphere)</text>
+          <text x="280" y="56" fill="#f8fafc" font-size="10.5" font-family="Arial" text-anchor="middle">Depth: up to ~2,900 km</text>
+          <text x="280" y="74" fill="#cbd5e1" font-size="9.5" font-family="Arial" text-anchor="middle">~84% of Earth's volume; magma source</text>
+
+          <rect x="380" y="14" width="172" height="82" rx="7" fill="#7c2d12"/>
+          <text x="466" y="38" fill="#fed7aa" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle">3. Core (NiFe)</text>
+          <text x="466" y="56" fill="#f8fafc" font-size="10.5" font-family="Arial" text-anchor="middle">Depth: ~2,900–6,371 km</text>
+          <text x="466" y="74" fill="#fde68a" font-size="9.5" font-family="Arial" text-anchor="middle">Outer: Liquid | Inner: Solid Nickel-Iron</text>
+        </svg>
+        <figcaption>Fig 1.1: Concentric Layers of the Earth (Crust, Mantle, and Core)</figcaption>
+      </figure>
+
+      <h3>2. Important Lines of Latitude &amp; Longitude</h3>
+      <table>
+        <tr><th>Line / Circle</th><th>Coordinate</th><th>Key Geographical Significance</th></tr>
+        <tr><td><b>Equator</b></td><td>0° Latitude</td><td>Earth ko Northern aur Southern hemispheres mein baantti hai.</td></tr>
+        <tr><td><b>Tropic of Cancer</b></td><td>23.5° N</td><td>India ke <b>8 states</b> se guzarti hai (Gujarat to Mizoram).</td></tr>
+        <tr><td><b>Tropic of Capricorn</b></td><td>23.5° S</td><td>Australia, South Africa, aur South America se guzarti hai.</td></tr>
+        <tr><td><b>Prime Meridian (GMT)</b></td><td>0° Longitude</td><td>Greenwich (London) se guzarti hai; global time baseline.</td></tr>
+        <tr><td><b>Indian Standard Time (IST)</b></td><td>82.5° E</td><td>Mirzapur (UP) se guzarti hai; <b>GMT + 5:30 hours</b>.</td></tr>
+        <tr><td><b>International Date Line</b></td><td>~180° Longitude</td><td>Pacific Ocean mein zigzag; cross karne par 1 din badalta hai.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Time Calculation Formula:</b> Earth 24 ghante mein 360° ghoomti hai → <b>15° Longitude = 1 Hour</b> ya <b>1° Longitude = 4 Minutes</b>. East jaane par time <b>add (+)</b> aur West jaane par <b>subtract (−)</b> hota hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 1 — Earth &amp; Time Zones</span><span>Page 1 of 10</span></div>
+  </div>
+
+  <!-- PAGE 2: PLATE TECTONICS & MOUNTAINS -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part I — Physical Landforms</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 2</div>
+      <h2 class="chapter-title">Plate Tectonics, Volcanoes &amp; Mountain Ranges</h2>
+      <p>Earth ka lithosphere <b>7 major plates</b> aur kai minor plates mein banta hai. Inki movement se earthquakes, volcanoes, aur world ke bade mountain ranges bante hain.</p>
+
+      <h3>1. Types of Tectonic Plate Boundaries</h3>
+      <table>
+        <tr><th>Boundary Type</th><th>Movement</th><th>Resulting Landforms / Events</th></tr>
+        <tr><td><b>Convergent (Destructive)</b></td><td>Plates collide (→ ←)</td><td>Fold mountains (Himalayas, Andes), deep trenches, volcanoes.</td></tr>
+        <tr><td><b>Divergent (Constructive)</b></td><td>Plates move apart (← →)</td><td>Mid-Atlantic Ridge, East African Rift Valley, new ocean crust.</td></tr>
+        <tr><td><b>Transform (Conservative)</b></td><td>Slide past each other (↑ ↓)</td><td>Major earthquakes (e.g., San Andreas Fault, California).</td></tr>
+      </table>
+
+      <h3>2. Major Mountain Ranges of the World</h3>
+      <table>
+        <tr><th>Mountain Range</th><th>Continent</th><th>Highest Peak</th><th>Type</th></tr>
+        <tr><td><b>Himalayas</b></td><td>Asia</td><td>Mount Everest (8,849 m)</td><td>Young Fold</td></tr>
+        <tr><td><b>Andes</b> *(Longest)*</td><td>South America</td><td>Aconcagua (6,961 m)</td><td>Young Fold</td></tr>
+        <tr><td><b>Rockies</b></td><td>North America</td><td>Mount Elbert (4,401 m)</td><td>Young Fold</td></tr>
+        <tr><td><b>Alps</b></td><td>Europe</td><td>Mont Blanc (4,807 m)</td><td>Young Fold</td></tr>
+        <tr><td><b>Urals</b></td><td>Europe / Asia border</td><td>Mount Narodnaya</td><td>Old Fold</td></tr>
+        <tr><td><b>Atlas</b></td><td>Africa (NW)</td><td>Toubkal (4,167 m)</td><td>Fold</td></tr>
+      </table>
+
+      <h3>3. Major Earthquakes &amp; Ring of Fire</h3>
+      <ul>
+        <li><b>Pacific Ring of Fire:</b> Pacific Ocean ke charon taraf horseshoe-shaped belt jahan duniya ke lagbhag <b>75% active volcanoes</b> aur major earthquakes aate hain.</li>
+        <li><b>Seismic Waves:</b> <b>P-waves</b> (Primary — fastest, travel through solid &amp; liquid), <b>S-waves</b> (Secondary — only solids), aur <b>Surface waves</b> (sabse zyada nuksan karti hain).</li>
+        <li><b>Richter Scale:</b> Earthquake ka magnitude (energy) measure karta hai; har 1 step par energy ~32× badhti hai.</li>
+      </ul>
+
+      <div class="box">
+        <b>Block vs Fold Mountains:</b> Himalayas aur Alps <i>Fold Mountains</i> hain, jabki <b>Vindhya, Satpura (India)</b> aur <b>Vosges (Europe)</b> <i>Block Mountains</i> (faulting se bane) hain.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 2 — Plate Tectonics &amp; Mountains</span><span>Page 2 of 10</span></div>
+  </div>
+
+  <!-- PAGE 3: ATMOSPHERE & GLOBAL WINDS -->
+  <div class="page" id="page-3">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part I — Climatology</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 3</div>
+      <h2 class="chapter-title">Atmosphere Layers, Pressure &amp; Global Winds</h2>
+      <p>Atmosphere mein <b>78% Nitrogen</b>, <b>21% Oxygen</b>, <b>0.93% Argon</b>, aur <b>~0.04% CO₂</b> hota hai. Iske 5 layers temperature aur altitude ke hisaab se divide kiye jaate hain.</p>
+
+      <h3>1. Five Layers of the Atmosphere (Bottom to Top)</h3>
+      <figure>
+        <svg viewBox="0 0 600 105" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="14" width="112" height="74" rx="6" fill="#059669"/>
+          <text x="62" y="38" fill="#fff" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">1. Troposphere</text>
+          <text x="62" y="54" fill="#ecfdf5" font-size="9.5" font-family="Arial" text-anchor="middle">0–12 km (avg)</text>
+          <text x="62" y="70" fill="#d1fae5" font-size="8.5" font-family="Arial" text-anchor="middle">All weather &amp; clouds</text>
+
+          <rect x="125" y="14" width="112" height="74" rx="6" fill="#0284c7"/>
+          <text x="181" y="38" fill="#fff" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">2. Stratosphere</text>
+          <text x="181" y="54" fill="#e0f2fe" font-size="9.5" font-family="Arial" text-anchor="middle">12–50 km</text>
+          <text x="181" y="70" fill="#bae6fd" font-size="8.5" font-family="Arial" text-anchor="middle">Ozone layer &amp; Jets</text>
+
+          <rect x="244" y="14" width="112" height="74" rx="6" fill="#4f46e5"/>
+          <text x="300" y="38" fill="#fff" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">3. Mesosphere</text>
+          <text x="300" y="54" fill="#e0e7ff" font-size="9.5" font-family="Arial" text-anchor="middle">50–80 km</text>
+          <text x="300" y="70" fill="#c7d2fe" font-size="8.5" font-family="Arial" text-anchor="middle">Coldest; meteors burn</text>
+
+          <rect x="363" y="14" width="112" height="74" rx="6" fill="#7c3aed"/>
+          <text x="419" y="38" fill="#fff" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">4. Thermosphere</text>
+          <text x="419" y="54" fill="#f3e8ff" font-size="9.5" font-family="Arial" text-anchor="middle">80–600 km</text>
+          <text x="419" y="70" fill="#ddd6fe" font-size="8.5" font-family="Arial" text-anchor="middle">Ionosphere (Radio)</text>
+
+          <rect x="482" y="14" width="112" height="74" rx="6" fill="#0f172a"/>
+          <text x="538" y="38" fill="#facc15" font-size="11" font-family="Arial" font-weight="bold" text-anchor="middle">5. Exosphere</text>
+          <text x="538" y="54" fill="#f8fafc" font-size="9.5" font-family="Arial" text-anchor="middle">600+ km</text>
+          <text x="538" y="70" fill="#cbd5e1" font-size="8.5" font-family="Arial" text-anchor="middle">Merges into space</text>
+        </svg>
+        <figcaption>Fig 3.1: Vertical Structure of Earth's Atmosphere</figcaption>
+      </figure>
+
+      <h3>2. Global Winds &amp; Coriolis Effect</h3>
+      <ul>
+        <li><b>Coriolis Force:</b> Earth ke rotation ki wajah se winds <b>Northern Hemisphere mein Right</b> aur <b>Southern Hemisphere mein Left</b> deflect hoti hain (Ferrel's Law).</li>
+        <li><b>Trade Winds:</b> Subtropical High (30°) se Equatorial Low (0° / Doldrums) ki taraf chalti hain.</li>
+        <li><b>Westerlies:</b> 30° se 60° latitudes mein West-to-East chalti hain (Southern Ocean mein <i>Roaring Forties</i>).</li>
+        <li><b>Jet Streams:</b> Upper troposphere mein tez chalne wali narrow wind belts jo Indian Monsoon ko bhi impact karti hain.</li>
+      </ul>
+
+      <div class="box">
+        <b>Famous Local Winds:</b> <b>Loo</b> (North India — hot &amp; dry), <b>Chinook</b> (Rockies — "snow eater"), <b>Foehn</b> (Alps — warm), <b>Mistral</b> (France — cold), <b>Sirocco</b> (Sahara to Mediterranean — dusty &amp; hot).
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 3 — Atmosphere &amp; Winds</span><span>Page 3 of 10</span></div>
+  </div>
+
+  <!-- PAGE 4: CONTINENTS, OCEANS & EXTREMES -->
+  <div class="page" id="page-4">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part II — World Atlas Facts</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 4</div>
+      <h2 class="chapter-title">Continents, Oceans &amp; World Extremes</h2>
+
+      <h3>1. The 7 Continents (Size Order: Largest to Smallest)</h3>
+      <table>
+        <tr><th>Rank</th><th>Continent</th><th>Highest Peak</th><th>Notable Fact</th></tr>
+        <tr><td><b>1</b></td><td><b>Asia</b></td><td>Mt. Everest (8,849 m)</td><td>Largest by area (~30% land) &amp; population.</td></tr>
+        <tr><td><b>2</b></td><td><b>Africa</b></td><td>Mt. Kilimanjaro (5,895 m)</td><td>Equator, Cancer &amp; Capricorn teeno guzarti hain.</td></tr>
+        <tr><td><b>3</b></td><td><b>North America</b></td><td>Denali / McKinley</td><td>Home to Great Lakes &amp; Rocky Mountains.</td></tr>
+        <tr><td><b>4</b></td><td><b>South America</b></td><td>Mt. Aconcagua</td><td>Amazon rainforest ("Lungs of the Earth").</td></tr>
+        <tr><td><b>5</b></td><td><b>Antarctica</b></td><td>Vinson Massif</td><td>Coldest, windiest &amp; driest continent (no permanent pop.).</td></tr>
+        <tr><td><b>6</b></td><td><b>Europe</b></td><td>Mt. Elbrus (5,642 m)</td><td>Peninsula of peninsulas; dense industrial network.</td></tr>
+        <tr><td><b>7</b></td><td><b>Australia (Oceania)</b></td><td>Mt. Kosciuszko</td><td>Smallest continent; Great Barrier Reef (coral reef).</td></tr>
+      </table>
+
+      <h3>2. The 5 Oceans &amp; Deepest Trenches</h3>
+      <table>
+        <tr><th>Ocean</th><th>Deepest Trench</th><th>Key Feature</th></tr>
+        <tr><td><b>Pacific Ocean</b></td><td>Mariana Trench (~10,984 m)</td><td>Largest &amp; deepest ocean (~46% of water surface).</td></tr>
+        <tr><td><b>Atlantic Ocean</b></td><td>Puerto Rico Trench</td><td>Busiest trade ocean; S-shaped; Mid-Atlantic Ridge.</td></tr>
+        <tr><td><b>Indian Ocean</b></td><td>Java (Sunda) Trench</td><td>Only ocean named after a country (India).</td></tr>
+        <tr><td><b>Southern Ocean</b></td><td>South Sandwich Trench</td><td>Surrounds Antarctica; Antarctic Circumpolar Current.</td></tr>
+        <tr><td><b>Arctic Ocean</b></td><td>Molloy Deep</td><td>Smallest &amp; shallowest ocean; mostly ice-covered.</td></tr>
+      </table>
+
+      <div class="box">
+        <b>World Extremes Cheat Sheet:</b> Highest Plateau: <b>Tibetan Plateau ("Roof of the World")</b> &nbsp;|&nbsp; Largest Island: <b>Greenland</b> &nbsp;|&nbsp; Lowest Land Point: <b>Dead Sea (~430 m below sea level)</b> &nbsp;|&nbsp; Largest Archipelago: <b>Indonesia</b>.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 4 — Continents &amp; Oceans</span><span>Page 4 of 10</span></div>
+  </div>
+
+  <!-- PAGE 5: STRATEGIC STRAITS & CANALS -->
+  <div class="page" id="page-5">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part II — Maritime Chokepoints</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 5</div>
+      <h2 class="chapter-title">Strategic Straits, Canals &amp; Chokepoints</h2>
+      <p>Global trade aur oil supply ka bada hissa kuch narrow sea passages se guzarta hai — jinhein <b>Chokepoints</b> kaha jaata hai. Competitive exams mein inki exact locations sabse zyada puchi jaati hain.</p>
+
+      <h3>1. Major World Straits</h3>
+      <table>
+        <tr><th>Strait</th><th>Connects (Water Bodies)</th><th>Separates (Landmasses)</th></tr>
+        <tr><td><b>Strait of Hormuz</b></td><td>Persian Gulf ↔ Gulf of Oman / Arabian Sea</td><td>Iran &amp; Oman/UAE *(Major oil route)*</td></tr>
+        <tr><td><b>Strait of Malacca</b></td><td>Andaman Sea (Indian Ocean) ↔ South China Sea</td><td>Malay Peninsula &amp; Sumatra (Indonesia)</td></tr>
+        <tr><td><b>Bab-el-Mandeb</b></td><td>Red Sea ↔ Gulf of Aden</td><td>Yemen &amp; Djibouti/Eritrea</td></tr>
+        <tr><td><b>Strait of Gibraltar</b></td><td>Atlantic Ocean ↔ Mediterranean Sea</td><td>Spain (Europe) &amp; Morocco (Africa)</td></tr>
+        <tr><td><b>Bering Strait</b></td><td>Arctic Ocean ↔ Bering Sea (Pacific)</td><td>Russia (Asia) &amp; Alaska (North America)</td></tr>
+        <tr><td><b>Palk Strait</b></td><td>Bay of Bengal ↔ Gulf of Mannar</td><td>India (Tamil Nadu) &amp; Sri Lanka</td></tr>
+        <tr><td><b>Bosphorus Strait</b></td><td>Black Sea ↔ Sea of Marmara</td><td>European &amp; Asian Turkey (Istanbul)</td></tr>
+      </table>
+
+      <h3>2. World's Most Important Man-Made Canals</h3>
+      <ul>
+        <li><b>Suez Canal (Egypt, opened 1869):</b> Mediterranean Sea ko Red Sea se jodti hai — Europe–Asia ship route lagbhag 7,000 km chhota karti hai.</li>
+        <li><b>Panama Canal (opened 1914):</b> Atlantic Ocean ko Pacific Ocean se jodti hai — North &amp; South America ke beech.</li>
+        <li><b>Kiel Canal (Germany):</b> North Sea ko Baltic Sea se jodti hai.</li>
+      </ul>
+
+      <div class="box">
+        <b>Geo-Strategy Note:</b> <b>Hormuz</b>, <b>Bab-el-Mandeb</b>, aur <b>Malacca</b> ko duniya ke 3 sabse sensitive maritime chokepoints maana jaata hai kyunki global oil aur container trade inhi par dependent hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 5 — Straits &amp; Canals</span><span>Page 5 of 10</span></div>
+  </div>
+
+  <!-- PAGE 6: MAJOR WORLD RIVERS, LAKES & WATERFALLS -->
+  <div class="page" id="page-6">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part III — Hydrology &amp; Water Bodies</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 6</div>
+      <h2 class="chapter-title">Major World Rivers, Lakes &amp; Waterfalls</h2>
+      <p>Civilizations, agriculture, aur trade hamesha badi nadiyon aur jheelon ke kinare base hain. Is chapter mein duniya ke sabse mahatvapurna rivers, lakes, aur waterfalls ka crisp atlas reference diya gaya hai.</p>
+
+      <h3>1. Major Rivers of the World</h3>
+      <table>
+        <tr><th>River</th><th>Continent</th><th>Outflow / Sea</th><th>Key Geographical Fact</th></tr>
+        <tr><td><b>Nile</b> *(~6,650 km)*</td><td>Africa</td><td>Mediterranean Sea</td><td>Longest river in the world (White + Blue Nile).</td></tr>
+        <tr><td><b>Amazon</b> *(~6,400 km)*</td><td>South America</td><td>Atlantic Ocean</td><td>Largest river by water volume &amp; drainage basin.</td></tr>
+        <tr><td><b>Yangtze</b> *(~6,300 km)*</td><td>Asia (China)</td><td>East China Sea</td><td>Longest river in Asia; Three Gorges Dam.</td></tr>
+        <tr><td><b>Mississippi–Missouri</b></td><td>North America</td><td>Gulf of Mexico</td><td>Bird-foot delta; major US agricultural belt.</td></tr>
+        <tr><td><b>Danube</b></td><td>Europe</td><td>Black Sea</td><td>Flows through 10 countries (most in the world).</td></tr>
+        <tr><td><b>Volga</b></td><td>Europe (Russia)</td><td>Caspian Sea</td><td>Longest river in Europe; ends in an inland sea.</td></tr>
+      </table>
+
+      <h3>2. Important Lakes of the World</h3>
+      <table>
+        <tr><th>Lake</th><th>Location</th><th>World Record / Feature</th></tr>
+        <tr><td><b>Caspian Sea</b></td><td>Europe / Asia border</td><td>Largest enclosed inland water body (saltwater lake).</td></tr>
+        <tr><td><b>Lake Superior</b></td><td>USA / Canada</td><td>Largest freshwater lake by surface area.</td></tr>
+        <tr><td><b>Lake Baikal</b></td><td>Russia (Siberia)</td><td>Deepest freshwater lake (~1,642 m) &amp; oldest lake.</td></tr>
+        <tr><td><b>Lake Victoria</b></td><td>East Africa</td><td>Largest lake in Africa; source of White Nile.</td></tr>
+        <tr><td><b>Lake Tanganyika</b></td><td>East Africa</td><td>Longest freshwater lake in the world.</td></tr>
+        <tr><td><b>Lake Titicaca</b></td><td>Peru / Bolivia (Andes)</td><td>Highest navigable lake (~3,812 m elevation).</td></tr>
+      </table>
+
+      <h3>3. Famous Waterfalls</h3>
+      <ul>
+        <li><b>Angel Falls (Venezuela):</b> World's highest uninterrupted waterfall (~979 m, on Churún River).</li>
+        <li><b>Victoria Falls (Zambia / Zimbabwe):</b> Zambezi River par — <i>"Mosi-oa-Tunya"</i> (The Smoke that Thunders).</li>
+        <li><b>Niagara Falls (USA / Canada):</b> Connects Lake Erie and Lake Ontario; major hydro-electric site.</li>
+      </ul>
+
+      <div class="box">
+        <b>Quick Memory Hook:</b> <b>Nile</b> = Longest (Length), <b>Amazon</b> = Largest (Volume), <b>Baikal</b> = Deepest, <b>Superior</b> = Largest Freshwater (Area), aur <b>Caspian Sea</b> = Largest Overall (Saltwater).
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 6 — Rivers, Lakes &amp; Waterfalls</span><span>Page 6 of 10</span></div>
+  </div>
+
+  <!-- PAGE 7: WORLD DESERTS, GRASSLANDS & CLIMATE ZONES -->
+  <div class="page" id="page-7">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part III — Biomes &amp; Climate</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 7</div>
+      <h2 class="chapter-title">World Deserts, Grasslands &amp; Climate Zones</h2>
+      <p>G.C. Leong aur NCERT physical geography ke mutabik latitude aur rainfall ke aadhar par duniya ke biomes (deserts, grasslands, forests) alag-alag zones mein bante hain.</p>
+
+      <h3>1. Major Deserts of the World</h3>
+      <table>
+        <tr><th>Desert</th><th>Region / Continent</th><th>Type &amp; Key Fact</th></tr>
+        <tr><td><b>Antarctic Desert</b></td><td>Antarctica</td><td>Largest desert overall (Cold Polar Desert).</td></tr>
+        <tr><td><b>Sahara</b></td><td>North Africa</td><td>Largest hot desert (~9.2 million sq km).</td></tr>
+        <tr><td><b>Arabian Desert</b></td><td>West Asia (GCC)</td><td>Rub' al Khali (Empty Quarter) — world's largest sand sea.</td></tr>
+        <tr><td><b>Gobi Desert</b></td><td>Mongolia / China</td><td>Cold rain-shadow desert in Central Asia.</td></tr>
+        <tr><td><b>Atacama Desert</b></td><td>Chile (South America)</td><td>Driest non-polar desert on Earth.</td></tr>
+        <tr><td><b>Kalahari &amp; Namib</b></td><td>Southern Africa</td><td>Kalahari (semi-arid); Namib (oldest coastal desert).</td></tr>
+        <tr><td><b>Thar Desert</b></td><td>India / Pakistan</td><td>Most densely populated desert in the world.</td></tr>
+      </table>
+
+      <h3>2. World Grasslands (Exam Favorite Table)</h3>
+      <table>
+        <tr><th>Grassland Name</th><th>Continent / Region</th><th>Climate Type</th></tr>
+        <tr><td><b>Prairies</b></td><td>North America (USA / Canada)</td><td>Temperate *(Wheat basket)*</td></tr>
+        <tr><td><b>Pampas</b></td><td>South America (Argentina)</td><td>Temperate *(Alfalfa &amp; cattle)*</td></tr>
+        <tr><td><b>Steppes</b></td><td>Eurasia (Ukraine / Russia)</td><td>Temperate</td></tr>
+        <tr><td><b>Velds</b></td><td>South Africa</td><td>Temperate</td></tr>
+        <tr><td><b>Downs</b></td><td>Australia</td><td>Temperate</td></tr>
+        <tr><td><b>Savanna / Campos / Llanos</b></td><td>Africa / Brazil / Venezuela</td><td>Tropical *(Tall grass + scattered trees)*</td></tr>
+      </table>
+
+      <div class="box">
+        <b>Why Most Hot Deserts Sit on Western Margins (15°–30°):</b> Offshore Trade Winds yahan sukhi (dry) rehti hain aur western coasts par <b>Cold Ocean Currents</b> (jaise Humboldt, Benguela, Canary) condensation rok kar barish nahi hone deti.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 7 — Deserts &amp; Grasslands</span><span>Page 7 of 10</span></div>
+  </div>
+
+  <!-- PAGE 8: INDIA PHYSICAL GEOGRAPHY -->
+  <div class="page" id="page-8">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part IV — India Physical Geography</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 8</div>
+      <h2 class="chapter-title">India Physical: Himalayas, Rivers &amp; Monsoon</h2>
+      <p>India ka physiographic layout duniya ke sabse diverse regions mein se ek hai — upar young fold Himalayas, beech mein fertile Indo-Gangetic Plains, aur dakshin mein ancient Peninsular Plateau.</p>
+
+      <h3>1. Himalayan vs Peninsular Rivers</h3>
+      <table>
+        <tr><th>Feature</th><th>Himalayan Rivers</th><th>Peninsular Rivers</th></tr>
+        <tr><td><b>Nature</b></td><td>Perennial (glacier + rain fed; saal bhar paani).</td><td>Mostly seasonal (monsoon rain fed).</td></tr>
+        <tr><td><b>Major East-Flowing</b></td><td>Ganga, Brahmaputra *(Bay of Bengal; Delta)*</td><td>Mahanadi, Godavari, Krishna, Kaveri *(Delta)*</td></tr>
+        <tr><td><b>Major West-Flowing</b></td><td>Indus *(Arabian Sea)*</td><td>Narmada, Tapi *(Rift valleys; form Estuary)*</td></tr>
+      </table>
+
+      <h3>2. Important Mountain Passes of India</h3>
+      <ul>
+        <li><b>Zoji La (Ladakh):</b> Srinagar ko Leh se jodta hai.</li>
+        <li><b>Banihal Pass (J&amp;K):</b> Jammu ko Srinagar se jodta hai (Jawahar Tunnel).</li>
+        <li><b>Rohtang &amp; Baralacha La (Himachal Pradesh):</b> Kullu–Lahaul–Spiti / Leh route.</li>
+        <li><b>Nathu La &amp; Jelep La (Sikkim):</b> India–Tibet (China) trade route.</li>
+        <li><b>Bomdi La (Arunachal Pradesh):</b> Arunachal ko Lhasa (Tibet) se jodta hai.</li>
+        <li><b>Palghat Gap (Western Ghats):</b> Tamil Nadu aur Kerala ke beech major pass.</li>
+      </ul>
+
+      <h3>3. Indian Monsoon &amp; Coastal Features</h3>
+      <ul>
+        <li><b>South-West Monsoon (June–Sept):</b> India ki ~75% annual barish isi se hoti hai (Arabian Sea + Bay of Bengal branches).</li>
+        <li><b>Retreating Monsoon (Oct–Dec):</b> North-East Monsoon se <b>Coromandel Coast (Tamil Nadu)</b> mein winter barish hoti hai.</li>
+        <li><b>Coastal Lines:</b> West Coast (Konkan, Malabar — mostly narrow/submerged); East Coast (Coromandel, Northern Circars — wide deltas).</li>
+      </ul>
+
+      <div class="box">
+        <b>Quick India Facts:</b> Longest Coastline State: <b>Gujarat</b> &nbsp;|&nbsp; Southernmost Point: <b>Indira Point (Great Nicobar)</b> &nbsp;|&nbsp; Tropic of Cancer (23.5°N) passes through <b>8 States</b>: GJ, RJ, MP, CG, JH, WB, TR, MZ.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 8 — India Physical Geography</span><span>Page 8 of 10</span></div>
+  </div>
+
+  <!-- PAGE 9: GEOPOLITICS IN 10 POINTS -->
+  <div class="page" id="page-9">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part IV — Geopolitics Summary</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 9</div>
+      <h2 class="chapter-title">Geopolitics in 10 Points (Prisoners of Geography)</h2>
+      <p><i>"A country's geography often shapes its foreign policy, defense strategy, and economic destiny."</i> Ye 10 concise points duniya ke major regions ki geopolitics ko ek hi page par samjhate hain:</p>
+
+      <ol>
+        <li><b>Russia &amp; Warm-Water Ports:</b> North European Plain flat hone ki wajah se Russia defense ke liye buffer zones chahta hai, aur winter mein frozen coastlines ke kaaran warm-water sea access iski top priority rehti hai.</li>
+        <li><b>USA's Geographic Advantage:</b> Do bade oceans (Atlantic &amp; Pacific) ise natural security dete hain, aur Mississippi River system sasta inland transport deta hai.</li>
+        <li><b>China &amp; the Malacca Dilemma:</b> China ka zyada tar oil aur sea trade narrow <b>Strait of Malacca</b> se guzarta hai — isliye woh alternate land routes (BRI, CPEC) develop kar raha hai.</li>
+        <li><b>India's Natural Fortress:</b> Uttar mein Himalayas aur dakshin mein Indian Ocean India ko strong natural borders aur maritime trade advantage dete hain.</li>
+        <li><b>Middle East &amp; Energy Geography:</b> Straight colonial borders aur oil reserves (Persian Gulf + Strait of Hormuz) ne is region ko global energy aur diplomacy ka center banaya hai.</li>
+        <li><b>Europe's Navigable Rivers:</b> Connected rivers (Rhine, Danube) aur mild coastal climate ne industrial trade aur economic integration ko aasaan banaya.</li>
+        <li><b>Africa's Coastal Challenge:</b> Badi landmass hone ke bawajood kam natural harbors aur waterfalls (non-navigable rivers inland) ne early internal trade ko mushkil banaya.</li>
+        <li><b>Latin America &amp; the Andes:</b> Andes mountains aur Amazon rainforest ne continental connectivity aur east-west rail/road links ko limited rakha.</li>
+        <li><b>Japan &amp; Korea (Island/Peninsula Reality):</b> Limited domestic minerals aur arable land hone ke kaaran ye high-value manufacturing aur maritime trade par rely karte hain.</li>
+        <li><b>Arctic &amp; Future Trade Routes:</b> Ice melt hone se Arctic shipping lanes khul rahi hain jo Asia–Europe ki doori kam kar sakti hain — aur naye resource claims badha rahi hain.</li>
+      </ol>
+
+      <div class="box">
+        <b>Core Takeaway:</b> History aur current affairs ko ratne ke bajaye hamesha <b>map kholkar</b> dekhein — har border, pipeline, canal, aur conflict ke peeche geography ka koi na koi reason zaroor hota hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>Chapter 9 — Geopolitics in 10 Points</span><span>Page 9 of 10</span></div>
+  </div>
+
+  <!-- PAGE 10: 25 SOLVED MAP-BASED & GEOGRAPHY MCQs -->
+  <div class="page" id="page-10">
+    <div class="page-header">
+      <span>World Geography &amp; Atlas Quick Guide</span>
+      <span>Part IV — Practice MCQs</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 10</div>
+      <h2 class="chapter-title">Top 25 Map-Based &amp; Geography MCQs (Solved)</h2>
+      <div class="qa-grid">
+        <div class="qa-item"><b>1.</b> 1° Longitude corresponds to how many minutes? — <i>4 Minutes</i></div>
+        <div class="qa-item"><b>2.</b> IST (82.5°E) is ahead of GMT by? — <i>5 hours 30 minutes</i></div>
+        <div class="qa-item"><b>3.</b> Longest mountain range on land? — <i>Andes (South America)</i></div>
+        <div class="qa-item"><b>4.</b> Ozone layer is found in which layer? — <i>Stratosphere</i></div>
+        <div class="qa-item"><b>5.</b> Coldest layer of the atmosphere? — <i>Mesosphere</i></div>
+        <div class="qa-item"><b>6.</b> Warm local wind called "Snow Eater" in Rockies? — <i>Chinook</i></div>
+        <div class="qa-item"><b>7.</b> Deepest point in the world's oceans? — <i>Mariana Trench (Pacific)</i></div>
+        <div class="qa-item"><b>8.</b> Only continent through which Equator, Cancer &amp; Capricorn pass? — <i>Africa</i></div>
+        <div class="qa-item"><b>9.</b> Strait connecting Persian Gulf to Arabian Sea? — <i>Strait of Hormuz</i></div>
+        <div class="qa-item"><b>10.</b> Canal connecting Mediterranean Sea &amp; Red Sea? — <i>Suez Canal (1869)</i></div>
+        <div class="qa-item"><b>11.</b> Strait separating Europe (Spain) &amp; Africa (Morocco)? — <i>Strait of Gibraltar</i></div>
+        <div class="qa-item"><b>12.</b> Strait separating India &amp; Sri Lanka? — <i>Palk Strait</i></div>
+        <div class="qa-item"><b>13.</b> World's longest river? — <i>Nile River (Africa)</i></div>
+        <div class="qa-item"><b>14.</b> Largest river by water volume? — <i>Amazon River</i></div>
+        <div class="qa-item"><b>15.</b> Deepest freshwater lake in the world? — <i>Lake Baikal (Russia)</i></div>
+        <div class="qa-item"><b>16.</b> Highest uninterrupted waterfall? — <i>Angel Falls (Venezuela)</i></div>
+        <div class="qa-item"><b>17.</b> Largest hot desert in the world? — <i>Sahara Desert</i></div>
+        <div class="qa-item"><b>18.</b> Driest non-polar desert on Earth? — <i>Atacama Desert (Chile)</i></div>
+        <div class="qa-item"><b>19.</b> Temperate grasslands of Argentina? — <i>Pampas</i></div>
+        <div class="qa-item"><b>20.</b> Temperate grasslands of Australia? — <i>Downs</i></div>
+        <div class="qa-item"><b>21.</b> West-flowing rivers of India forming estuaries? — <i>Narmada &amp; Tapi</i></div>
+        <div class="qa-item"><b>22.</b> Pass connecting Srinagar to Leh? — <i>Zoji La</i></div>
+        <div class="qa-item"><b>23.</b> Coast receiving winter rain via NE Monsoon? — <i>Coromandel Coast (TN)</i></div>
+        <div class="qa-item"><b>24.</b> Indian state with the longest coastline? — <i>Gujarat</i></div>
+        <div class="qa-item"><b>25.</b> Number of Indian states crossed by Tropic of Cancer? — <i>8 States</i></div>
+      </div>
+
+      <div class="box" style="text-align:center; margin-top:16px;">
+        <b>ReadAndListen — World Geography &amp; Atlas Quick Guide Complete!</b><br>
+        Audio explanation sunne ke liye Library mein <b>"Listen Book"</b> button par click karein.
+      </div>
+    </div>
+    <div class="page-footer"><span>25 Solved Map &amp; Geography MCQs</span><span>Page 10 of 10</span></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">&larr; Prev</button>
+    <div class="page-indicator" id="page-indicator">Page 1 of 10</div>
+    <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next &rarr;</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 10;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      currentPage = num;
+      const target = document.getElementById('page-' + currentPage);
+      if (target) target.classList.add('active');
+      updateNav();
+      window.scrollTo(0, 0);
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        goToPage(next);
+      }
+    }
+
+    function updateNav() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const indicator = document.getElementById('page-indicator');
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      indicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>
