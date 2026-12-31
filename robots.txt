@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://read-and-listen-chi.vercel.app/
