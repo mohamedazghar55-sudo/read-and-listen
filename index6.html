@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Great Navi Mumbai Tunnel Heist — 2017 Case Study</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1526;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1f2937;
+      padding: 18px 10px 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tools {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .print-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+    }
+    .print-btn:hover { border-color: #10b981; color: #10b981; }
+
+    /* Standard A4 Book Page */
+    .page {
+      display: none;
+      width: 210mm;
+      min-height: 297mm;
+      background: #faf3e0;
+      color: #1f2937;
+      padding: 16mm 18mm 14mm 18mm;
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      border: 1px solid #e2d5b5;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .page.active { display: flex; }
+
+    .page-header {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #78716c;
+      border-bottom: 1px solid #d6c7a1;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-content {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .page-footer {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #78716c;
+      border-top: 1px solid #d6c7a1;
+      padding-top: 8px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Typography */
+    .chapter-label {
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #b45309;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chapter-title {
+      text-align: center;
+      font-size: 22px;
+      color: #0f172a;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 14.5px;
+      color: #0f172a;
+      margin: 12px 0 6px;
+      border-left: 4px solid #10b981;
+      padding-left: 8px;
+    }
+    p { margin-bottom: 9px; text-align: justify; }
+    ul { margin: 5px 0 10px 20px; }
+    li { margin-bottom: 4px; }
+
+    /* Center 16:9 Scene Image Frame */
+    .scene-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 14px auto;
+      border: 2px solid #d6c7a1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1e293b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .scene-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scene-caption {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11.2px;
+      color: #57534e;
+      text-align: center;
+      font-style: italic;
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+
+    /* Highlight Box */
+    .box {
+      background: #f3e8ce;
+      border: 1px solid #d6c7a1;
+      border-left: 4px solid #d4af37;
+      padding: 10px 12px;
+      border-radius: 5px;
+      margin: 10px 0;
+      font-size: 12.6px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .page { width: 100%; min-height: auto; padding: 16px 14px; }
+      .chapter-title { font-size: 19.5px; }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .nav-bar { display: none !important; }
+      .page {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <button class="print-btn" onclick="window.print()">Print / Save A4 PDF</button>
+  </div>
+
+  <!-- PAGE 1: THE PERFECT SETUP -->
+  <div class="page active" id="page-1">
+    <div class="page-header">
+      <span>The Great Navi Mumbai Tunnel Heist</span>
+      <span>Chapter 1 — The Setup (2017)</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 1 • May–June 2017</div>
+      <h2 class="chapter-title">The Perfect Setup: The Shop Next Door</h2>
+      <p><b>Juinagar / Sanpada, Navi Mumbai</b> — Ek shaant aur vyast ilaka, jahan aam log har roz apni mehnat ki kamai aur zevraat (gold) surakshit rakhne ke liye <b>Bank of Baroda</b> ki branch mein aate the. Kisi ne nahi socha tha ki is branch ke bilkul bagal mein ek aisi saazish rachi ja rahi hai jo poore desh ko chaunka degi.</p>
+
+      <div class="scene-frame">
+        <img src="heist-scene-1.jpeg" alt="Adjacent shop rented next to the bank as a fake grocery store">
+      </div>
+      <div class="scene-caption">Illustration 1.1: The bank branch and the adjacent rented shop disguised as a local grocery store.</div>
+
+      <h3>Kaise Shuru Hua Plan?</h3>
+      <p>Mid-2017 mein ek shatir gang ne is branch ko apna nishana banaya. Unka plan kisi aam dakaiti (robbery) ya guard par hamle ka nahi tha — unka irada <b>chupchap neeche se bank ke locker room tak pahunchne</b> ka tha.</p>
+      <ul>
+        <li><b>Dukaan Kiraye Par Lena:</b> Gang ne bank ke bilkul saath lagi ek dukaan (adjacent shop) ko ek local grocery/general store chalane ke bahane kiraye par liya.</li>
+        <li><b>Aam Dikhawa:</b> Bahar se dukaan par saaman rakh diya gaya aur aam grahakon se baat-cheet ki gayi, taaki aas-pados ke dukandaron aur bank staff ko zara bhi shak na ho.</li>
+        <li><b>Target ki Jankari:</b> Unhone pehle hi andaza laga liya tha ki bank ka strong-room (locker vault) dukaan ki deewar aur farsh ke kitne kareeb hai.</li>
+      </ul>
+
+      <div class="box">
+        <b>Case Fact:</b> Crime experts ke mutabik is tarah ki tunnel heists mein sabse bada hathiyar <b>sabr (patience)</b> aur <b>normal dikhne ka dikhawa</b> hota hai — jo is gang ne mahinon tak bakhubi nibhaya.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen True-Crime Case Study</span><span>Page 1 of 6</span></div>
+  </div>
+
+  <!-- PAGE 2: THE SECRET EXCAVATION -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <span>The Great Navi Mumbai Tunnel Heist</span>
+      <span>Chapter 2 — The Excavation</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 2 • July–October 2017</div>
+      <h2 class="chapter-title">Digging the 25–30 Foot Secret Tunnel</h2>
+      <p>Jab aas-paas ki dukanein band ho jaati thin aur sadak par sannaata chha jaata tha, tab dukaan ka shutter neeche gira kar asli kaam shuru hota tha. Mahinon tak chupchap zameen ke neeche ek <b>surang (tunnel)</b> khodi gayi.</p>
+
+      <div class="scene-frame">
+        <img src="heist-scene-2.jpeg" alt="Cross-section view of robbers digging an underground tunnel toward the bank locker room">
+      </div>
+      <div class="scene-caption">Illustration 1.2: Cross-section showing the ~25–30 ft underground tunnel leading straight beneath the bank vault.</div>
+
+      <h3>Underground Engineering</h3>
+      <ul>
+        <li><b>Tunnel ki Lambai:</b> Dukaan ke andar ke floor ko kaat kar <b>lagbhag 25 se 30 feet lambi</b> surang khodi gayi, jo seedha Bank of Baroda ke locker room ke neeche tak jaati thi.</li>
+        <li><b>Mitti Chhupane ki Trick:</b> Khudai se nikli mitti aur malbe ko bori (sacks) mein bhar kar raat ke andhere mein gaadiyon ya alag-alag jagahon par chupke se dispose kiya jaata tha.</li>
+        <li><b>Aawaz par Control:</b> Hathode aur drill ki aawaz bahar na jaye, isliye kaam carefully aur limited ghanton mein hota tha — dukaan ke andar ek bulb aur basic tools ke sahare.</li>
+      </ul>
+
+      <div class="box">
+        <b>Sabse Badi Haani:</b> Har din wahi bank staff upar desk par baith kar kaam kar raha tha aur unke pairo ke sirf kuch feet neeche mitti hata kar locker room ka raasta banaya ja raha tha.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen True-Crime Case Study</span><span>Page 2 of 6</span></div>
+  </div>
+
+  <!-- PAGE 3: THE WEEKEND BREACH -->
+  <div class="page" id="page-3">
+    <div class="page-header">
+      <span>The Great Navi Mumbai Tunnel Heist</span>
+      <span>Chapter 3 — The Night of the Heist</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 3 • 11–12 November 2017</div>
+      <h2 class="chapter-title">The Weekend Breach: Inside the Vault</h2>
+      <p>Mahinon ki mehnat ke baad aakhirkaar woh raat aayi jab gang ne apne plan ko anjaam diya. Chuna gaya ek <b>weekend (Saturday–Sunday)</b>, jab bank lagataar do din ke liye band tha aur koi customer ya employee andar nahi aane wala tha.</p>
+
+      <div class="scene-frame">
+        <img src="heist-scene-3.jpeg" alt="Robbers breaking open bank lockers inside the vault at night">
+      </div>
+      <div class="scene-caption">Illustration 1.3: Inside the darkened locker room as the gang breaches lockers using tools and bags.</div>
+
+      <h3>Locker Room ke Andar Kya Hua?</h3>
+      <ul>
+        <li><b>Floor Breach:</b> Gang ne strong-room ke neeche se concrete floor mein bada chhed banaya aur ek-ek karke surang ke zariye seedha bank ke locker room ke andar dakhil hue.</li>
+        <li><b>Targeted Lockers:</b> Branch ke kareeb <b>225 lockers</b> mein se gang ne <b>lagbhag 27 se 30 lockers</b> ko kata aur toda.</li>
+        <li><b>Andazatan Loot:</b> Lockers se gold jewellery, cash, aur keemti samaan sameta gaya — jiski kul keemat media reports ke mutabik <b>kareeb ₹2 crore se ₹3+ crore</b> ke aas-paas aanki gayi.</li>
+        <li><b>Shaant Farar:</b> Saara samaan bade bags mein bhar kar chor usi surang se wapas kiraye ki dukaan mein aaye aur farar ho gaye.</li>
+      </ul>
+
+      <div class="box">
+        <b>CCTV &amp; Alarm Paradox:</b> Kyunki bank ka main darwaza tooda hi nahi gaya tha aur chor seedha floor ke neeche se aaye the, isliye entry points par lage kai security checks aur guards is activity ko turant bhaanp nahi paaye.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen True-Crime Case Study</span><span>Page 3 of 6</span></div>
+  </div>
+
+  <!-- PAGE 4: MONDAY MORNING SHOCK -->
+  <div class="page" id="page-4">
+    <div class="page-header">
+      <span>The Great Navi Mumbai Tunnel Heist</span>
+      <span>Chapter 4 — Discovery</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 4 • Monday, 13 November 2017</div>
+      <h2 class="chapter-title">Monday Morning Shock &amp; Panic</h2>
+      <p><b>Monday, 13 November 2017</b> ki subah roz ki tarah shuru hui. Bank of Baroda ki branch khuli, staff apni kursi par baitha, aur customers apne lockers access karne pahunche. Lekin jaise hi locker room ka darwaza khula, sabke hosh ud gaye.</p>
+
+      <div class="scene-frame">
+        <img src="heist-scene-4.jpeg" alt="Shocked bank staff and customers discovering the tunnel hole and broken lockers on Monday morning">
+      </div>
+      <div class="scene-caption">Illustration 1.4: The dramatic Monday morning discovery of the tunnel opening and ransacked lockers.</div>
+
+      <h3>Khoj Ka Wo Pal</h3>
+      <ul>
+        <li><b>Farsh par Bada Gaddha:</b> Locker room ke farsh par mitti ka dher, tooti hui tiles, aur ek gehri surang ka munh khula pada tha.</li>
+        <li><b>Toote Hue Lockers:</b> Kareeb 27–30 lockers ke darwaze tode ya kaate hue the aur unke khaali dabbe zameen par bikhre pade the.</li>
+        <li><b>Customers ki Bechaini:</b> Jaise hi khabar faili, sainkdon locker holders bank ke bahar jama ho gaye — har koi bas yehi jaanna chahta tha ki kya uska locker surakshit hai?</li>
+      </ul>
+
+      <div class="box">
+        <b>First Response:</b> Bank management ne turant <b>Navi Mumbai Police</b> ko soochit kiya. Kuch hi der mein local police, Crime Branch, aur forensic experts ki teams mauke par pahunch gayi aur poora area seal kar diya gaya.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen True-Crime Case Study</span><span>Page 4 of 6</span></div>
+  </div>
+
+  <!-- PAGE 5: POLICE INVESTIGATION & BREAKTHROUGH -->
+  <div class="page" id="page-5">
+    <div class="page-header">
+      <span>The Great Navi Mumbai Tunnel Heist</span>
+      <span>Chapter 5 — Investigation</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 5 • The Hunt Begins</div>
+      <h2 class="chapter-title">Navi Mumbai Police &amp; The Crucial Clues</h2>
+      <p><b>Navi Mumbai Police</b> ke liye ye ek high-profile puzzle tha. Lekin chahe koi criminal kitna bhi hoshiyar kyun na ho, woh peeche koi na koi digital ya physical surag zaroor chhod jaata hai.</p>
+
+      <div class="scene-frame">
+        <img src="heist-scene-5.jpeg" alt="Indian police officer explaining the tunnel blueprint and reviewing clues on a board">
+      </div>
+      <div class="scene-caption">Illustration 1.5: Navi Mumbai Police mapping the tunnel layout and connecting clues during the investigation.</div>
+
+      <h3>Investigation ke 3 Bade Breakthroughs</h3>
+      <ul>
+        <li><b>1. Kiraye ki Dukaan ka Record:</b> Police ne sabse pehle bagal wali dukaan ke <b>rent agreement, property owner, aur broker</b> se poochtaach ki — jahan se kirayedaar ki pehchan aur contact leads samne aayi.</li>
+        <li><b>2. CCTV Footage Scanning:</b> Aas-paas ki sadkon aur market ke cameras se un vehicles aur logon ki list banayi gayi jo raat ko aaye-gaye ya mitti/samaan le gaye.</li>
+        <li><b>3. Mobile Call Data Records (CDR):</b> Police ne bank aur dukaan ke tower area mein active suspicious numbers aur repeated calls ko track karke gang ke asli network aur location ko trace kar liya.</li>
+      </ul>
+
+      <div class="box">
+        <b>Smart Policing:</b> Physical tunnel dekhne mein jitni filmy thi, use suljhane mein <b>traditional policing (broker/neighbour clues)</b> aur <b>digital forensics (CDR/CCTV)</b> ka mel sabse kaamgar sabit hua.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen True-Crime Case Study</span><span>Page 5 of 6</span></div>
+  </div>
+
+  <!-- PAGE 6: CHASE, ARRESTS & SECURITY LESSONS -->
+  <div class="page" id="page-6">
+    <div class="page-header">
+      <span>The Great Navi Mumbai Tunnel Heist</span>
+      <span>Chapter 6 — The Verdict &amp; Lessons</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 6 • Closure &amp; Takeaways</div>
+      <h2 class="chapter-title">The Multi-State Chase, Arrests &amp; Lessons</h2>
+      <p>Jab digital trails aur identities saaf ho gayi, toh Navi Mumbai Police ki special teams ne bina waqt gavaye alag-alag rajyon mein dhar-pakad shuru kar di.</p>
+
+      <div class="scene-frame">
+        <img src="heist-scene-6.jpeg" alt="Police recovering stolen gold boxes and concluding the case with bank security review">
+      </div>
+      <div class="scene-caption">Illustration 1.6: Recovery of stolen valuables after coordinated multi-state raids by the police.</div>
+
+      <h3>Giraftari &amp; Recovery</h3>
+      <ul>
+        <li><b>Multi-State Raids:</b> Police teams ne <b>Maharashtra, Rajasthan, aur Jharkhand</b> ke kai ilakon mein chhape maare aur gang ke mukhya aaropiyon ko giraftar kiya.</li>
+        <li><b>Loot ki Baramadgi:</b> Arrested suspects se kaafi maatra mein <b>chori kiya gaya gold, jewellery, aur cash</b> recover kiya gaya aur unhein qanooni karwai ke liye court mein pesh kiya gaya.</li>
+      </ul>
+
+      <h3>Bank Security Ke Liye 4 Bade Lessons</h3>
+      <ul>
+        <li><b>1. Floor &amp; Wall Vibration Sensors:</b> Sirf door alarms kaafi nahi; strong-room ke farsh aur deewaron mein seismic/vibration sensors zaroori hain.</li>
+        <li><b>2. Adjacent Property Monitoring:</b> Bank ko apne bilkul bagal wali dukaanon/units ke tenant changes aur lamba khali rehna monitor karna chahiye.</li>
+        <li><b>3. Reinforced Concrete Vaults:</b> Modern lockers ke neeche thick RCC + steel-mesh layering honi chahiye jo aam tools se na kat sake.</li>
+        <li><b>4. Regular Surprise Inspections:</b> Weekends aur holidays par CCTV remote monitoring aur quick-response alerts active rehne chahiye.</li>
+      </ul>
+
+      <div class="box" style="text-align:center;">
+        <b>Case Closed — ReadAndListen True-Crime Series</b><br>
+        Is poori kahani ka Hinglish audio version sunne ke liye Library mein <b>"Listen Book"</b> par click karein.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen True-Crime Case Study</span><span>Page 6 of 6</span></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">&larr; Prev</button>
+    <div class="page-indicator" id="page-indicator">Page 1 of 6</div>
+    <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next &rarr;</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 6;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      currentPage = num;
+      const target = document.getElementById('page-' + currentPage);
+      if (target) target.classList.add('active');
+      updateNav();
+      window.scrollTo(0, 0);
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        goToPage(next);
+      }
+    }
+
+    function updateNav() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const indicator = document.getElementById('page-indicator');
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      indicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>
