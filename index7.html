@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amili Rose: The Jinn Possession — 10-Page Illustrated Case Study</title>
+  <meta name="description" content="Amili Rose: The Jinn Possession — A 10-page illustrated Hinglish horror-mystery case study inspired by real-life events and online research on ReadAndListen.">
+  <meta name="keywords" content="Amili Rose, The Jinn Possession, Hinglish horror story, Anneliese Michel style case study, ReadAndListen, free audio book, free A4 PDF">
+  <link rel="canonical" href="https://read-and-listen-chi.vercel.app/index7.html">
+
+  <!-- Open Graph (WhatsApp / LinkedIn / Social Share Preview) -->
+  <meta property="og:title" content="Amili Rose: The Jinn Possession — 10-Page Illustrated Book">
+  <meta property="og:description" content="A 10-page illustrated Hinglish horror-mystery case study inspired by real-life events and online research. Read online and download printable A4 PDF free on ReadAndListen.">
+  <meta property="og:image" content="https://read-and-listen-chi.vercel.app/amili-cover.jpg">
+  <meta property="og:url" content="https://read-and-listen-chi.vercel.app/index7.html">
+  <meta property="og:type" content="book">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1526;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1f2937;
+      padding: 18px 10px 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tools {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .back-lib-btn, .print-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .back-lib-btn:hover, .print-btn:hover { border-color: #10b981; color: #10b981; }
+
+    /* Standard A4 Book Page (Exact index6.html Style) */
+    .page {
+      display: none;
+      width: 210mm;
+      min-height: 297mm;
+      background: #faf3e0;
+      color: #1f2937;
+      padding: 16mm 18mm 14mm 18mm;
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      border: 1px solid #e2d5b5;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .page.active { display: flex; }
+
+    .page-header {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #78716c;
+      border-bottom: 1px solid #d6c7a1;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-content {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .page-footer {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #78716c;
+      border-top: 1px solid #d6c7a1;
+      padding-top: 8px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Typography */
+    .chapter-label {
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #b45309;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chapter-title {
+      text-align: center;
+      font-size: 22px;
+      color: #0f172a;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 14.5px;
+      color: #0f172a;
+      margin: 12px 0 6px;
+      border-left: 4px solid #10b981;
+      padding-left: 8px;
+    }
+    p { margin-bottom: 9px; text-align: justify; }
+    ul { margin: 5px 0 10px 20px; }
+    li { margin-bottom: 4px; }
+
+    /* Center 16:9 Scene Image Frame */
+    .scene-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 14px auto;
+      border: 2px solid #d6c7a1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #1e293b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .scene-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .scene-caption {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11.2px;
+      color: #57534e;
+      text-align: center;
+      font-style: italic;
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+
+    /* Highlight Box */
+    .box {
+      background: #f3e8ce;
+      border: 1px solid #d6c7a1;
+      border-left: 4px solid #d4af37;
+      padding: 10px 12px;
+      border-radius: 5px;
+      margin: 10px 0;
+      font-size: 12.6px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .page { width: 100%; min-height: auto; padding: 16px 14px; }
+      .chapter-title { font-size: 19.5px; }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .nav-bar { display: none !important; }
+      .page {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <a href="ReadAndListen.html" class="back-lib-btn">&larr; Library</a>
+    <button class="print-btn" onclick="window.print()">Print / Save A4 PDF</button>
+  </div>
+
+  <!-- PAGE 1: CASE FILE OVERVIEW -->
+  <div class="page active" id="page-1">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Case File #AR-1976-RL</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">ReadAndListen • Horror-Mystery Case Study</div>
+      <h2 class="chapter-title">Amili Rose: The Jinn Possession</h2>
+      <p>Ek aisa khaufnak case study jo <b>Anneliese Michel</b> ke real-life inspired style mein likha gaya hai — jahan medical science aur roohani (paranormal) duniya ek hi kamre mein aamne-saamne aa khadi hoti hain. Ye kitab <b>online research</b> aur documented folklore se prerit ek dramatized kahani hai.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p1.jpg" alt="Case File #AR-1976-RL desk with vintage house photo, tape recorder, and diary pages">
+      </div>
+      <div class="scene-caption">Illustration 1.1: Case File #AR-1976-RL — Collected diary notes, vintage photo, and tape recordings.</div>
+
+      <h3>Case Profile</h3>
+      <ul>
+        <li><b>Author / Research:</b> Mohamed Hussain DVG (Independent Press • ReadAndListen)</li>
+        <li><b>Case Reference:</b> File #AR-1976-RL (October–December 1976)</li>
+        <li><b>Format:</b> 10-Page Illustrated Hinglish Edition (A4 Printable PDF)</li>
+      </ul>
+
+      <div class="box">
+        <b>Author's Note &amp; Disclaimer:</b> Ye kitab online research, folklore aur 1970s European possession case-study formats se prerit ek dramatized kahani hai. Iska maqsad sirf storytelling aur investigative interest hai.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen Horror-Mystery Series</span><span>Page 1 of 10</span></div>
+  </div>
+
+  <!-- PAGE 2: INTRODUCTION & THE OLD HOUSE -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 1 — The Old House</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 1 • October 1976</div>
+      <h2 class="chapter-title">Introduction &amp; Wo Purana Ghar</h2>
+      <p>October 1976 ki ek thandi shaam thi. Shehar ke bahari ilake mein bana ek do-manzila purana patthar ka ghar, jiske aas-paas sookhe ped aur tooti hui lakdi ki baad thi. Is ghar mein <b>Amili Rose</b> (umar 21 saal) apne maa-baap aur chhote bhai ke saath rehti thi. Padosiyon ke mutabiq, Amili ek shaant, padhne-likhne wali aur zimmedar ladki thi.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p2.jpg" alt="The Old House where Amili Rose lived">
+      </div>
+      <div class="scene-caption">Illustration 1.2: The isolated two-story stone house where the unexplained events began.</div>
+
+      <h3>Ghar Ka Purana Itihas</h3>
+      <p>Buzurgon ka kehna tha ki us zameen par dashakon pehle ek sunsaan kuwan aur purani qabrein hua karti thi. Jab Amili ke parivar ne wo ghar saste daam mein kharida, toh sabko laga ki unki kismat khul gayi hai. Shuruati teen mahine bilkul aam guzre—kisi ko andaza nahi tha ki upar wali khidki ke peeche koi anjaan saaya intezaar kar raha hai.</p>
+
+      <div class="box">
+        <b>Case Timeline Summary:</b><br>
+        • <b>Shift Date:</b> 14 October — Parivar ne naya ghar join kiya.<br>
+        • <b>First Report:</b> 19 November — Amili ne ajeeb thand aur peeche kisi ke chalne ki aawaz ki shikayat ki.<br>
+        • <b>Room Location:</b> First Floor, East Corner Bedroom.
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 2 of 10</span></div>
+  </div>
+
+  <!-- PAGE 3: THE FIRST SIGNS - 03:00 AM -->
+  <div class="page" id="page-3">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 2 — 03:00 AM</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 2 • 22 November 1976</div>
+      <h2 class="chapter-title">Pehle Ajeeb Ishara — Raat ke 3:00 Baje</h2>
+      <p>22 November ki raat, theek <b>03:00 AM</b> par Amili ki aankh achanak khul gayi. Kamre ka taapmaan (temperature) itna gir chuka tha ki uski saans dhuein ki tarah dikh rahi thi. Diwar par lagi purani pendulum ghadi theek teen baje ruk gayi thi, aur lakdi ke farsh par teen gehre kharonch (scratch marks) ke nishan dikhai diye.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p3.jpg" alt="Amili wakes up at 3:00 AM seeing shadows">
+      </div>
+      <div class="scene-caption">Illustration 1.3: At exactly 03:00 AM, the room grew freezing cold as dark smoke drifted near the bed.</div>
+
+      <h3>Amili Ki Personal Diary</h3>
+      <p>Amili ne us raat ke baare mein likha: <i>"Mera kamra bilkul andhera tha, mombatti ki lau achanak neeli-hari ho gayi. Aisa laga jaise kisi thande dhuen ne mera bistar gher liya ho. Mujhe apna naam koi bhaari, doosri aawaz mein pukarta hua sunai diya."</i></p>
+
+      <div class="box">
+        <b>Witness Log (Diary Entry — 23 Nov):</b><br>
+        "Har raat theek 3 baje meri saans bhaari ho jaati hai. Main uthna chahti hoon, par aisa lagta hai koi mujhe bistar se baandhe hue hai. Khidki band hoti hai, phir bhi parde hilte rehte hain."
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 3 of 10</span></div>
+  </div>
+
+  <!-- PAGE 4: THE POSSESSION BEGINS -->
+  <div class="page" id="page-4">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 3 — Turning Point</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 3 • 1 December 1976</div>
+      <h2 class="chapter-title">Aawaz Aur Behaviour Ka Badalna</h2>
+      <p>Ek hafte ke andar Amili ki aadat bilkul badal gayi. Wo din bhar andhere kamre mein baithi rehti, khana-peena lagbhag band ho gaya, aur suraj ki roshni se use ghabrahat hone lagi. Uske chehre ka rang safed pad chuka tha aur aankhon ke neeche gehre kaale ghere ban gaye the.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p4.jpg" alt="Amili showing signs of possession with glowing shadows">
+      </div>
+      <div class="scene-caption">Illustration 1.4: The first violent episode as Amili spoke in an unfamiliar deep voice.</div>
+
+      <h3>Darawni Aawaz</h3>
+      <p>1 December ki raat jab uski maa kamre mein paani lekar gayi, toh Amili farsh par ghutnon ke bal baithi thi. Usne upar dekha aur ek mardana, khurkhuri aawaz mein boli: <b>"Ye ghar mera hai... ise yahan se le jao!"</b></p>
+      <ul>
+        <li><b>Physical Signs:</b> Achanak aawaz ka bhaari hona aur 2–3 alag lehjon mein baat karna.</li>
+        <li><b>Unnatural Strength:</b> Kamzor hone ke bawajood, use pakadne mein 3 logon ko mushkil hoti thi.</li>
+        <li><b>Memory Loss:</b> Hosh mein aane ke baad pichle 4 ghante ki koi baat yaad nahi rehti thi.</li>
+      </ul>
+
+      <div class="box">
+        <b>Investigative Note:</b> <i>Anneliese Michel</i> case ki tarah, yahan bhi possession ke shuruati lakshan pehle nind tootna, phir bhasha badalna, aur aakhir mein shareerik taqat ka badhna record hua.
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 4 of 10</span></div>
+  </div>
+
+  <!-- PAGE 5: THE FAMILY'S TERROR -->
+  <div class="page" id="page-5">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 4 — Household Crisis</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 4 • 4 December 1976</div>
+      <h2 class="chapter-title">Family Ka Khauf Aur Raat Ka Manzar</h2>
+      <p>Ab poora ghar sone se darta tha. Har raat 2 se 4 baje ke beech upar wale kamre se bhari cheezein khiskane aur zor-zor se hasne ki aawazein aati thi. Amili ke chhote bhai ne school jaana band kar diya kyunki use raat ko sapne mein apni behen ki parchhai diwaron par chalti dikhai deti thi.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p5.jpg" alt="Family standing at doorway with lantern looking terrified">
+      </div>
+      <div class="scene-caption">Illustration 1.5: The family witnessing the terrifying scene from the doorway with a lantern.</div>
+
+      <h3>Lalten Ki Roshni Mein</h3>
+      <p>4 December ki raat jab aawazein had se zyada badh gayin, toh Amili ke pita lalten lekar upar pahunche. Darwaza kholte hi unhone dekha ki Amili bistar par ajeeb mudra mein thi aur uske aas-paas hara-kaala dhuaan ghoom raha tha. Maa ke haath muh par jam gaye aur bachcha pita ke peeche chhup gaya.</p>
+
+      <div class="box">
+        <b>Father's Statement (Tape Recording #02):</b><br>
+        "Maine kabhi bhoot-pret par yakeen nahi kiya tha. Lekin jab maine apni beti ko bina kisi sahare ke bistar se hawa mein thoda uthte aur ajeeb aawazein nikalte dekha, mere haath kaamp gaye."
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 5 of 10</span></div>
+  </div>
+
+  <!-- PAGE 6: MEDICAL EVALUATION & CONFUSION -->
+  <div class="page" id="page-6">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 5 — Science vs Unknown</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 5 • 6–10 December 1976</div>
+      <h2 class="chapter-title">Doctors Ki Hairani Aur Reports</h2>
+      <p>6 December ko Amili ko shehar ke sabse bade hospital mein admit kiya gaya. Do senior psychiatrists aur ek neurologist ne uska lagatar 5 din tak muaina (examination) kiya. EEG machines, blood tests aur sleep-monitoring ke zariye epilepsy ya schizophrenia ka pata lagane ki koshish ki gayi.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p6.jpg" alt="Doctors examining Amili with clipboard and EEG machine">
+      </div>
+      <div class="scene-caption">Illustration 1.6: Senior doctors reviewing unexplained nighttime EEG spikes.</div>
+
+      <h3>Medical Findings</h3>
+      <ul>
+        <li><b>EEG Scan Result:</b> Koi dimagi chot ya lesion nahi mila (No Lesion Found).</li>
+        <li><b>Medicine Response:</b> Heavy dawaiyan dene ke baad bhi 0% improvement raha.</li>
+        <li><b>Night Spike Time:</b> Har raat 02:58 AM se 03:15 AM ke beech machine ki sui tezi se ghoomti thi.</li>
+      </ul>
+
+      <div class="box">
+        <b>Doctor's File Note:</b> <i>"Patient shows severe psychological distress, cause medically unexplained."</i> Jab science chup ho gayi, tab parivar ke paas sirf ek hi raasta bacha tha—roohani (spiritual) ilaaj.
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 6 of 10</span></div>
+  </div>
+
+  <!-- PAGE 7: THE SCHOLAR ARRIVES -->
+  <div class="page" id="page-7">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 6 — Spiritual Help</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 6 • 12 December 1976</div>
+      <h2 class="chapter-title">Aalim / Spiritual Specialist Ki Entry</h2>
+      <p>12 December ki raat, parivar ne ek buzurg aur tajurbekar aalim (spiritual healer) ko ghar bulaya jo kai saalon se aise hi mushkil cases (Ruqyah aur spiritual cleansing) mein madad kar rahe the. Unke haath mein ek purani kitab, tasbeeh aur ek lalten thi.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p7.jpg" alt="Elderly spiritual scholar enters Amili's dark room">
+      </div>
+      <div class="scene-caption">Illustration 1.7: The elderly scholar enters the room as emerald-black mist coils around the bed.</div>
+
+      <h3>Kamre Ka Mahaul</h3>
+      <p>Jaise hi unhone Amili ke kamre ki dehleez par kadam rakha, unke chehre par gambhirta chha gayi. Khidki band hone ke bawajood andar tez hawa chal rahi thi. Unhone parivar ko hidayat di ki jab tak wo na kahein, koi bhi darwaza nahi kholega aur na hi beech mein bolega.</p>
+
+      <div class="box">
+        <b>Scholar's Initial Assessment:</b><br>
+        "Ye koi aam dar ya bimari nahi hai. Yahan kisi purane, ziddi saaye (Jinn) ka asar hai. Iske liye poore parivar ka sabr aur mazboot yaqeen zaroori hai."
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 7 of 10</span></div>
+  </div>
+
+  <!-- PAGE 8: THE SPIRITUAL CONFRONTATION -->
+  <div class="page" id="page-8">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 7 — The Confrontation</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 7 • Night of 12 December</div>
+      <h2 class="chapter-title">Raat Ka Sabse Khatarnak Muqabla</h2>
+      <p>Theek <b>02:45 AM</b> par Ruqyah (tilawat aur dua) shuru hui. Jaise hi pehli aayat kamre mein goonji, Amili ne zor se cheekh maari aur bistar par chhatpatane lagi. Mobbattiyan tez roshni ke saath phadphadane lagin aur table par pade kaagaz hawa mein udne lage.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p8.jpg" alt="Spiritual confrontation between the scholar and the dark Jinn entity">
+      </div>
+      <div class="scene-caption">Illustration 1.8: The dramatic confrontation as the dark entity rises above Amili's bed.</div>
+
+      <h3>Muqable Ka Timestamp Log</h3>
+      <p>Ek khaufnak aawaz goonji: <b>"Main saalon se is jagah par hoon... koi mujhe nahi nikal sakta!"</b></p>
+      <ul>
+        <li><b>03:05 AM:</b> Kamre ka temperature achanak normal se zyada thanda ho gaya.</li>
+        <li><b>03:18 AM:</b> Aawaz tez hui, aur shishe ki khidki zor se kaampne lagi.</li>
+        <li><b>03:32 AM:</b> Lagatar tilawat se kaali parchhai dheere-dheere kamzor padne lagi.</li>
+      </ul>
+
+      <div class="box">
+        <b>Witness Memory:</b> Parivar wale kone mein baithkar aansu bahate hue dua maang rahe the, lekin aalim ne ek kadam bhi peeche nahi hataya.
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 8 of 10</span></div>
+  </div>
+
+  <!-- PAGE 9: BANISHMENT & CLIMAX -->
+  <div class="page" id="page-9">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 8 — The Climax</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 8 • 03:44 AM</div>
+      <h2 class="chapter-title">Climax: Jinn Ka Nikalna</h2>
+      <p>Aakhri aur sabse tez dua ke saath hi ek aisa dhamaka hua jaise kamre mein bijli giri ho. Lakdi ki khidki ka shisha zor se chhatak kar toot gaya aur ek kaala toofan—chamakati hui aankhon ke saath—tooti khidki se bahar andhere aasman mein gayab ho gaya.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p9.jpg" alt="The Jinn banished out through the broken bedroom window">
+      </div>
+      <div class="scene-caption">Illustration 1.9: The entity forced out through the shattered window as calm returns.</div>
+
+      <h3>Sannaata Aur Shanti</h3>
+      <p>Ek hi pal mein kamre ka sara dhuaan chhant gaya aur hawayein tham gayin. Amili, jo kuch seconds pehle dard se chilla rahi thi, ek gehri saans lekar shanti se bistar par let gayi. Pichle ek mahine mein ye pehli baar tha jab wo bina kisi dar ke lagatar 6 ghante chain se so saki.</p>
+
+      <div class="box">
+        <b>03:44 AM Log Entry:</b><br>
+        Aalim ne tasbeeh band ki aur kaha: <i>"Sab theek ho gaya hai. Wo chala gaya hai. Ise ab aaram karne do, subah iski tabiyat bilkul badli hui hogi."</i>
+      </div>
+    </div>
+    <div class="page-footer"><span>Case File: #AR-1976-RL</span><span>Page 9 of 10</span></div>
+  </div>
+
+  <!-- PAGE 10: AFTERMATH & UNSOLVED MYSTERY -->
+  <div class="page" id="page-10">
+    <div class="page-header">
+      <span>Amili Rose: The Jinn Possession</span>
+      <span>Chapter 9 — Epilogue</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 9 • Aftermath &amp; Summary</div>
+      <h2 class="chapter-title">Aftermath, Unsolved Mystery &amp; Summary</h2>
+      <p>Do hafte baad ki subah bilkul alag thi. Suraj ki garm roshni khidki se andar aa rahi thi aur Amili chai ka cup lekar shaanti se bahar dekh rahi thi. Peechhe uske buzurg pita aur aalim baat kar rahe the, jabki table par us case ki poori <i>audio cassette recording</i> aur case file rakhi thi.</p>
+
+      <div class="scene-frame">
+        <img src="amili-p10.jpg" alt="Amili Rose recovered drinking tea in sunlight with case file and tape recorder">
+      </div>
+      <div class="scene-caption">Illustration 1.10: Peace returns two weeks later as the unsolved case file rests on the desk.</div>
+
+      <h3>Aakhri Sawaal</h3>
+      <p>Us parivar ne kuch mahino baad wo purana ghar hamesha ke liye chhod diya. Aaj bhi kai log is ghatna par alag-alag rai rakhte hain: kya ye sach mein kisi <b>Jinn ka possession</b> tha, ya ek behad rare psychological condition jise doctors samajh nahi sake?</p>
+
+      <div class="box" style="text-align:center;">
+        <b>Case Closed — ReadAndListen Horror-Mystery Series</b><br>
+        More free audio books &amp; printable A4 PDFs: <b>read-and-listen-chi.vercel.app</b>
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen Horror-Mystery Series</span><span>Page 10 of 10</span></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR (Exact index6.html Style) -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">&larr; Prev</button>
+    <div class="page-indicator" id="page-indicator">Page 1 of 10</div>
+    <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next &rarr;</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 10;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      currentPage = num;
+      const target = document.getElementById('page-' + currentPage);
+      if (target) target.classList.add('active');
+      updateNav();
+      window.scrollTo(0, 0);
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        goToPage(next);
+      }
+    }
+
+    function updateNav() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const indicator = document.getElementById('page-indicator');
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      indicator.textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>
