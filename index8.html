@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shabdon Ka Bazaar — Rozmarra Ki Zindagi Ke Anokhe Raaz | ReadAndListen</title>
+  <meta name="description" content="Shabdon Ka Bazaar — Ek 9-page Hinglish combo book jisme rozmarra ki zindagi ke videshi lafz, rasoi ka itihas, muhawaron ke kisse aur paise ki kahani hai. Free A4 PDF on ReadAndListen.">
+  <meta name="keywords" content="Shabdon Ka Bazaar, Hinglish knowledge book, videshi shabd in Hindi, rasoi ka itihas, muhaware meanings, ReadAndListen, free audio book, free A4 PDF">
+  <link rel="canonical" href="https://read-and-listen-chi.vercel.app/index8.html">
+
+  <!-- Open Graph (WhatsApp / LinkedIn / Social Share Preview) -->
+  <meta property="og:title" content="Shabdon Ka Bazaar — Rozmarra Ki Zindagi Ke Anokhe Raaz">
+  <meta property="og:description" content="Bhasha, rasoi, muhawaron aur paise ke peeche chhupe asli kisse — Read online and download printable A4 PDF free on ReadAndListen.">
+  <meta property="og:image" content="https://read-and-listen-chi.vercel.app/shabdon-cover.jpg">
+  <meta property="og:url" content="https://read-and-listen-chi.vercel.app/index8.html">
+  <meta property="og:type" content="book">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1526;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #1f2937;
+      padding: 18px 10px 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tools {
+      width: 100%;
+      max-width: 210mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .back-lib-btn, .print-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .back-lib-btn:hover, .print-btn:hover { border-color: #10b981; color: #10b981; }
+
+    /* Standard A4 Book Page */
+    .page {
+      display: none;
+      width: 210mm;
+      min-height: 297mm;
+      background: #faf3e0;
+      color: #1f2937;
+      padding: 15mm 17mm 13mm 17mm;
+      border-radius: 6px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      border: 1px solid #e2d5b5;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .page.active { display: flex; }
+
+    .page-header {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #78716c;
+      border-bottom: 1px solid #d6c7a1;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .page-content {
+      flex: 1;
+      font-size: 13px;
+      line-height: 1.62;
+    }
+    .page-footer {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      color: #78716c;
+      border-top: 1px solid #d6c7a1;
+      padding-top: 7px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Typography */
+    .chapter-label {
+      text-align: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: #b45309;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .chapter-title {
+      text-align: center;
+      font-size: 21.5px;
+      color: #0f172a;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #57534e;
+      font-style: italic;
+      margin-bottom: 13px;
+    }
+    h3 {
+      font-size: 14px;
+      color: #0f172a;
+      margin: 12px 0 6px;
+      border-left: 4px solid #10b981;
+      padding-left: 8px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    p { margin-bottom: 9px; text-align: justify; }
+    ol, ul { margin: 5px 0 10px 20px; }
+    li { margin-bottom: 4.5px; }
+
+    /* Highlight Box */
+    .box {
+      background: #f3e8ce;
+      border: 1px solid #d6c7a1;
+      border-left: 4px solid #d4af37;
+      padding: 9px 12px;
+      border-radius: 5px;
+      margin: 10px 0;
+      font-size: 12.4px;
+    }
+    .box.teal {
+      border-left-color: #0f766e;
+      background: #eef6f4;
+      border-color: #b7ded6;
+    }
+
+    /* Word Grid */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin: 10px 0;
+    }
+    .word-card {
+      background: #fff9eb;
+      border: 1px solid #d6c7a1;
+      border-radius: 6px;
+      padding: 9px 11px;
+      font-size: 12px;
+      text-align: left;
+    }
+    .word-card b {
+      display: block;
+      color: #0f766e;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 11.8px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: left;
+    }
+    th, td {
+      border: 1px solid #d6c7a1;
+      padding: 6.5px 9px;
+      vertical-align: top;
+    }
+    th {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f3e8ce; }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid #1e293b;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .nav-btn {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #d4af37;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-indicator { color: #e2e8f0; font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      .page { width: 100%; min-height: auto; padding: 16px 14px; }
+      .chapter-title { font-size: 19px; }
+      .word-grid { grid-template-columns: 1fr; }
+    }
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .top-tools, .nav-bar { display: none !important; }
+      .page {
+        display: flex !important;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-tools">
+    <a href="ReadAndListen.html" class="back-lib-btn">&larr; Library</a>
+    <button class="print-btn" onclick="window.print()">Print / Save A4 PDF</button>
+  </div>
+
+  <!-- PAGE 1: INTRO & FULL OVERVIEW -->
+  <div class="page active" id="page-1">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Book #08 • Combo Edition</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">ReadAndListen • Story + Knowledge Combo</div>
+      <h2 class="chapter-title" style="font-size:27px; margin-top:10px;">Shabdon Ka Bazaar</h2>
+      <div class="subtitle">Rozmarra Ki Zindagi Ke Anokhe Raaz — Bhasha, Rasoi, Muhawaron Aur Paise Ki Kahani</div>
+
+      <p>Kya aapne kabhi socha hai ki subah uthne se lekar raat ko sone tak hum kitne <b>videshi shabd</b> bolte hain, hamari thali mein jo <b>aaloo aur mirch</b> hai wo kahan se aayi, aur humare purane <b>muhawaron</b> ke peeche kya asli kahani chhupi hai? <b>Shabdon Ka Bazaar</b> ek aisi mazedaar Hinglish kitab hai jo roz ki aam zindagi ko ek naye nazariye se dekhne ka maza deti hai.</p>
+
+      <div class="box">
+        <b>Is Kitab Ke 4 Chapters (Complete Index):</b>
+        <ol style="margin-top:6px;">
+          <li><b>Chapter 1 — Subah Ki Daud Aur Videshi Lafz (Pages 2–3):</b> Arabic, Farsi, Turkish aur Portuguese shabdon ka hamari zubaan par asar.</li>
+          <li><b>Chapter 2 — Rasoi Ka Passport (Pages 4–5):</b> Aaloo, tamatar, hari mirch, chai aur samosa ke peeche ki global history.</li>
+          <li><b>Chapter 3 — Muhawaron Ki Dukaan (Pages 6–7):</b> Choona lagana, daal mein kuch kaala hona aur aankhon mein dhool jhonkne ke asli kisse.</li>
+          <li><b>Chapter 4 — Jeb Ka Hisaab (Pages 8–9):</b> Kaudiyan, aane, rupaye aur kagaz ke note se lekar UPI/QR digital payment tak ka safar.</li>
+        </ol>
+      </div>
+
+      <h3>Ye Kitab Kiske Liye Hai?</h3>
+      <div class="word-grid">
+        <div class="word-card"><b>Students &amp; Exam Prep</b>General Knowledge, Hindi-Urdu-English word origins aur idioms ko aasani se yaad rakhne ke liye.</div>
+        <div class="word-card"><b>Curious Readers</b>Jo chai peete-peete kuch naya, chhota aur dilchasp padhna pasand karte hain.</div>
+        <div class="word-card"><b>Content Creators &amp; Writers</b>Behtar storytelling, sharp muhawaron aur engaging examples seekhne ke liye.</div>
+        <div class="word-card"><b>Family Reading</b>Har umar ke logon ke liye simple, clean aur bina boring textbook language wala content.</div>
+      </div>
+
+      <h3>Quick Preview: 3 Facts Jo Aapko Chaunka Denge</h3>
+      <ul>
+        <li><b>Chai &amp; Samosa Connection:</b> Samosa ka itihas Central Asia (<i>Sambosa</i>) se juda hai, jabki uske andar ka aaloo South America se aaya tha.</li>
+        <li><b>Ghar Ki Cheezein:</b> Almaari, baalti, tauliya, saabun aur chaabi — ye sab Portuguese bhasha ke diye hue shabd hain.</li>
+        <li><b>Bazaar Ke Emojis:</b> Aaj jin baaton ke liye hum emojis bhejte hain, purane zamane mein unke liye muhaware istemal hote the.</li>
+      </ul>
+
+      <div class="box teal">
+        <b>How to Read This Book:</b> Neeche diye gaye <b>Prev / Next</b> buttons se har page paltein. Top-right <b>Print / Save A4 PDF</b> button se aap ye poori 9-page kitab offline padhne ya print karne ke liye save kar sakte hain.
+      </div>
+    </div>
+    <div class="page-footer"><span>ReadAndListen Digital Press • Editorial Edition</span><span>Page 1 of 9</span></div>
+  </div>
+
+  <!-- PAGE 2: CHAPTER 1 — PAGE 1 OF 2 -->
+  <div class="page" id="page-2">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Chapter 1 · Page 1 of 2</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 01 · Bhasha Ka Safar</div>
+      <h2 class="chapter-title">Subah Ki Daud Aur Videshi Lafz</h2>
+      <div class="subtitle">Agar aap aaj qasam kha lein ki koi bahari shabd nahi bolenge, to subah ke das baje tak chup ho jaayenge.</div>
+
+      <p>Maaniye ek subah aap neend se uthe aur zid pakad li ki aaj se apni zubaan par kisi bhi videshi bhasha ka ek lafz nahi aane denge. Aap ghar se nikle aur raste mein ek vakil sahab mil gaye—par aap unhe vakil nahi keh sakte, kyunki yeh <b>"vakil"</b> lafz Arabic hai. Thoda aage badhe to bazaar dikha, magar aap bazaar bhi nahi keh sakte, kyunki yeh <b>"bazaar"</b> lafz Farsi se aaya hai.</p>
+
+      <p>Bhookh lagi to thele par kabaab nazar aaye, par aap kabaab bhi nahi maang sakte, kyunki yeh <b>"kabaab"</b> lafz Arabic hai. Dukaan-daar se bola bhai kuch sasta dikhao, phir yaad aaya ki yeh <b>"sasta"</b> lafz bhi Farsi se aaya hai. Aakhir mein aap khud pareshan ho gaye, magar yeh <b>"pareshan"</b> bhi Farsi hi hai—matlab aap bhasha bachane nikle the aur khud bolne ke qaabil nahi rahe.</p>
+
+      <div class="box"><b>Asli Sach:</b> Zubaan kisi museum ki tarah band nahi hoti; woh ek zinda market ki tarah hai jahan har safar se naye lafz aakar bas jaate hain.</div>
+
+      <h3>Aapki Rozmarra Ki Bhasha Mein 4 Bade Mehmaan</h3>
+      <div class="word-grid">
+        <div class="word-card"><b>Farsi (Persian) Ke Mehmaan</b>Darwaza, deewar, chashma, chehra, zameen, zahar, rang, gulab, nashta, namak, raftaar, duniya, dost, dushman.</div>
+        <div class="word-card"><b>Arabic Ke Mehmaan</b>Adalat, vakil, insaaf, mazdoor, galat, sahi, sawaal, jawaab, tareekh, mohalla, kitaab, qalam, dawaat, hisaab.</div>
+        <div class="word-card"><b>Turkish Ke Mehmaan</b>Kainchi, chaaku, top, begam, quli, chamcha, baldi, talash, bandook — sab roz ki baat-cheet mein ghul-mil gaye.</div>
+        <div class="word-card"><b>English Ke Mehmaan</b>Station, ticket, phone, doctor, school, office, road, bus, train, glass, plate — jo ab pure desh mein aam hain.</div>
+      </div>
+
+      <h3>Kahani Kaise Banti Hai?</h3>
+      <p>Jab hum Lucknow, Delhi, Hyderabad, Mumbai ya Bengaluru jaise bade shehron ki baat karte hain, to wahan alag-alag jagahon se aaye log ek saath rehte hain. Hamare shabdon ka bhi wahi haal hai. Tijarat (trade), yatra (travel), aur dargahon-bazaaron ke zariye hazaron shabd ek ilaake se doosre ilaake mein gaye. Kisi ne shabd diya, kisi ne uska lehja badla, aur waqt ne usse poori tarah hamara bana liya.</p>
+
+      <div class="box teal">
+        <b>Did You Know?</b> Aaj jis lafz ko hum bilkul apna maante hain — jaise <i>"khabar"</i>, <i>"mehnat"</i>, ya <i>"shabash"</i> — wo bhi sadiyon pehle safar karke hamari boli mein shaamil hue the.
+      </div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · Ch. 1</span><span>Page 2 of 9</span></div>
+  </div>
+
+  <!-- PAGE 3: CHAPTER 1 — PAGE 2 OF 2 -->
+  <div class="page" id="page-3">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Chapter 1 · Page 2 of 2</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 01 · Continued</div>
+      <h2 class="chapter-title">Portuguese Mehmaan Aur Roz Ke Lafz</h2>
+      <div class="subtitle">Samundar ke raste sirf jahaaz nahi aaye—hamare ghar ke kamron ke naam bhi aaye.</div>
+
+      <p>Ab ek aur mehmaan ka zikr jo 15th–16th century mein samundar ke raste India ke kinaron (Goa, Kochi, Surat) par aaya: <b>Portuguese</b>. Unhone sirf jahaaz aur saamaan nahi utara, balki hamare ghar ke kamron mein bhi apne lafz chhod diye. Subah uthkar kapdon ki <b>almaari</b> kholi—par yeh lafz Portuguese (<i>armário</i>) se aaya hai. Nahaane ke liye <b>baalti</b> uthayi—yeh bhi Portuguese (<i>balde</i>) ki den hai.</p>
+
+      <p>Haath mein <b>saabun</b> liya—uska rishta bhi Portuguese (<i>sabão</i>) safar se juda hai. Badan poonchhne ke liye <b>tauliya</b> liya—yeh bhi unhi ke zariye (<i>toalha</i>) aaya. Darwaze ka tala kholne ke liye <b>chaabi</b> uthayi—yeh lafz bhi Portuguese (<i>chave</i>) se aaya hai. Aur nashta karte waqt jo <b>paav</b> aap chaav se khate hain—woh bhi unhi ke shabd <i>pão</i> ki yaadgaar hai.</p>
+
+      <h3>Complete Word-Origin Reference Table</h3>
+      <table>
+        <thead><tr><th>Roz Ka Lafz</th><th>Mool Bhasha (Origin)</th><th>Original Roop</th><th>Kahan Dikhta Hai</th></tr></thead>
+        <tbody>
+          <tr><td>Vakil / Adalat</td><td>Arabic</td><td>Wakīl / ‘Adālat</td><td>Kachehri aur khabron mein</td></tr>
+          <tr><td>Bazaar / Sasta</td><td>Farsi (Persian)</td><td>Bāzār / Susta</td><td>Mandiyon aur dukaanon par</td></tr>
+          <tr><td>Kainchi / Chaaku</td><td>Turkish</td><td>Qayçı / Çakı</td><td>Darzi aur rasoi mein</td></tr>
+          <tr><td>Almaari / Baalti</td><td>Portuguese</td><td>Armário / Balde</td><td>Ghar ke kamre aur bathroom mein</td></tr>
+          <tr><td>Tauliya / Saabun</td><td>Portuguese</td><td>Toalha / Sabão</td><td>Roz ke nahaane-dhone mein</td></tr>
+          <tr><td>Chaabi / Paav</td><td>Portuguese</td><td>Chave / Pão</td><td>Tala aur subah ke breakfast mein</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Chhota Self-Test (Check Your Memory)</h3>
+      <div class="word-grid">
+        <div class="word-card"><b>Q1: "Kainchi" aur "Chaaku" kis bhasha se aaye?</b>Jawab: Turkish bhasha se.</div>
+        <div class="word-card"><b>Q2: "Paav" aur "Almaari" kahan se aaye?</b>Jawab: Portuguese bhasha se.</div>
+      </div>
+
+      <div class="box"><b>Chapter 1 Recap:</b> Ek aam subah mein aap bina jaane 4–5 alag-alag mulkon ki history bol aur istemal kar lete hain. Isliye bhasha ki taqat uski sakhti mein nahi, uski apnaane ki aadat mein hoti hai. Jo lafz kaam ka hota hai, woh aakhirkaar hamara ho jaata hai.</div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · Ch. 1</span><span>Page 3 of 9</span></div>
+  </div>
+
+  <!-- PAGE 4: CHAPTER 2 — PAGE 1 OF 2 -->
+  <div class="page" id="page-4">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Chapter 2 · Page 1 of 2</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 02 · Rasoi Ka Safar</div>
+      <h2 class="chapter-title">Rasoi Ka Passport — Aaloo, Chai Aur Mirch</h2>
+      <div class="subtitle">Jise hum "desi khana" kehte hain, uski adhi tasveer duniya ke doosre hisson se aayi hai.</div>
+
+      <p>Sochiye shaam ke waqt garam <b>samosa</b> aur <b>chai</b> ki plate saamne rakhi hai. Aap kahenge isse zyada desi kya hoga? Magar aap samosa kha nahi sakte agar uske andar ka <b>aaloo</b> na ho—kyunki aaloo <b>South America</b> (Peru ke Andes pahadon) se samundar paar karke India aaya. Aur usme padi <b>hari mirch</b> bhi yahin ki nahi thi—woh bhi 16th century mein Portuguese vyapariyon ke zariye hamari thali mein utri.</p>
+
+      <p>Ab aaiye chai ke cup par. Subah ki neend todne wali chai ki patti ka bada itihas <b>China</b> aur phir <b>Assam</b> ke raaste aage badha. British daur mein chai ke gardens ko India mein badhaya gaya aur aam aadmi ne isme doodh, adrak aur ilaichi milakar isse duniya ki sabse mashhoor <i>Masala Chai</i> bana diya. Aur agar aap <b>tamatar</b> ki chutney ke bina pakode nahi khate, to jaan lijiye tamatar bhi purane zamane ki desi fasal nahi tha—ye bhi America se aaya tha.</p>
+
+      <div class="word-grid">
+        <div class="word-card"><b>Aaloo (Potato)</b>Origin: South America. Aaj har Indian ghar ki sabse zaroori sabzi aur chaat ka base.</div>
+        <div class="word-card"><b>Tamatar (Tomato)</b>Origin: Central/South America. Iske bina dal tadka aur gravy adhuri lagti hai.</div>
+        <div class="word-card"><b>Hari / Laal Mirch (Chili)</b>Origin: Americas. Iske aane se pehle India mein teekhepan ke liye <i>Kaali Mirch</i> use hoti thi.</div>
+        <div class="word-card"><b>Samosa (Sambosa)</b>Origin: Central Asia / Middle East. Pehle ismein dry fruits aur keema bhara jata tha.</div>
+      </div>
+
+      <h3>Old Spices vs New Guests</h3>
+      <p>Iska ye matlab bilkul nahi ki hamari rasoi mein apna kuch nahi tha. <b>Haldi, jeera, dhaniya, ilaichi, laung, adrak aur kaali mirch</b> — ye sab hazaron saalon se India ki asli pehchan rahe hain. In masalon ki khushboo ki wajah se hi European desh samundar paar karke India ke raaste dhoondhne nikle the. Jab naye guests (aaloo, tamatar, mirch) aaye, toh purane masalon ne unse haath mila liya.</p>
+
+      <div class="box"><b>Asli Formula:</b> Hamara khana "pure vs impure" ki behes se nahi, balki <b>swad ke fusion</b> se jeeta hai. Jis cheez ne plate mein behtar zayka diya, use hamare kitchen ne dil se apna liya.</div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · Ch. 2</span><span>Page 4 of 9</span></div>
+  </div>
+
+  <!-- PAGE 5: CHAPTER 2 — PAGE 2 OF 2 -->
+  <div class="page" id="page-5">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Chapter 2 · Page 2 of 2</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 02 · Continued</div>
+      <h2 class="chapter-title">Swad Ka Fusion Aur Kitchen Ki Taakat</h2>
+      <div class="subtitle">Kitchen hamesha se duniya ka sabse bada translator raha hai.</div>
+
+      <p>Ek dilchasp baat aur: jab hum kisi naye desh jaate hain, to wahan ke log hamare masalon ko dekh kar hairan hote hain. Magar aaj unke super-markets aur restaurants mein bhi hamare <b>aam (mango), curry blends, biryani aur basmati chawal</b> pahunch chuke hain. Yaani rasoi ne sirf cheezein li nahi—duniya ko wapas naye swad diye bhi hain.</p>
+
+      <h3>Global Kitchen Map (Kaun Kahan Se Aaya?)</h3>
+      <table>
+        <thead><tr><th>Ingredient</th><th>Original Region</th><th>Indian Kitchen Role</th><th>Interesting Fact</th></tr></thead>
+        <tbody>
+          <tr><td>Aaloo</td><td>South America</td><td>Filling &amp; Curry Base</td><td>17th–18th century ke baad pure desh mein faila</td></tr>
+          <tr><td>Mirch (Chili)</td><td>Americas</td><td>Teekha Punch</td><td>Kaali mirch (Black pepper) ko replace karke top bani</td></tr>
+          <tr><td>Chai</td><td>China / Assam</td><td>Daily Morning Ritual</td><td>Doodh + adrak + ilaichi se Indian version bana</td></tr>
+          <tr><td>Kaali Mirch</td><td>India (Malabar)</td><td>King of Spices</td><td>Purane zamane mein ise "Black Gold" kaha jaata tha</td></tr>
+          <tr><td>Haldi / Ilaichi</td><td>India</td><td>Color &amp; Aroma</td><td>Duniya bhar mein medicine aur khane dono mein use</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5-Second Thought Experiment</h3>
+      <p>Apne ghar ke raat ke khane ki plate ko yaad karein — agar usmein se <i>aaloo, tamatar, hari mirch aur cheeni</i> hata diye jaayein, to kaisi lagegi? Yehi chhota sa experiment batata hai ki duniya ke har kone ne hamari roz ki zindagi ko kitna samriddh (rich) banaya hai.</p>
+
+      <div class="box teal">
+        <b>Interesting Fact (Black Pepper vs Red Chili):</b> Angrez aur Portuguese jab India aaye, toh unhe sabse zyada chahat <b>Malabar ki Kaali Mirch</b> ki thi. Badle mein unhone apne saath laal-hari mirch ke beej laakar India mein uga diye — aur aaj wahi mirch har ghar ke masale ke dabbe ki jaan ban chuki hai.
+      </div>
+
+      <div class="box"><b>Chapter 2 Recap:</b> Swad ki duniya mein borders kamzor pad jaate hain; jo cheez dil ko bhaati hai, woh menu mein aa jaati hai. Agli baar kisi naye café ya purane dhabay par baithein, to dekhiye kaise purane aur naye taste ek hi plate mein saath chal rahe hain.</div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · Ch. 2</span><span>Page 5 of 9</span></div>
+  </div>
+
+  <!-- PAGE 6: CHAPTER 3 — PAGE 1 OF 2 -->
+  <div class="page" id="page-6">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Chapter 3 · Page 1 of 2</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 03 · Bolchaal Ke Kisse</div>
+      <h2 class="chapter-title">Muhawaron Ki Dukaan — Kisse Jo Bolte Hain</h2>
+      <div class="subtitle">Hum poora paragraph bolne ke bajaye ek chhota muhawara bolte hain aur samne wala samajh jaata hai.</div>
+
+      <p>Bazaar mein jab koi zyada qeemat maangta hai, to hum kehte hain <b>"choona laga raha hai."</b> Agar koi kaam bigad jaaye, to <b>"gud-gobar ho gaya."</b> Yeh lines sirf grammar nahi hain; inke peeche purane kaam-kaaj, paan ki dukaan, aur mitti ke bartan ki yaadein chhupi hain.</p>
+
+      <p>Sochiye agar koi kahe <b>"aankhon mein dhool jhonkna"</b>—to aap turant samajh jaate hain ki dhokha diya ja raha hai. Muhawara ek tarah ka <i>short-cut</i> hai, par uske andar poori kahani aur tajurba (experience) compressed hota hai.</p>
+
+      <h3>In 4 Mashhoor Muhawaron Ki Asli Kahani</h3>
+      <div class="word-grid">
+        <div class="word-card"><b>"Choona Lagana"</b>Paan mein agar choona zyada lag jaaye toh muh jal jaata hai aur maza kharab ho jaata hai. Wahin se mehenga bechne ya thagne ko <i>choona lagana</i> kaha gaya.</div>
+        <div class="word-card"><b>"Daal Mein Kuch Kaala Hai"</b>Pehle choolhe par bani daal mein agar kaali cheez dikh jaaye toh sabko shak hota tha ki kuch gadbad hai. Aaj bhi har suspicious deal ke liye yehi use hota hai.</div>
+        <div class="word-card"><b>"Gud-Gobar Karna"</b>Meethe aur achhe <i>gud</i> mein agar <i>gobar</i> mil jaaye toh poori mehnat bekaar ho jaati hai. Yaani banta hua kaam bigad dena.</div>
+        <div class="word-card"><b>"Aankhon Mein Dhool Jhonkna"</b>Jab saamne wale ki aankh mein dhool padti hai toh use sach dikhai nahi deta—isi tarah dhokha dekar sach chhupana.</div>
+      </div>
+
+      <h3>Muhaware Kyun Zaroori Hain?</h3>
+      <ul>
+        <li><b>Kam Waqt, Zyada Asar:</b> Ek 4-shabd ka muhawara 5-minute ki lecture se zyada gehri baat keh deta hai.</li>
+        <li><b>Yaad Rehne Ki Taqat:</b> Seedhe facts log bhool jaate hain, lekin tasveer wale sentences hamesha yaad rehte hain.</li>
+        <li><b>Culture Ki Pehchan:</b> Har muhawara humein batata hai ki purane zamane ke log kya khate the, kya kaam karte the aur kaise sochte the.</li>
+      </ul>
+
+      <div class="box"><b>Reader Rule:</b> Achha likhne ya bolne ke liye bade aur mushkil shabd nahi, sahi waqt par sahi <i>tasveer</i> chahiye — aur muhaware wahi tasveer banate hain.</div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · Ch. 3</span><span>Page 6 of 9</span></div>
+  </div>
+
+  <!-- PAGE 7: CHAPTER 3 — PAGE 2 OF 2 -->
+  <div class="page" id="page-7">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Chapter 3 · Page 2 of 2</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 03 · Continued</div>
+      <h2 class="chapter-title">Bhasha Ke Asli Emojis</h2>
+      <div class="subtitle">Jo kaam aaj WhatsApp emoji karta hai, wahi kaam sadiyon se muhaware karte aaye hain.</div>
+
+      <p>Aaj jab koi dost bina bataye gayab ho jaaye, toh hum reels ya chats mein meme bhejte hain—lekin daadi-naani ke zamane mein sirf ek line kahi jaati thi: <b>"Eed ka chaand ho gaye!"</b> Yaani itne kam dikhte ho jaise saal mein ek baar chaand dikhta hai. Yahi wajah hai ki purane kisse aaj bhi WhatsApp aur short videos mein bilkul naye lagte hain.</p>
+
+      <h3>Daily Use Muhawara Cheat-Sheet</h3>
+      <table>
+        <thead><tr><th>Muhawara</th><th>Seedha Matlab</th><th>Kab Kaam Aata Hai</th></tr></thead>
+        <tbody>
+          <tr><td>Choona lagana</td><td>Mehnga bechna / thagna</td><td>Overpricing ya fake deal par</td></tr>
+          <tr><td>Daal mein kuch kaala</td><td>Kuch chhupa hona</td><td>Jab baat mein shak ho</td></tr>
+          <tr><td>Aankhon mein dhool</td><td>Dhokha dena</td><td>Trust tootne par</td></tr>
+          <tr><td>Eed ka chaand hona</td><td>Bahut kam milna</td><td>Purane dost ke aane par</td></tr>
+          <tr><td>Kaan bharna</td><td>Chugli karna / bhadkana</td><td>Office ya family politics mein</td></tr>
+          <tr><td>Naak katwana</td><td>Beizzati karana</td><td>Badi galti par</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Creators &amp; Speakers Ke Liye Tip</h3>
+      <p>Agar aap YouTube video, blog post, ya public speech bana rahe hain, toh sirf information mat dijiye—beech-beech mein ek-do aam muhaware daalein. Isse sunne wale ko lagta hai ki aap unke apne ghar ke aas-paas ki zubaan mein baat kar rahe hain.</p>
+
+      <div class="box teal">
+        <b>Quick Match Challenge:</b><br>
+        1. Bahut gussa aana → <i>Aag-baboola hona</i><br>
+        2. Bina soche kaam karna → <i>Andhere mein teer chalana</i><br>
+        3. Sach samne aana → <i>Doodh ka doodh, paani ka paani</i>
+      </div>
+
+      <div class="box"><b>Chapter 3 Recap:</b> Muhaware bhasha ke emojis hain—kam waqt mein zyada emotion, zyada mazaa, aur gehri samajh.</div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · Ch. 3</span><span>Page 7 of 9</span></div>
+  </div>
+
+  <!-- PAGE 8: CHAPTER 4 — PAGE 1 OF 2 -->
+  <div class="page" id="page-8">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Chapter 4 · Page 1 of 2</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Chapter 04 · Paise Ki Kahani</div>
+      <h2 class="chapter-title">Jeb Ka Hisaab — Aane Se Digital Note Tak</h2>
+      <div class="subtitle">Paisa sirf kharidne ka zariya nahi, har daur ke bharose (trust) ka naam hai.</div>
+
+      <p>Bado se suna hoga <b>"ek aana"</b>, <b>"chawanni"</b>, <b>"athanni"</b>—kabhi yeh sikke pocket ka asli wazan hua karte thay. Usse bhi pehle log cheezon ke badle cheezein badalte the (<i>Barter System</i>)—jaise gehun dekar kapda lena. Waqt badla, kaudiyan (shells) aur dhatu ke sikke aaye, phir kagaz ke note aaye, aur ab phone ki ek tap ya <b>QR code scan</b> se payment ho jaati hai.</p>
+
+      <h3>Paise Ka Safar (4 Bade Daur)</h3>
+      <table>
+        <thead><tr><th>Daur (Era)</th><th>Madhyam (Form)</th><th>Khas Baat</th></tr></thead>
+        <tbody>
+          <tr><td>1. Barter Era</td><td>Anaaj / Janwar</td><td>Double coincidence zaroori tha (tumhe meri cheez chahiye)</td></tr>
+          <tr><td>2. Coin Era</td><td>Kaudiyan, Aana, Chawanni</td><td>16 Aane = 1 Rupaya; chhota-bada wazan</td></tr>
+          <tr><td>3. Paper Era</td><td>Bank Notes</td><td>Leke ghoomna aasaan; sarkar ka bharosa</td></tr>
+          <tr><td>4. Digital Era</td><td>Card, UPI &amp; QR Code</td><td>Seconds mein transfer; poora hisaab mobile mein</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Purane Sikkoon Ka Simple Math</h3>
+      <div class="word-grid">
+        <div class="word-card"><b>16 Aane = 1 Rupaya</b>Isi liye jab koi cheez bilkul sahi hoti thi toh log kehte the — <i>"Solaah aane sach!"</i></div>
+        <div class="word-card"><b>Chawanni &amp; Athanni</b>4 aane = 25 paise (Chawanni), aur 8 aane = 50 paise (Athanni).</div>
+      </div>
+
+      <p>Chahe bazaar mein nakad dein ya QR scan karein, samajhne wali baat yeh hai ki har rupaye ke peeche kisi ka waqt, mehnat aur hunar laga hota hai. Digital payment ne kharch karna aasaan bana diya hai—lekin jeb ka balance rakhne ki zimmedari pehle se zyada badh gayi hai.</p>
+
+      <div class="box"><b>Chapter 4 Recap:</b> Tool badalta hai (sikka, note, UPI), par <b>aamdani aur kharch ka balance</b> — yaani samajhdari — kabhi out-of-date nahi hoti.</div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · Ch. 4</span><span>Page 8 of 9</span></div>
+  </div>
+
+  <!-- PAGE 9: CONCLUSION, MINI QUIZ & END OF PACK -->
+  <div class="page" id="page-9">
+    <div class="page-header">
+      <span>Shabdon Ka Bazaar</span>
+      <span>Epilogue • Summary &amp; Quiz</span>
+    </div>
+    <div class="page-content">
+      <div class="chapter-label">Conclusion • End of Book</div>
+      <h2 class="chapter-title">Aakhiri Sabak &amp; Full Book Recap</h2>
+      <div class="subtitle">Jo bolte hain, jo khate hain, aur jo kamate hain — sab ek doosre se jude hain.</div>
+
+      <p><b>Shabdon Ka Bazaar</b> ka aakhiri sabak yahi hai: koi bhi shehar, bhasha, khana, ya currency akeli nahi badhti. Har aam subah mein aap <b>duniya bhar ke itihas</b> se guzarte hain — chahe wo almaari se kapde nikalna ho, aaloo-mirch wala samosa aur chai peena ho, kisi dost ko muhawara sunana ho, ya mobile se UPI payment karna ho.</p>
+
+      <h3>Final Chapter-by-Chapter Summary</h3>
+      <table>
+        <thead><tr><th>Chapter</th><th>Mukhya Seekh (Core Takeaway)</th></tr></thead>
+        <tbody>
+          <tr><td>Ch. 1: Videshi Lafz</td><td>Bhasha ek zinda bazaar hai; naye lafz use kamzor nahi, mazboot banate hain.</td></tr>
+          <tr><td>Ch. 2: Rasoi Ka Passport</td><td>Swad ki duniya mein borders nahi hote; fusion hi asli identity hai.</td></tr>
+          <tr><td>Ch. 3: Muhawaron Ki Dukaan</td><td>Muhaware kam waqt mein zyada emotion aur tasveer dikhate hain.</td></tr>
+          <tr><td>Ch. 4: Jeb Ka Hisaab</td><td>Paisa roop badalta rehta hai, par bachat aur samajhdari hamesha zaroori hai.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Quick 4-Question Reader Quiz</h3>
+      <ol>
+        <li><b>"Almaari" aur "Baalti" kis bhasha se aaye?</b> → Portuguese.</li>
+        <li><b>Mirch ke aane se pehle India mein teekhepan ke liye kya use hota tha?</b> → Kaali Mirch (Black Pepper).</li>
+        <li><b>"Solaah aane sach" ka matlab kitna hota tha?</b> → 100% sach (16 aane = 1 rupaya).</li>
+        <li><b>Muhawara "Choona lagana" kis cheez se juda hai?</b> → Paan ki dukaan aur thagne/overpricing se.</li>
+      </ol>
+
+      <div class="box teal">
+        <b>Agla Kadam:</b> Jab aap is kahani ko samajh kar aage badhte hain, to har aam din bhi ek naya chapter ban jaata hai. Apne doston aur parivar ke saath ek naya fact share karein—gyan baantne se hi badhta hai!
+      </div>
+
+      <div class="box" style="text-align:center; margin-top: 16px;">
+        <b>ReadAndListen Story + Knowledge Combo</b><br>
+        Isi tarah ki aur free books, Hinglish audio overviews &amp; printable A4 PDFs ke liye visit karein:<br>
+        <b style="color:#0f766e;">read-and-listen-chi.vercel.app</b>
+      </div>
+    </div>
+    <div class="page-footer"><span>Shabdon Ka Bazaar · End of Book</span><span>Page 9 of 9</span></div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="changePage(-1)">&larr; Prev</button>
+    <div class="page-indicator" id="page-indicator">Page 1 of 9</div>
+    <button class="nav-btn" id="next-btn" onclick="changePage(1)">Next &rarr;</button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    const totalPages = 9;
+
+    function goToPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      currentPage = num;
+      const target = document.getElementById('page-' + currentPage);
+      if (target) target.classList.add('active');
+      updateNav();
+      window.scrollTo(0, 0);
+    }
+
+    function changePage(delta) {
+      const next = currentPage + delta;
+      if (next >= 1 && next <= totalPages) {
+        goToPage(next);
+      }
+    }
+
+    function updateNav() {
+      document.getElementById('prev-btn').disabled = currentPage === 1;
+      document.getElementById('next-btn').disabled = currentPage === totalPages;
+      document.getElementById('page-indicator').textContent = `Page ${currentPage} of ${totalPages}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      goToPage(1);
+    });
+  </script>
+</body>
+</html>
