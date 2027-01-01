@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReadAndListen — Free Audio Books, Story Books &amp; PDF Library</title>
-  <meta name="description" content="Read and listen to free story books, true-crime case studies, NCERT revision guides, World History, and World Geography in Hinglish audio with downloadable A4 PDFs.">
-  <meta name="keywords" content="ReadAndListen, free audio books, Hinglish audiobooks, story books PDF, NCERT Class 10 notes, CTET guide, Navi Mumbai tunnel heist">
+  <title>ReadAndListen — Free Audio Books, Story Books &amp; PDF Library</title>
+  <meta name="description" content="Read and listen to free story books, horror-mystery &amp; true-crime case studies, NCERT revision guides, World History, and World Geography in Hinglish audio with downloadable A4 PDFs.">
+  <meta name="keywords" content="ReadAndListen, free audio books, Hinglish audiobooks, story books PDF, Amili Rose The Jinn Possession, NCERT Class 10 notes, CTET guide, Navi Mumbai tunnel heist">
   <link rel="canonical" href="https://read-and-listen-chi.vercel.app/ReadAndListen.html">
 
   <!-- Open Graph (WhatsApp / Social Share Preview) -->
-  <meta property="og:title" content="ReadAndListen — Free Audio Books & PDF Library">
-  <meta property="og:description" content="Padho, suno aur free A4 PDF download karo — Story Books, Case Studies, History, Geography aur Exam Guides.">
+  <meta property="og:title" content="ReadAndListen — Free Audio Books &amp; PDF Library">
+  <meta property="og:description" content="Padho, suno aur free A4 PDF download karo — Story Books, Horror &amp; Crime Case Studies, History, Geography aur Exam Guides.">
   <meta property="og:url" content="https://read-and-listen-chi.vercel.app/ReadAndListen.html">
   <meta property="og:type" content="website">
 
@@ -21,11 +21,10 @@
     "@type": "WebSite",
     "name": "ReadAndListen",
     "url": "https://read-and-listen-chi.vercel.app/ReadAndListen.html",
-    "description": "Free digital library to read, listen in Hinglish audio, and download A4 PDFs of story books, true-crime case studies, and educational guides."
+    "description": "Free digital library to read, listen in Hinglish audio, and download A4 PDFs of story books, horror-mystery & true-crime case studies, and educational guides."
   }
   </script>
-  <title>ReadAndListen — Digital Book Library</title>
-<script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -123,6 +122,24 @@
     .btn-listen { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
     .btn-listen:hover:not(:disabled) { border-color: #10b981; color: #10b981; }
     .btn-listen:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Mobile Screen: 2 Books per Row */
+    @media (max-width: 768px) {
+      body { padding: 14px 10px 36px; }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .card-actions {
+        padding: 8px;
+        gap: 6px;
+      }
+      .btn {
+        padding: 8px 4px;
+        font-size: 11px;
+        border-radius: 6px;
+      }
+    }
 
     /* Full-Screen Book Reader Overlay */
     .reader-overlay {
@@ -242,9 +259,25 @@
 
   <script>
     // =====================================================
-    // PUBLISHED BOOKS LIST (GitHub + Vercel Static Mode)
+    // PUBLISHED BOOKS LIST (Top 2 = Latest Releases)
     // =====================================================
-  const PUBLISHED_BOOKS = [
+    const PUBLISHED_BOOKS = [
+      {
+        id: 'amili-rose-jinn',
+        title: 'Amili Rose: The Jinn Possession',
+        author: 'Mohamed Hussain DVG',
+        cover: 'amili-cover.jpg',
+        html: 'index7.html',
+        audio: 'amili-audio.m4a'
+      },
+      {
+        id: 'navi-mumbai-tunnel-heist',
+        title: 'The Great Navi Mumbai Tunnel Heist (2017 Case Study)',
+        author: 'ReadAndListen Editorial',
+        cover: 'heist-cover.jpeg',
+        html: 'index6.html',
+        audio: 'heist-audio.m4a'
+      },
       {
         id: 'rich-from-nothing',
         title: 'How to Become Very Rich From Nothing',
@@ -284,14 +317,6 @@
         cover: 'history-cover.jpeg',
         html: 'index5.html',
         audio: 'history-audio.m4a'
-      },
-      {
-        id: 'navi-mumbai-tunnel-heist',
-        title: 'The Great Navi Mumbai Tunnel Heist (2017 Case Study)',
-        author: 'ReadAndListen Editorial',
-        cover: 'heist-cover.jpeg',
-        html: 'index6.html',
-        audio: 'heist-audio.m4a'
       }
     ];
 
@@ -434,7 +459,6 @@
         <\/script>
       `;
 
-      // Try fetching index.html (works on Vercel/GitHub/Live Server)
       fetch(book.html)
         .then(res => res.text())
         .then(html => {
@@ -444,7 +468,6 @@
           frame.srcdoc = patched;
         })
         .catch(() => {
-          // Fallback if opened directly from local file:// without server
           frame.src = book.html + '#chapter1';
           frame.onload = () => {
             try {
@@ -485,30 +508,31 @@
 
     loadLibrary();
   </script>
-<!-- About & FAQ Section for Google & AI Tools -->
-<section style="max-width: 960px; margin: 40px auto 20px; padding: 20px; background: #0d1526; border: 1px solid #1f2937; border-radius: 10px; color: #f1f5f9; font-family: 'Segoe UI', Arial, sans-serif;">
-  <h2 style="margin-bottom: 14px; font-size: 20px; color: #38bdf8;">About ReadAndListen &amp; FAQs</h2>
 
-  <div style="margin-bottom: 12px;">
-    <h3 style="font-size: 16px; margin-bottom: 4px;">What is ReadAndListen?</h3>
-    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
-      ReadAndListen is a free digital book library where you can read books online, listen to Hinglish audio guides and stories, and download printable A4 PDFs without any subscription.
-    </p>
-  </div>
+  <!-- About & FAQ Section for Google & AI Tools -->
+  <section style="max-width: 960px; margin: 40px auto 20px; padding: 20px; background: #0d1526; border: 1px solid #1f2937; border-radius: 10px; color: #f1f5f9; font-family: 'Segoe UI', Arial, sans-serif;">
+    <h2 style="margin-bottom: 14px; font-size: 20px; color: #38bdf8;">About ReadAndListen &amp; FAQs</h2>
 
-  <div style="margin-bottom: 12px;">
-    <h3 style="font-size: 16px; margin-bottom: 4px;">Which books are available on ReadAndListen?</h3>
-    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
-      Currently you can explore 6 free books: <em>How to Become Very Rich From Nothing</em>, <em>CTET &amp; TET Complete Pedagogy Guide</em>, <em>NCERT Class 10 Board Exam Quick Revision Guide</em>, <em>World Geography &amp; Atlas Quick Guide</em>, <em>World History: Ancient Civilizations to Modern Era</em>, and <em>The Great Navi Mumbai Tunnel Heist (2017 Case Study)</em>.
-    </p>
-  </div>
+    <div style="margin-bottom: 12px;">
+      <h3 style="font-size: 16px; margin-bottom: 4px;">What is ReadAndListen?</h3>
+      <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
+        ReadAndListen is a free digital book library where you can read books online, listen to Hinglish audio guides and stories, and download printable A4 PDFs without any subscription.
+      </p>
+    </div>
 
-  <div>
-    <h3 style="font-size: 16px; margin-bottom: 4px;">Are all audio books and PDF downloads free?</h3>
-    <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
-      Yes, all books, Hinglish audio overviews, and A4 PDF downloads on ReadAndListen are completely free to access.
-    </p>
-  </div>
-</section>
+    <div style="margin-bottom: 12px;">
+      <h3 style="font-size: 16px; margin-bottom: 4px;">Which books are available on ReadAndListen?</h3>
+      <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
+        Currently you can explore 7 free books: <em>Amili Rose: The Jinn Possession</em>, <em>The Great Navi Mumbai Tunnel Heist (2017 Case Study)</em>, <em>How to Become Very Rich From Nothing</em>, <em>CTET &amp; TET Complete Pedagogy Guide</em>, <em>NCERT Class 10 Board Exam Quick Revision Guide</em>, <em>World Geography &amp; Atlas Quick Guide</em>, and <em>World History: Ancient Civilizations to Modern Era</em>.
+      </p>
+    </div>
+
+    <div>
+      <h3 style="font-size: 16px; margin-bottom: 4px;">Are all audio books and PDF downloads free?</h3>
+      <p style="font-size: 14px; color: #cbd5e1; line-height: 1.5;">
+        Yes, all books, Hinglish audio overviews, and A4 PDF downloads on ReadAndListen are completely free to access.
+      </p>
+    </div>
+  </section>
 </body>
 </html>
